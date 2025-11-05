@@ -6,7 +6,7 @@
 | Water Sphere | Propels a ball of water forward, dealing damage to enemies. | RRSLL | 15 | 0.5s |
 | Earth Throw | Throws a chunk of earth at the enemies. When it lands, an explosion launches the enemies upwards. | SSRRR | 15 | 0.75s |
 | Air Burst | Sends out a burst of air, launching enemies backwards. Deals no damage. | RRLLS | 15 | 0.5s |
-## 2nd Cirlce Spells
+## 2nd Circle Spells
 | Name | Description | Code | Mana Cost | Cast Time |
 | ---- | ----------- | ---- | --------- | --------- |
 | Lesser Heal | Heals a selected target. If you are looking at another player, it will heal them if they are within 20 blocks. Shift, or look at no one to heal yourself. | LRRSS | 75 | 1.5s |
