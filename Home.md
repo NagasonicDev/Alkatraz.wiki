@@ -1,0 +1,6 @@
+Welcome to the Alkatraz wiki!
+
+The wiki is uncomplete, as the plugin is still in development.
+
+# Spells
+
