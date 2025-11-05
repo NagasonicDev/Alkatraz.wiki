@@ -1,3 +1,5 @@
+# List of Spells
+## 1st Circle Spells
 | Name | Description | Code | Mana Cost | Cast Time |
 | ---- | ----------- | ---- | --------- | --------- |
 | Fireball  | Shoots a ball of fire at enemies, exploding and dealing damage. | LLLLL | 15 | 0.5s |
