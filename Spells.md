@@ -1,4 +1,8 @@
 # List of Spells
+## 0 Circle Spells
+| Name | Description | Code | Mana Cost | Cast Time |
+| ---- | ----------- | ---- | --------- | --------- |
+| Magic Missile | A small blast of mana that does small damage and pushes back enemies | RRRRR | 5 | 0.25s |
 ## 1st Circle Spells
 | Name | Description | Code | Mana Cost | Cast Time |
 | ---- | ----------- | ---- | --------- | --------- |
