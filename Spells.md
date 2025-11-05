@@ -6,3 +6,9 @@
 | Water Sphere | Propels a ball of water forward, dealing damage to enemies. | RRSLL | 15 | 0.5s |
 | Earth Throw | Throws a chunk of earth at the enemies. When it lands, an explosion launches the enemies upwards. | SSRRR | 15 | 0.75s |
 | Air Burst | Sends out a burst of air, launching enemies backwards. Deals no damage. | RRLLS | 15 | 0.5 |
+## 2nd Cirlce Spells
+| Name | Description | Code | Mana Cost | Cast Time |
+| ---- | ----------- | ---- | --------- | --------- |
+| Lesser Heal | Heals a selected target. If you are looking at another player, it will heal them if they are within 20 blocks. Shift, or look at no one to heal yourself. | LRRSS | 75 | 1.5 |
+| Fire Blast | An upgraded version of Fireball, deals more damage, and ignites the surroundings. | RRLSR | 1.5 |
+| Detect (unreleased) | Detects entities in a certain range (check `spells/detect.yml`) and makes them glow depending on their hostility. Red for hostile, green for players, white for peaceful. | LSLRS | 75 | 1.5 | 
