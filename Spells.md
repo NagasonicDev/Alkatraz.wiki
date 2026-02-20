@@ -21,8 +21,8 @@
 | Swift | Calls on the wind to propell the player forward. | RLLRS | 35 | 0.25s | 5s |
 | Water Pulse | A wave of water that expands from the player, extinguishing <br>any flames and lava, and knocks back enemies. | RSLLR | 50 | 1s | 8s |
 ## 3rd Circle Spells
-| Name | Description | Code | Mana Cost | Cast Time |
-| ---- | ----------- | ---- | --------- | --------- |
-| Barrier | A shield of mana to block incoming attacks. <br>Lasts 60 seconds, and can absorb 20 hitpoints of damage <br> before breaking. | RRRSL | 100 | 1.75s |
-| Disguise | Changes the user's appearance to another player. | RRLRS | 105 | 2.5s |
-| Fire Wall | A blaze of flames following the sight of the player form <br>a wall of flames, blocking enemies and alighting blocks. | SSSRR | 125 | 1.5s |
+| Name | Description | Code | Mana Cost | Cast Time | Cooldown |
+| ---- | ----------- | ---- | --------- | --------- | -------- |
+| Barrier | A shield of mana to block incoming attacks. <br>Lasts 60 seconds, and can absorb 20 hitpoints of damage <br> before breaking. | RRRSL | 100 | 1.75s | 90s |
+| Disguise | Changes the user's appearance to another player. | RRLRS | 105 | 2.5s | 60s |
+| Fire Wall | A blaze of flames following the sight of the player form <br>a wall of flames, blocking enemies and alighting blocks. | SSSRR | 125 | 1.5s | 12.5s |
