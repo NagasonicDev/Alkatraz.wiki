@@ -3,9 +3,9 @@
 ## Installation
 
 1. Download the Latest Version from [Modrinth](https://modrinth.com/plugin/alkatraz/versions)
-1. Place the `Alkatraz.jar` in your server's `plugins/` folder.
-2. Restart the server.
-3. Configuration files will be generated in `plugins/Alkatraz/`.
+2. Place the `Alkatraz.jar` in your server's `plugins/` folder.
+3. Restart the server.
+4. Configuration files will be generated in `plugins/Alkatraz/`.
 
 ## First Steps as a Player
 
