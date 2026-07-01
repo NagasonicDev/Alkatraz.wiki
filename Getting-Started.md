@@ -2,7 +2,7 @@
 
 ## Installation
 
-1. Download the Latest Version from [https://modrinth.com/plugin/alkatraz/versions](Modrinth)
+1. Download the Latest Version from [Modrinth](https://modrinth.com/plugin/alkatraz/versions)
 1. Place the `Alkatraz.jar` in your server's `plugins/` folder.
 2. Restart the server.
 3. Configuration files will be generated in `plugins/Alkatraz/`.
