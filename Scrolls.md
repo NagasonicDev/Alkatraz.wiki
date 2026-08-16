@@ -1,3 +1,6 @@
+> [!WARNING]
+> Scrolls are currently **not obtainable** and **do not function** as intended in Alkatraz. They are listed on wiki pages for reference only — do not rely on them.
+
 # Scrolls
 
 Scrolls are single-use consumable items that cast a specific spell when used. They are equipped in the off-hand slot and consumed upon activation.
