@@ -44,21 +44,21 @@
 
 | Page | Description |
 |------|-------------|
-| [Getting Started](Getting-Started.md) | Installation and first steps |
-| [Spells](Spells.md) | All 36 spells with stats and mechanics |
-| [Casting Spells](Casting-Spells.md) | Code casting, hotbar mode, and Grimoire/Lectern UI |
-| [Progression](Progression.md) | Magic Circles and leveling |
-| [Arcane Table](Arcane-Table.md) | Central hub for progression, research, and engineering |
-| [Stats and Elements](Stats-and-Elements.md) | Stat system and elemental affinities |
-| [Equipment and Items](Equipment-and-Items.md) | Equipment hub — wands, accessories, armor, grimoires, scrolls |
-| [Engravings](Engravings.md) | 28 rune engravings for equipment |
-| [Recipes](Recipes.md) | Recipe Manager -- stations, unlock progression, and editing |
-| [Research](Research.md) | Full research tree reference (70+ nodes) |
-| [Mobs](Mobs.md) | Magic mobs with elemental affinities |
-| [Spellbooks and Loot](Spellbooks-and-Loot.md) | Loot tables and spellbook drops |
-| [Commands and Permissions](Commands-and-Permissions.md) | All commands and permission nodes |
-| [Configuration](Configuration.md) | Server configuration reference |
-| [API Usage](API-Usage.md) | Java API for developers |
-| [Item Editor](Item-Editor.md) | In-game item editor |
-| [PlaceholderAPI](PlaceholderAPI.md) | PlaceholderAPI integration |
-| [Localization](Localization.md) | Custom language support |
+| [Getting Started](https://github.com/NagasonicDev/Alkatraz/wiki/Getting-Started) | Installation and first steps |
+| [Spells](https://github.com/NagasonicDev/Alkatraz/wiki/Spells) | All 36 spells with stats and mechanics |
+| [Casting Spells](https://github.com/NagasonicDev/Alkatraz/wiki/Casting-Spells) | Code casting, hotbar mode, and Grimoire/Lectern UI |
+| [Progression](https://github.com/NagasonicDev/Alkatraz/wiki/Progression) | Magic Circles and leveling |
+| [Arcane Table](https://github.com/NagasonicDev/Alkatraz/wiki/Arcane-Table) | Central hub for progression, research, and engineering |
+| [Stats and Elements](https://github.com/NagasonicDev/Alkatraz/wiki/Stats-and-Elements) | Stat system and elemental affinities |
+| [Equipment and Items](https://github.com/NagasonicDev/Alkatraz/wiki/Equipment-and-Items) | Equipment hub — wands, accessories, armor, grimoires, scrolls |
+| [Engravings](https://github.com/NagasonicDev/Alkatraz/wiki/Engravings) | 28 rune engravings for equipment |
+| [Recipes](https://github.com/NagasonicDev/Alkatraz/wiki/Recipes) | Recipe Manager -- stations, unlock progression, and editing |
+| [Research](https://github.com/NagasonicDev/Alkatraz/wiki/Research) | Full research tree reference (70+ nodes) |
+| [Mobs](https://github.com/NagasonicDev/Alkatraz/wiki/Mobs) | Magic mobs with elemental affinities |
+| [Spellbooks and Loot](https://github.com/NagasonicDev/Alkatraz/wiki/Spellbooks-and-Loot) | Loot tables and spellbook drops |
+| [Commands and Permissions](https://github.com/NagasonicDev/Alkatraz/wiki/Commands-and-Permissions) | All commands and permission nodes |
+| [Configuration](https://github.com/NagasonicDev/Alkatraz/wiki/Configuration) | Server configuration reference |
+| [API Usage](https://github.com/NagasonicDev/Alkatraz/wiki/API-Usage) | Java API for developers |
+| [Item Editor](https://github.com/NagasonicDev/Alkatraz/wiki/Item-Editor) | In-game item editor |
+| [PlaceholderAPI](https://github.com/NagasonicDev/Alkatraz/wiki/PlaceholderAPI) | PlaceholderAPI integration |
+| [Localization](https://github.com/NagasonicDev/Alkatraz/wiki/Localization) | Custom language support |
