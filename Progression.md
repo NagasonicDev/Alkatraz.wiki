@@ -10,13 +10,14 @@ Progress by accumulating **Arcane Knowledge** (gained from casting spells) and m
 
 ### How to Advance
 
-1. Right-click an **Enchanting Table** while holding a wand.
-2. Click **"Progression"** (Nether Star).
-3. Circles 1-9 are shown as colored glass panes:
-   - **Green** -- Completed
-   - **Yellow** -- Available to advance
-   - **Red** -- Locked
-4. Click a yellow pane to see requirements and confirm advancement.
+1.  Right-click an **Enchanting Table**.
+2.  Select **"Arcane Table"** from the choice menu.
+3.  Click **"Progression"** (Nether Star).
+4.  Circles 1-9 are shown as colored glass panes:
+    -   **Green** -- Completed
+    -   **Yellow** -- Available to advance
+    -   **Red** -- Locked
+5.  Click a yellow pane to see requirements and confirm advancement.
 
 ---
 
@@ -40,46 +41,55 @@ Progress by accumulating **Arcane Knowledge** (gained from casting spells) and m
 ## Circle Requirements
 
 ### Circle 0 > 1
-- 300 Arcane Knowledge
-- Max Mastery Magic Missile (250 mastery)
+
+-   300 Arcane Knowledge
+-   Max Mastery Magic Missile (250 mastery)
 
 ### Circle 1 > 2
-- 1,040 Arcane Knowledge
-- 1 max-mastered Circle 1 spell
+
+-   1,040 Arcane Knowledge
+-   1 max-mastered Circle 1 spell
 
 ### Circle 2 > 3
-- 2,636 Arcane Knowledge
-- 2 max-mastered Circle 2 spells
+
+-   2,636 Arcane Knowledge
+-   2 max-mastered Circle 2 spells
 
 ### Circle 3 > 4
-- 6,570 Arcane Knowledge
-- 3 max-mastered Circle 3 spells
-- Research: **Awakened Focus**
+
+-   6,570 Arcane Knowledge
+-   3 max-mastered Circle 3 spells
+-   Research: **Awakened Focus**
 
 ### Circle 4 > 5
-- 15,566 Arcane Knowledge
-- 5 max-mastered Circle 3 spells
-- Research: **Ritual Geometry**
+
+-   15,566 Arcane Knowledge
+-   5 max-mastered Circle 3 spells
+-   Research: **Ritual Geometry**
 
 ### Circle 5 > 6
-- 36,916 Arcane Knowledge
-- 12 max-mastered spells (any circles)
-- Research: **Spellcraft Field Notes**
+
+-   36,916 Arcane Knowledge
+-   12 max-mastered spells (any circles)
+-   Research: **Spellcraft Field Notes**
 
 ### Circle 6 > 7
-- 86,360 Arcane Knowledge
-- 16 max-mastered spells
-- Research: **Mana Conservation**
+
+-   86,360 Arcane Knowledge
+-   16 max-mastered spells
+-   Research: **Mana Conservation**
 
 ### Circle 7 > 8
-- 202,531 Arcane Knowledge
-- 20 max-mastered spells
-- Research: **Disciplined Channel**
+
+-   202,531 Arcane Knowledge
+-   20 max-mastered spells
+-   Research: **Disciplined Channel**
 
 ### Circle 8 > 9
-- 474,531 Arcane Knowledge
-- All 23 spells max-mastered
-- Research: **Inferno Rite**, **Depth Oath**, **Bulwark Vow**, **Storm Eye**, **Radiant Oath**, **Eclipse Compact**
+
+-   474,531 Arcane Knowledge
+-   All 30 spells max-mastered
+-   Research: **Inferno Rite**, **Depth Oath**, **Bulwark Vow**, **Storm Eye**, **Radiant Oath**, **Eclipse Compact**
 
 ---
 
