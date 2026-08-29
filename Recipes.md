@@ -2,10 +2,6 @@
 
 Alkatraz features a fully configurable recipe manager that lets you browse, craft, and edit magic item recipes across **every crafting station** -- from crafting tables and furnaces to brewing stands, smithing tables, stonecutters, and anvils, plus custom recipe types. Recipes can be **gated behind unlock progression** -- players must meet requirements (or be granted the recipe) before they can craft it.
 
-<img width="528" height="258" alt="minecraft-recipe (6)" src="https://github.com/user-attachments/assets/5b755ae4-e7d8-4793-aabf-faba6cc24758" />
-
-
-
 
 
 
