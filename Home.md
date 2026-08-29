@@ -6,7 +6,7 @@
 
 ## Quick Start
 
-1.  **Get a Wand** — Craft a **Wooden Wand** (Lapis Lazuli + Stick) to start your journey.
+1.  **Get a Wand** — Craft a **Wooden Wand** (Magic Stone + Sticks) to start your journey.
 2.  **Equip the Wand** — Hold it in your main hand.
 3.  **Cast Your First Spell** — Use the code **`RRRRR`** (5 right-clicks) to cast **Magic Missile**.
 4.  **Open the Spell Menu** — Run `/spells` to view all your spells and configure options.
@@ -36,7 +36,7 @@
 | **Magic Mobs** | Enemies with unique elemental strengths and weaknesses |
 | **Item Editor** | Admin GUI for editing magic item definitions in-game |
 | **PlaceholderAPI** | External placeholder integration for server networks |
-| **Localization** | Custom language support via YAML string overrides |
+| **Localization** | Custom language support via `.lang` files with override keys for spells and research |
 
 ---
 
