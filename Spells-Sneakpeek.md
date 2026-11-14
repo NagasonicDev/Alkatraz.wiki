@@ -591,601 +591,661 @@ Creates a barrier of wind that deflects incoming projectiles.
 
 ---
 
+## Reworked High-Circle Spell Design
+
+Circles 5–9 are intended to feel like a genuine progression from advanced magic to world-shaping magic. Higher circles should unlock new capabilities and larger-scale effects, not simply repeat lower-circle damage spells with bigger numbers. The spell list deliberately includes exploration, crafting, traversal, recovery, group support, construction, and PvE specialisation alongside combat options.
+
+### Power and balance conventions
+
+- **Power values are baselines at 100% mastery.** They can be adjusted through the spell's configurable options. Damage and healing are measured in Minecraft health points (HP), where 2 HP equals one heart.
+- **PvE and PvP are tuned separately.** Where a spell can damage players, its PvP limit is stated. Unless stated otherwise, normal armour, resistance, region protection, and server damage rules still apply.
+- **Cooldowns are real cooldowns, not effect durations.** A persistent effect does not become reusable when its duration ends early. Every spell has a finite cooldown; none of the highest-circle spells should be permanently maintained for free.
+- **Temporary terrain is reversible.** Constructed blocks must not replace containers, ores, player builds, or protected blocks. Save the original block states and restore only blocks that have not been changed by a player since the spell placed them. No spell below should cause uncontrolled fire spread or permanent terrain grief.
+- Summons should respect per-caster entity limits, despawn cleanly, and avoid targeting players unless a spell explicitly says otherwise.
+
+The existing spell codes are retained for their respective element slots, so the five-action combinations do not need to change. The concepts, names, and internal IDs below are new.
+
+---
+
 ## Circle 5
+
+Circle 5 introduces advanced magic with a clear specialist identity: useful tools, stronger support, and reliable battlefield options. These spells should feel like a substantial upgrade without being equivalent to the world-scale effects of the final circles.
 
 | Spell | Code |
 |-------|------|
-| Arcane Ward | `LLRRL` |
-| Earth Splitter | `SRRLL` |
-| Flame Lance | `RLSLR` |
-| Radiance | `LRLRS` |
-| Shadow Realm | `SLLSR` |
-| Tornado | `RRSRR` |
-| Tsunami | `LLRSS` |
+| Runic Survey | `LLRRL` |
+| Stonebridge | `SRRLL` |
+| Emberforge | `RLSLR` |
+| Sanctuary Bloom | `LRLRS` |
+| Soul Lantern | `SLLSR` |
+| Skyglass Glide | `RRSRR` |
+| Undertow Veil | `LLRSS` |
 
-### Arcane Ward
+### Runic Survey
 
-- **Internal ID:** `arcane_ward`
+- **Internal ID:** `runic_survey`
 - **Element:** None
 - **Circle:** 5
 - **Code:** `LLRRL`
 - **Mana Cost:** 120
-- **Cooldown:** 9s
-- **Cast Time:** 1.5s
+- **Cooldown:** 28s
+- **Cast Time:** 1.75s
 - **Required Focus:** 115
 - **Max Mastery:** 100
-- **Role:** DENIAL
+- **Role:** UTILITY
+- **Power:** Scans a 24-block radius and marks up to 12 nearby points of interest for 10 seconds. Marked targets can include containers, spawners, portals, and ore blocks. Markers are visible only to the caster; players and dropped items are not revealed.
 
-Weaves a screen of mana around one soul - yours or an ally's - and leaves it standing when you walk away.
+A precise pulse of arcane energy maps the useful things hidden around you. This is an exploration and dungeon-delving spell, not a wallhack for locating players.
 
-### Earth Splitter
+### Stonebridge
 
-- **Internal ID:** `earthsplitter`
+- **Internal ID:** `stonebridge`
 - **Element:** Earth
 - **Circle:** 5
 - **Code:** `SRRLL`
 - **Mana Cost:** 120
-- **Cooldown:** 9s
-- **Cast Time:** 1.5s
+- **Cooldown:** 24s
+- **Cast Time:** 1.75s
 - **Required Focus:** 115
 - **Max Mastery:** 100
 - **Role:** TERRAIN
+- **Power:** Creates a 3-block-wide stone bridge up to 18 blocks long at a targeted point within 24 blocks. The bridge lasts 45 seconds and can span gaps and liquid surfaces. It cannot replace protected or non-replaceable blocks.
 
-Cracks the earth open with a widening fissure that travels forward, launching enemies into the air.
+Call a bridge out of the earth itself, making dangerous crossings straightforward for you and your group. Unlike a combat wall, its main purpose is getting somewhere that would otherwise be difficult to reach.
 
-### Flame Lance
+### Emberforge
 
-- **Internal ID:** `flame_lance`
+- **Internal ID:** `emberforge`
 - **Element:** Fire
 - **Circle:** 5
 - **Code:** `RLSLR`
 - **Mana Cost:** 120
-- **Cooldown:** 9s
-- **Cast Time:** 1.5s
+- **Cooldown:** 30s
+- **Cast Time:** 2s
 - **Required Focus:** 115
 - **Max Mastery:** 100
-- **Role:** BURST
+- **Role:** UTILITY
+- **Power:** Instantly smelts up to 16 eligible raw ores or food items in the caster's inventory. It produces the normal furnace output, consumes no fuel, and does not duplicate furnace experience or bonus drops.
 
-A lance of fire narrow enough to pass through a crowd, burning everything it touches exactly once.
+A miniature forge burns in the caster's hands, transforming raw materials without the need to return to a base. A practical spell for miners, explorers, and anyone operating far from home.
 
-### Radiance
+### Sanctuary Bloom
 
-- **Internal ID:** `radiance`
+- **Internal ID:** `sanctuary_bloom`
 - **Element:** Light
 - **Circle:** 5
 - **Code:** `LRLRS`
 - **Mana Cost:** 120
-- **Cooldown:** 9s
-- **Cast Time:** 1.5s
+- **Cooldown:** 32s
+- **Cast Time:** 1.75s
 - **Required Focus:** 115
 - **Max Mastery:** 100
 - **Role:** SUSTAIN
+- **Power:** Restores 6 HP to up to 6 allies within an 8-block radius and removes one negative potion effect from each. It does not damage enemies.
 
-A burst of holy light that heals allies and sears undead creatures.
+A flower of light opens at the caster's feet and sends restorative energy through nearby allies. It is a dependable group recovery tool rather than a high-damage burst.
 
-### Shadow Realm
+### Soul Lantern
 
-- **Internal ID:** `shadow_realm`
+- **Internal ID:** `soul_lantern`
 - **Element:** Dark
 - **Circle:** 5
 - **Code:** `SLLSR`
 - **Mana Cost:** 120
-- **Cooldown:** 9s
+- **Cooldown:** 35s
 - **Cast Time:** 1.5s
 - **Required Focus:** 115
 - **Max Mastery:** 100
-- **Role:** SUSTAIN
+- **Role:** UTILITY
+- **Power:** Summons a wisp for 35 seconds. It illuminates a 10-block area, highlights dropped items within 16 blocks, and draws the caster's own eligible drops toward them from up to 8 blocks away. It cannot pick up items owned by other players.
 
-Envelops an area in pure darkness, corrupting all who enter.
+A small spirit follows the caster, making dark caves easier to navigate and helping recover scattered belongings. It is a companion and retrieval tool, not another damage summon.
 
-### Tornado
+### Skyglass Glide
 
-- **Internal ID:** `tornado`
+- **Internal ID:** `skyglass_glide`
 - **Element:** Air
 - **Circle:** 5
 - **Code:** `RRSRR`
 - **Mana Cost:** 120
-- **Cooldown:** 9s
-- **Cast Time:** 1.5s
+- **Cooldown:** 30s
+- **Cast Time:** 1.25s
 - **Required Focus:** 115
 - **Max Mastery:** 100
-- **Role:** SUSTAIN
+- **Role:** UTILITY
+- **Power:** Grants controlled gliding and slow falling for 18 seconds. Horizontal movement is approximately 25% faster than normal gliding, and the caster takes no fall damage while the effect is active.
 
-Creates a violent vortex that pulls in and tears apart nearby enemies.
+A layer of nearly invisible airglass forms beneath the caster, allowing them to drift across ravines, descend safely from cliffs, and cover ground from elevated positions.
 
-### Tsunami
+### Undertow Veil
 
-- **Internal ID:** `tsunami`
+- **Internal ID:** `undertow_veil`
 - **Element:** Water
 - **Circle:** 5
 - **Code:** `LLRSS`
 - **Mana Cost:** 120
-- **Cooldown:** 9s
+- **Cooldown:** 40s
 - **Cast Time:** 1.5s
 - **Required Focus:** 115
 - **Max Mastery:** 100
-- **Role:** BURST
+- **Role:** UTILITY
+- **Power:** Grants Water Breathing and a 30% underwater movement-speed bonus for 90 seconds. It immediately extinguishes the caster and up to 2 nearby allies.
 
-Summons a massive wave that surges forward, placing water blocks and crushing everything in its path.
+A moving veil of water protects a small expedition beneath the surface. This is a dedicated underwater exploration spell, with enough duration to make deep dives practical.
 
 ---
 
 ## Circle 6
 
+Circle 6 magic starts to affect entire encounters and expeditions. These spells introduce group movement, advanced resource gathering, emergency protection, and specialised summons.
+
 | Spell | Code |
 |-------|------|
-| Meteor Shower | `SSRLL` |
-| Radiant Brand | `SRLLR` |
-| Skeletal Knights | `SRRLS` |
-| Tectonic Strike | `LRRLR` |
-| Thunderclap | `LRSLS` |
-| Undertow | `LSSLL` |
-| Warp | `SRSSR` |
+| Foldstep | `SRSSR` |
+| Quarryheart | `LRRLR` |
+| Phoenix Reprieve | `SSRLL` |
+| Beacon of Accord | `SRLLR` |
+| Wraithbound Retinue | `SRRLS` |
+| Skyhook | `LRSLS` |
+| Riptide Convoy | `LSSLL` |
 
-### Meteor Shower
+### Foldstep
 
-- **Internal ID:** `meteor_shower`
-- **Element:** Fire
-- **Circle:** 6
-- **Code:** `SSRLL`
-- **Mana Cost:** 165
-- **Cooldown:** 11s
-- **Cast Time:** 1s
-- **Required Focus:** 135
-- **Max Mastery:** 100
-- **Role:** TERRAIN
-
-Calls down a rain of fiery meteors from the sky, devastating a large area.
-
-### Radiant Brand
-
-- **Internal ID:** `radiant_brand`
-- **Element:** Light
-- **Circle:** 6
-- **Code:** `SRLLR`
-- **Mana Cost:** 165
-- **Cooldown:** 11s
-- **Cast Time:** 1s
-- **Required Focus:** 135
-- **Max Mastery:** 100
-- **Role:** BURST
-
-Seal a mark on one foe. It deals no damage when it is set... ...and everything when it goes out.
-
-### Skeletal Knights
-
-- **Internal ID:** `skeletal_knights`
-- **Element:** Dark
-- **Circle:** 6
-- **Code:** `SRRLS`
-- **Mana Cost:** 165
-- **Cooldown:** 11s
-- **Cast Time:** 1s
-- **Required Focus:** 135
-- **Max Mastery:** 100
-- **Role:** UTILITY
-
-Summon 3 iron-clad skeleton knights mounted on skeletal steeds.
-
-### Tectonic Strike
-
-- **Internal ID:** `tectonic_strike`
-- **Element:** Earth
-- **Circle:** 6
-- **Code:** `LRRLR`
-- **Mana Cost:** 165
-- **Cooldown:** 11s
-- **Cast Time:** 1s
-- **Required Focus:** 135
-- **Max Mastery:** 100
-- **Role:** BURST
-
-Slams the full weight of a mountain into one point, cracking the ground and hurling everything back.
-
-### Thunderclap
-
-- **Internal ID:** `thunderclap`
-- **Element:** Air
-- **Circle:** 6
-- **Code:** `LRSLS`
-- **Mana Cost:** 165
-- **Cooldown:** 11s
-- **Cast Time:** 1s
-- **Required Focus:** 135
-- **Max Mastery:** 100
-- **Role:** BURST
-
-A single concussive blast that shoves everything nearby outward and back.
-
-### Undertow
-
-- **Internal ID:** `undertow`
-- **Element:** Water
-- **Circle:** 6
-- **Code:** `LSSLL`
-- **Mana Cost:** 165
-- **Cooldown:** 11s
-- **Cast Time:** 1s
-- **Required Focus:** 135
-- **Max Mastery:** 100
-- **Role:** BURST
-
-Calls a riptide that hauls one enemy toward you. The further it drags them, the more they suffer.
-
-### Warp
-
-- **Internal ID:** `warp`
+- **Internal ID:** `foldstep`
 - **Element:** None
 - **Circle:** 6
 - **Code:** `SRSSR`
 - **Mana Cost:** 165
-- **Cooldown:** 11s
-- **Cast Time:** 1s
+- **Cooldown:** 36s
+- **Cast Time:** 2s
 - **Required Focus:** 135
 - **Max Mastery:** 100
 - **Role:** UTILITY
+- **Power:** Teleports the caster and up to 2 nearby consenting allies to a targeted location up to 30 blocks away. The destination must have safe space and a clear teleport path; it cannot cross worlds or protected-region restrictions.
 
-Fold space to teleport across great distances in an instant.
+The caster folds a short stretch of space into itself, moving a small group past a wall, ravine, or dangerous approach. It is a tactical repositioning spell, not a long-distance replacement for travel magic.
+
+### Quarryheart
+
+- **Internal ID:** `quarryheart`
+- **Element:** Earth
+- **Circle:** 6
+- **Code:** `LRRLR`
+- **Mana Cost:** 165
+- **Cooldown:** 45s
+- **Cast Time:** 2s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** TERRAIN
+- **Power:** Extracts up to 24 natural stone-family blocks from a targeted 5×5×5 area within 24 blocks. Eligible blocks become their normal drops; ores, containers, player-placed blocks, and protected blocks are excluded.
+
+A stone heart turns beneath the ground and draws a measured quantity of rock to the surface. It speeds up quarrying without becoming an unrestricted vein-mining or base-destruction tool.
+
+### Phoenix Reprieve
+
+- **Internal ID:** `phoenix_reprieve`
+- **Element:** Fire
+- **Circle:** 6
+- **Code:** `SSRLL`
+- **Mana Cost:** 165
+- **Cooldown:** 60s
+- **Cast Time:** 2.25s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Places a 45-second phoenix seal on one ally within 20 blocks. The next otherwise-lethal hit instead leaves them at 4 HP and grants 3 seconds of fire resistance. In PvP, the seal leaves the target at 2 HP and grants no invulnerability window; void and administrative damage are not prevented.
+
+A phoenix mark burns above the recipient's heart. It does not make them invincible, but gives one ally a chance to survive a mistake or a dangerous boss attack.
+
+### Beacon of Accord
+
+- **Internal ID:** `beacon_of_accord`
+- **Element:** Light
+- **Circle:** 6
+- **Code:** `SRLLR`
+- **Mana Cost:** 165
+- **Cooldown:** 45s
+- **Cast Time:** 2s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** SUSTAIN
+- **Power:** Heals up to 8 allies within 12 blocks for 8 HP and removes up to 2 negative potion effects from each. It has no offensive effect.
+
+A radiant beacon forms overhead and sends a coordinated wave of recovery through the party. Its strength is reliable group stabilisation after a difficult encounter.
+
+### Wraithbound Retinue
+
+- **Internal ID:** `wraithbound_retinue`
+- **Element:** Dark
+- **Circle:** 6
+- **Code:** `SRRLS`
+- **Mana Cost:** 165
+- **Cooldown:** 50s
+- **Cast Time:** 2s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Summons 2 wraith sentinels for 45 seconds. Each deals 4 HP to hostile mobs every 3 seconds, prioritises mobs attacking the caster, and briefly marks targets for the party. They do not attack players.
+
+Two bound spirits take formation around the caster, guarding an expedition and drawing hostile creatures away from more vulnerable allies.
+
+### Skyhook
+
+- **Internal ID:** `skyhook`
+- **Element:** Air
+- **Circle:** 6
+- **Code:** `LRSLS`
+- **Mana Cost:** 165
+- **Cooldown:** 36s
+- **Cast Time:** 1.5s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Launches the caster and up to 3 allies within 12 blocks approximately 12 blocks upward, then grants 12 seconds of Slow Falling. The launch cannot cause fall damage.
+
+A hooked current of wind lifts an entire group onto rooftops, cliffs, or high ledges. The spell is about vertical access and traversal, not knocking enemies into the air.
+
+### Riptide Convoy
+
+- **Internal ID:** `riptide_convoy`
+- **Element:** Water
+- **Circle:** 6
+- **Code:** `LSSLL`
+- **Mana Cost:** 165
+- **Cooldown:** 42s
+- **Cast Time:** 1.75s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** BURST
+- **Power:** Sends a 5-block-wide surge up to 28 blocks forward. The current carries the caster and up to 4 allies along its path; hostile mobs struck take 6 HP and are pushed aside. PvP damage is capped at 2 HP.
+
+A fast-moving current sweeps a group through a flooded passage or across open ground. It can be used to escape, cross terrain, or disrupt a cluster of mobs without relying on raw damage.
 
 ---
 
 ## Circle 7
 
+Circle 7 spells are major expedition and encounter tools. They can reshape a local battlefield, move a whole party, or sustain allies through a prolonged fight.
+
 | Spell | Code |
 |-------|------|
-| Choir of Light | `RSSRL` |
-| Cyclone Nest | `LRSRL` |
-| Everdrain | `LSRSL` |
-| Fault Line | `LLSLR` |
-| Inferno Pilgrimage | `SLRLR` |
-| Umbral Volley | `LRSLR` |
-| Waystone Recall | `SSSLS` |
+| Wayfarer's Call | `SSSLS` |
+| Stone Bastion | `LLSLR` |
+| Dragon's Wake | `SLRLR` |
+| Dawn Chorus | `RSSRL` |
+| Veil of the Unseen Court | `LRSLR` |
+| Tempest Road | `LRSRL` |
+| Leviathan's Passage | `LSRSL` |
 
-### Choir of Light
+### Wayfarer's Call
 
-- **Internal ID:** `choir_of_light`
-- **Element:** Light
-- **Circle:** 7
-- **Code:** `RSSRL`
-- **Mana Cost:** 240
-- **Cooldown:** 13s
-- **Cast Time:** 1.25s
-- **Required Focus:** 144
-- **Max Mastery:** 100
-- **Role:** BURST
-
-Shards of light orbit you, find their own throats, and sing as one. Answer the choir and it falls silent all at once.
-
-### Cyclone Nest
-
-- **Internal ID:** `cyclone_nest`
-- **Element:** Air
-- **Circle:** 7
-- **Code:** `LRSRL`
-- **Mana Cost:** 240
-- **Cooldown:** 13s
-- **Cast Time:** 1.25s
-- **Required Focus:** 144
-- **Max Mastery:** 100
-- **Role:** SUSTAIN
-
-Set three small tornadoes into the ground and leave them feeding.
-
-### Everdrain
-
-- **Internal ID:** `everdrain`
-- **Element:** Water
-- **Circle:** 7
-- **Code:** `LSRSL`
-- **Mana Cost:** 240
-- **Cooldown:** 13s
-- **Cast Time:** 1.25s
-- **Required Focus:** 144
-- **Max Mastery:** 100
-- **Role:** SUSTAIN
-
-Opens a pool that drinks from every living thing inside it - and hands their life to you.
-
-### Fault Line
-
-- **Internal ID:** `fault_line`
-- **Element:** Earth
-- **Circle:** 7
-- **Code:** `LLSLR`
-- **Mana Cost:** 240
-- **Cooldown:** 13s
-- **Cast Time:** 1.25s
-- **Required Focus:** 144
-- **Max Mastery:** 100
-- **Role:** SUSTAIN
-
-Splits the ground open and keeps splitting it for ten seconds, hurling anything that falls into the crack.
-
-### Inferno Pilgrimage
-
-- **Internal ID:** `inferno_pilgrimage`
-- **Element:** Fire
-- **Circle:** 7
-- **Code:** `SLRLR`
-- **Mana Cost:** 240
-- **Cooldown:** 13s
-- **Cast Time:** 1.25s
-- **Required Focus:** 144
-- **Max Mastery:** 100
-- **Role:** BURST
-
-Loose a wall of flame and it walks the line you were looking down, taking three pulses as it goes.
-
-### Umbral Volley
-
-- **Internal ID:** `umbral_volley`
-- **Element:** Dark
-- **Circle:** 7
-- **Code:** `LRSLR`
-- **Mana Cost:** 240
-- **Cooldown:** 13s
-- **Cast Time:** 1.25s
-- **Required Focus:** 144
-- **Max Mastery:** 100
-- **Role:** BURST
-
-Loose three darts of shadow that hunt the same prey, then split apart and leave a wound that will not close.
-
-### Waystone Recall
-
-- **Internal ID:** `waystone_recall`
+- **Internal ID:** `wayfarers_call`
 - **Element:** None
 - **Circle:** 7
 - **Code:** `SSSLS`
 - **Mana Cost:** 240
-- **Cooldown:** 13s
-- **Cast Time:** 1.25s
+- **Cooldown:** 60s
+- **Cast Time:** 2.5s
 - **Required Focus:** 144
 - **Max Mastery:** 100
 - **Role:** UTILITY
+- **Power:** Calls up to 5 consenting party members from within 64 blocks to the caster's location after a 5-second channel. The spell fails safely if the destination is obstructed or the teleport would cross a world or protected-region boundary.
 
-Names a waystone, and stands you on it before the sound has finished - no channel, no window.
+A great rune appears above the caster and answers the call of nearby allies. It is designed to regroup an expedition after the party gets separated, rather than to pull unwilling players into combat.
+
+### Stone Bastion
+
+- **Internal ID:** `stone_bastion`
+- **Element:** Earth
+- **Circle:** 7
+- **Code:** `LLSLR`
+- **Mana Cost:** 240
+- **Cooldown:** 60s
+- **Cast Time:** 2.5s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** DENIAL
+- **Power:** Raises a temporary 11×11 stone refuge with walls 5 blocks high, a protected central space, and two exits. It lasts 90 seconds and can shelter a party from mobs and projectiles. It only replaces air or explicitly replaceable blocks.
+
+The ground rises into a compact fortress, giving a group time to heal, organise, or survive a wave of enemies. Its defensive value is much greater than its damage potential.
+
+### Dragon's Wake
+
+- **Internal ID:** `dragons_wake`
+- **Element:** Fire
+- **Circle:** 7
+- **Code:** `SLRLR`
+- **Mana Cost:** 240
+- **Cooldown:** 48s
+- **Cast Time:** 2.25s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** BURST
+- **Power:** Sends a 30-block-long, 6-block-wide wave of dragonfire forward in 2 pulses. Hostile mobs take up to 10 HP total and burn for 4 seconds; players take up to 4 HP total. The flame does not spread or permanently ignite blocks.
+
+A dragon-shaped front of flame rolls across the ground, scorching a route through a mob formation. It is a strong line attack, but its warning and narrow path give enemies room to avoid it.
+
+### Dawn Chorus
+
+- **Internal ID:** `dawn_chorus`
+- **Element:** Light
+- **Circle:** 7
+- **Code:** `RSSRL`
+- **Mana Cost:** 240
+- **Cooldown:** 55s
+- **Cast Time:** 2.25s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** SUSTAIN
+- **Power:** Affects up to 8 allies within an 18-block radius. It restores 8 HP immediately, removes up to 2 negative effects, and grants Regeneration equivalent to 1 HP per second for 6 seconds.
+
+A chorus of light gathers around the party, steadily restoring a group rather than focusing all its power into one target. Particularly effective during boss encounters and long dungeon runs.
+
+### Veil of the Unseen Court
+
+- **Internal ID:** `veil_of_the_unseen_court`
+- **Element:** Dark
+- **Circle:** 7
+- **Code:** `LRSLR`
+- **Mana Cost:** 240
+- **Cooldown:** 60s
+- **Cast Time:** 2.5s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Conceals the caster and up to 4 nearby allies from hostile mobs for 25 seconds. Hostile mobs will not acquire concealed players unless attacked. Attacking or casting an offensive spell breaks concealment for that player. Other players can still see them.
+
+A court of shadows folds around the group, allowing them to pass through dangerous areas without fighting every creature in the way. This is a PvE infiltration and escape tool, not player invisibility.
+
+### Tempest Road
+
+- **Internal ID:** `tempest_road`
+- **Element:** Air
+- **Circle:** 7
+- **Code:** `LRSRL`
+- **Mana Cost:** 240
+- **Cooldown:** 55s
+- **Cast Time:** 2.25s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Creates a 36-block-long, 6-block-wide wind lane for 30 seconds. Players who enter are carried along it at high speed and receive Slow Falling on exit. The lane can cross gaps but cannot carry players through solid terrain.
+
+A visible road of spiralling air links two points across the landscape. Allies can use it repeatedly while it remains active, making it useful for moving a group through difficult terrain.
+
+### Leviathan's Passage
+
+- **Internal ID:** `leviathans_passage`
+- **Element:** Water
+- **Circle:** 7
+- **Code:** `LSRSL`
+- **Mana Cost:** 240
+- **Cooldown:** 60s
+- **Cast Time:** 2.5s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Summons a spectral leviathan mount for 45 seconds. It carries the caster and up to 2 passengers across water and ordinary terrain at approximately 1.5 times normal sprint speed. Passengers receive Water Breathing while mounted.
+
+A great water spirit rises beneath the party and carries them like a living vessel. It is a distinctive travel summon, not simply another wave that damages everything in front of it.
 
 ---
 
 ## Circle 8
 
+Circle 8 is near-legendary magic. These spells should change how players approach an expedition or major encounter: reliable return routes, substantial construction, prolonged group support, and effects that are difficult to replicate with ordinary spells.
+
 | Spell | Code |
 |-------|------|
-| Apotheosis | `RSSSS` |
-| Continental Shift | `SSLSL` |
-| Echo Cast | `LLSLS` |
-| Stormcaller | `RSSLS` |
-| Sunfire Barrage | `RSLSL` |
-| Thousand Waves | `LRLSL` |
-| Void Anchor | `SLSSS` |
+| Chronicle Anchor | `LLSLS` |
+| Titan's Causeway | `SSLSL` |
+| Starfall Crucible | `RSLSL` |
+| Worldtree Beacon | `RSSSS` |
+| Soul Reclamation | `SLSSS` |
+| Eye of the Firmament | `RSSLS` |
+| Tidal Reservoir | `LRLSL` |
 
-### Apotheosis
+### Chronicle Anchor
 
-- **Internal ID:** `apotheosis`
-- **Element:** Light
-- **Circle:** 8
-- **Code:** `RSSSS`
-- **Mana Cost:** 450
-- **Cooldown:** 16s
-- **Cast Time:** 1.5s
-- **Required Focus:** 153
-- **Max Mastery:** 100
-- **Role:** UTILITY
-
-Stand still while the light climbs, and it will climb through you. Your own spells cost less and hit harder while it holds.
-
-### Continental Shift
-
-- **Internal ID:** `continental_shift`
-- **Element:** Earth
-- **Circle:** 8
-- **Code:** `SSLSL`
-- **Mana Cost:** 450
-- **Cooldown:** 16s
-- **Cast Time:** 1.5s
-- **Required Focus:** 153
-- **Max Mastery:** 100
-- **Role:** TERRAIN
-
-Channels the crust upward into a plateau you can stand on, and drop off the edge of.
-
-### Echo Cast
-
-- **Internal ID:** `echo_cast`
+- **Internal ID:** `chronicle_anchor`
 - **Element:** None
 - **Circle:** 8
 - **Code:** `LLSLS`
 - **Mana Cost:** 450
-- **Cooldown:** 16s
-- **Cast Time:** 1.5s
+- **Cooldown:** 90s
+- **Cast Time:** 2.75s
 - **Required Focus:** 153
 - **Max Mastery:** 100
 - **Role:** UTILITY
+- **Power:** Records the caster's current safe location for 120 seconds. Recasting the spell returns the caster and up to 3 nearby consenting allies to that point. It does not rewind health, inventory, cooldowns, or other world state.
 
-Takes the last three things you cast and makes you cast them again, in order, for sixty percent.
+The caster writes a moment into an arcane chronicle and can later return to the recorded place. It is a powerful expedition safety tool, but not a way to undo deaths or duplicate resources.
 
-### Stormcaller
+### Titan's Causeway
 
-- **Internal ID:** `stormcaller`
-- **Element:** Air
+- **Internal ID:** `titans_causeway`
+- **Element:** Earth
 - **Circle:** 8
-- **Code:** `RSSLS`
+- **Code:** `SSLSL`
 - **Mana Cost:** 450
-- **Cooldown:** 16s
-- **Cast Time:** 1.5s
+- **Cooldown:** 75s
+- **Cast Time:** 2.75s
 - **Required Focus:** 153
 - **Max Mastery:** 100
-- **Role:** UTILITY
+- **Role:** TERRAIN
+- **Power:** Raises a stone causeway up to 48 blocks long and 5 blocks wide. It can span large gaps and liquid surfaces, remains for 120 seconds, and supports a full party. It cannot replace protected or non-replaceable blocks.
 
-Channel the storm to lift you into flight for a short time.
+A colossal stone pathway rises in a single line, turning an otherwise impassable chasm into a route. The spell is focused on large-scale traversal and construction, not crushing enemies.
 
-### Sunfire Barrage
+### Starfall Crucible
 
-- **Internal ID:** `sunfire_barrage`
+- **Internal ID:** `starfall_crucible`
 - **Element:** Fire
 - **Circle:** 8
 - **Code:** `RSLSL`
 - **Mana Cost:** 450
-- **Cooldown:** 16s
-- **Cast Time:** 1.5s
+- **Cooldown:** 90s
+- **Cast Time:** 2.75s
 - **Required Focus:** 153
 - **Max Mastery:** 100
 - **Role:** BURST
+- **Power:** Marks a 22-block radius and calls down 3 comet impacts over 6 seconds. Each impact deals 8 HP to hostile mobs and 3 HP to players; maximum damage is 24 HP to mobs and 9 HP to players. After the final impact, a central updraft lasts 8 seconds and can lift players safely.
 
-Hold still and the sun finds five things to burn. Move, or get hit, and it finds nothing.
+Three blazing fragments descend in sequence, giving enemies time to react while punishing groups that remain in the marked area. The impact site then becomes a temporary launch point for repositioning or escape.
 
-### Thousand Waves
+### Worldtree Beacon
 
-- **Internal ID:** `thousand_waves`
-- **Element:** Water
+- **Internal ID:** `worldtree_beacon`
+- **Element:** Light
 - **Circle:** 8
-- **Code:** `LRLSL`
+- **Code:** `RSSSS`
 - **Mana Cost:** 450
-- **Cooldown:** 16s
-- **Cast Time:** 1.5s
+- **Cooldown:** 90s
+- **Cast Time:** 2.75s
 - **Required Focus:** 153
 - **Max Mastery:** 100
-- **Role:** BURST
+- **Role:** SUSTAIN
+- **Power:** Creates a beacon with a 20-block radius for 18 seconds. Up to 8 allies inside recover 1 HP per second and gain 4 temporary absorption HP while they remain within its area. It does not damage enemies.
 
-Hold to gather the sea, then release eight crests at once - each one heavier than the last.
+A luminous worldtree takes root in the air above the battlefield. Allies who hold the ground around it receive sustained healing and a small protective buffer, making it a powerful anchor for a team.
 
-### Void Anchor
+### Soul Reclamation
 
-- **Internal ID:** `void_anchor`
+- **Internal ID:** `soul_reclamation`
 - **Element:** Dark
 - **Circle:** 8
 - **Code:** `SLSSS`
 - **Mana Cost:** 450
-- **Cooldown:** 16s
-- **Cast Time:** 1.5s
+- **Cooldown:** 120s
+- **Cast Time:** 3s
 - **Required Focus:** 153
 - **Max Mastery:** 100
 - **Role:** UTILITY
+- **Power:** Locates the caster's most recent death location within 128 blocks and retrieves their owner-tagged dropped items, provided the drops are still present and the chunks are loaded. It can recover drops from the last 10 minutes only and cannot retrieve another player's belongings.
 
-Tear a bound horror from the ground and set it to hold what comes within its reach.
+The caster calls their scattered possessions back through the veil. This is a high-value recovery spell for dangerous expeditions, not a way to recover items that have already despawned or been destroyed.
+
+### Eye of the Firmament
+
+- **Internal ID:** `eye_of_the_firmament`
+- **Element:** Air
+- **Circle:** 8
+- **Code:** `RSSLS`
+- **Mana Cost:** 450
+- **Cooldown:** 90s
+- **Cast Time:** 2.5s
+- **Required Focus:** 153
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Grants the caster and up to 3 nearby allies controlled flight for 22 seconds. Flight speed is approximately 1.2 times normal movement speed. Affected players cannot use melee attacks or offensive spells until they land.
+
+The caster opens an eye in the upper air and borrows the freedom of the sky for the whole group. Its restrictions make it a traversal and scouting power rather than an overwhelming PvP advantage.
+
+### Tidal Reservoir
+
+- **Internal ID:** `tidal_reservoir`
+- **Element:** Water
+- **Circle:** 8
+- **Code:** `LRLSL`
+- **Mana Cost:** 450
+- **Cooldown:** 85s
+- **Cast Time:** 2.75s
+- **Required Focus:** 153
+- **Max Mastery:** 100
+- **Role:** TERRAIN
+- **Power:** Creates a flowing channel up to 36 blocks long and 6 blocks wide for 90 seconds. It extinguishes fire, moves boats and swimmers along its current, and can irrigate farmland. All placed water is temporary and must be safely restored when the effect ends.
+
+A reservoir breaks open and sends a controlled river across the landscape. It can turn dry terrain into a temporary water route, support farming, or provide a fast path for boats.
 
 ---
 
 ## Circle 9
 
+Circle 9 is the peak of the spell system. Each spell should feel like a legendary event with a distinct identity and a meaningful reason to use it. These are not merely stronger versions of Circle 8: they open world-scale travel, reshape large areas, protect entire parties from disaster, or unleash encounter-defining power. Their high mana costs are paired with long cooldowns and clear limits.
+
 | Spell | Code |
 |-------|------|
-| Arcane Resonance | `SLSLL` |
-| Crown of Dawn | `SSSSL` |
-| Inferno Rite | `SLSRL` |
-| Oblivion | `RSLRL` |
-| Skywrath | `SLRSL` |
-| Tide of the Deep | `LSSSR` |
-| Worldbreaker | `LRLLR` |
+| World Gate | `SLSLL` |
+| Atlas Unbound | `LRLLR` |
+| Starfall Cataclysm | `SLSRL` |
+| Covenant of the First Dawn | `SSSSL` |
+| Hollow King's Court | `RSLRL` |
+| Empyrean Passage | `SLRSL` |
+| Leviathan's Testament | `LSSSR` |
 
-### Arcane Resonance
+### World Gate
 
-- **Internal ID:** `arcane_resonance`
+- **Internal ID:** `world_gate`
 - **Element:** None
 - **Circle:** 9
 - **Code:** `SLSLL`
 - **Mana Cost:** 600
-- **Cooldown:** 0s
-- **Cast Time:** 2s
+- **Cooldown:** 180s
+- **Cast Time:** 3.5s
 - **Required Focus:** 161
 - **Max Mastery:** 100
 - **Role:** UTILITY
+- **Power:** Establishes a paired portal between two locations in the same world, up to 512 blocks apart. The first cast records the origin; the second creates the destination within 3 minutes. Both gates remain open for 60 seconds and allow up to 8 players to pass through. Region protections and teleport restrictions are respected.
 
-For forty-two seconds, your spells hit harder and echo a moment later. Cast again to end the resonance early.
+The caster tears open a stable road through space itself. For one minute, an expedition can move freely between two distant points instead of making the journey on foot. This is a genuine endgame travel spell, not a short-range blink with a larger number.
 
-### Crown of Dawn
+### Atlas Unbound
 
-- **Internal ID:** `crown_of_dawn`
-- **Element:** Light
-- **Circle:** 9
-- **Code:** `SSSSL`
-- **Mana Cost:** 600
-- **Cooldown:** 0s
-- **Cast Time:** 2s
-- **Required Focus:** 161
-- **Max Mastery:** 100
-- **Role:** SUSTAIN
-
-The crown lifts you and holds you there, searing what stands close and stripping its armour. The light around you turns arrows.
-
-### Inferno Rite
-
-- **Internal ID:** `inferno_rite`
-- **Element:** Fire
-- **Circle:** 9
-- **Code:** `SLSRL`
-- **Mana Cost:** 600
-- **Cooldown:** 20s
-- **Cast Time:** 2s
-- **Required Focus:** 161
-- **Max Mastery:** 100
-- **Role:** BURST
-
-Ignite foes in a wide arc. Three paced blasts spread the fire across the fight over twelve seconds.
-
-### Oblivion
-
-- **Internal ID:** `oblivion`
-- **Element:** Dark
-- **Circle:** 9
-- **Code:** `RSLRL`
-- **Mana Cost:** 600
-- **Cooldown:** 0s
-- **Cast Time:** 2s
-- **Required Focus:** 161
-- **Max Mastery:** 100
-- **Role:** SUSTAIN
-
-A hole opens and follows you. It drags the hostile inward, bleeds them dry, and hands you a quarter of all it takes.
-
-### Skywrath
-
-- **Internal ID:** `skywrath`
-- **Element:** Air
-- **Circle:** 9
-- **Code:** `SLRSL`
-- **Mana Cost:** 600
-- **Cooldown:** 0s
-- **Cast Time:** 2s
-- **Required Focus:** 161
-- **Max Mastery:** 100
-- **Role:** SUSTAIN
-
-Call down a violent storm that follows you and strikes nearby enemies for 24 seconds.
-
-### Tide of the Deep
-
-- **Internal ID:** `tide_of_the_deep`
-- **Element:** Water
-- **Circle:** 9
-- **Code:** `LSSSR`
-- **Mana Cost:** 600
-- **Cooldown:** 0s
-- **Cast Time:** 2s
-- **Required Focus:** 161
-- **Max Mastery:** 100
-- **Role:** SUSTAIN
-
-Waves drag the hostile into a clump and bleed them there. You mend from all of it - whether or not you stand in the flood.
-
-### Worldbreaker
-
-- **Internal ID:** `worldbreaker`
+- **Internal ID:** `atlas_unbound`
 - **Element:** Earth
 - **Circle:** 9
 - **Code:** `LRLLR`
 - **Mana Cost:** 600
-- **Cooldown:** 20s
-- **Cast Time:** 2s
+- **Cooldown:** 180s
+- **Cast Time:** 3.5s
 - **Required Focus:** 161
 - **Max Mastery:** 100
 - **Role:** TERRAIN
+- **Power:** Raises and reshapes a 32×32 area into a series of broad stone terraces, with a maximum elevation change of 12 blocks. The formation lasts 180 seconds and can create ramps, overlooks, and defensible high ground. It only replaces air or approved replaceable blocks; protected terrain and player structures are untouched.
 
-Split the ground with twin rifts and raise the earth between them. After a brief hold, the slab falls and the rifts collapse inward.
+The caster commands the local landscape to rise in tiers, as though a piece of a mountain had been lifted into place. It can create a temporary route, a commanding overlook, or an enormous defensive position. The spell's scale should be immediately visible from a distance.
+
+### Starfall Cataclysm
+
+- **Internal ID:** `starfall_cataclysm`
+- **Element:** Fire
+- **Circle:** 9
+- **Code:** `SLSRL`
+- **Mana Cost:** 600
+- **Cooldown:** 150s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** BURST
+- **Power:** Marks a 32-block radius, then calls down 3 colossal star-fragments after a 2-second warning. Each impact deals 10 HP to hostile mobs and 4 HP to players, for a maximum of 30 HP to mobs and 12 HP to players. Impacts do not break blocks or cause fire spread.
+
+The sky darkens around a burning point before three enormous fragments strike in succession. This is the Circle 9 spell for overwhelming a boss encounter or clearing a large hostile force. Its visible warning, separated impacts, and reduced PvP damage give opponents a chance to respond.
+
+### Covenant of the First Dawn
+
+- **Internal ID:** `covenant_of_the_first_dawn`
+- **Element:** Light
+- **Circle:** 9
+- **Code:** `SSSSL`
+- **Mana Cost:** 600
+- **Cooldown:** 180s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** SUSTAIN
+- **Power:** Protects up to 10 allies within a 24-block radius. It restores 10 HP, removes all negative potion effects, and grants a 45-second dawn ward. Once during that period, the ward prevents a lethal hit and leaves its recipient at 1 HP. In PvP, the ward has no additional invulnerability; void and administrative damage bypass it.
+
+A pillar of first light descends over the party and binds each ally to a final safeguard. This is the ultimate group recovery and survival spell: it can turn a likely expedition wipe into a chance to regroup, but its long cooldown makes its timing important.
+
+### Hollow King's Court
+
+- **Internal ID:** `hollow_kings_court`
+- **Element:** Dark
+- **Circle:** 9
+- **Code:** `RSLRL`
+- **Mana Cost:** 600
+- **Cooldown:** 150s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** SUSTAIN
+- **Power:** Creates an 18-block-radius shadow domain for 30 seconds and summons 4 spectral knights. The knights taunt hostile mobs and deal 5 HP every 2.5 seconds. Hostile mobs entering the domain are briefly slowed and marked. The domain does not control, damage, or forcibly move players.
+
+A throne rises from a pool of darkness and calls its court to battle. The knights protect allies, hold the attention of dangerous mobs, and make the area around the throne safer to occupy. Its strength is battlefield control and PvE protection, not direct player suppression.
+
+### Empyrean Passage
+
+- **Internal ID:** `empyrean_passage`
+- **Element:** Air
+- **Circle:** 9
+- **Code:** `SLRSL`
+- **Mana Cost:** 600
+- **Cooldown:** 120s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Creates a high-speed wind passage from the caster to a targeted destination up to 96 blocks away. The passage carries the caster and up to 7 consenting allies over 8 seconds, safely crossing gaps and uneven terrain. Passengers cannot attack or cast offensive spells while travelling and receive Slow Falling when they arrive.
+
+The caster opens a path through the upper air and sends an entire party across the landscape in a single controlled journey. It is one of the strongest group-mobility spells in the game, built for exploration, rapid reinforcement, and retreat.
+
+### Leviathan's Testament
+
+- **Internal ID:** `leviathans_testament`
+- **Element:** Water
+- **Circle:** 9
+- **Code:** `LSSSR`
+- **Mana Cost:** 600
+- **Cooldown:** 150s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** BURST
+- **Power:** Summons a colossal tidal front up to 60 blocks long and 14 blocks wide. It carries the caster and up to 7 allies safely along its path, pushes hostile mobs aside, and deals 12 HP to mobs or 6 HP to players caught in the surge. The temporary water remains for 20 seconds, extinguishes fire, and then restores the original replaceable blocks.
+
+A towering wall of water advances like a living sea-beast. It can sweep a party across a battlefield, clear a route through hostile mobs, extinguish a burning area, or create a dramatic opening during a boss fight. It is both a major traversal tool and a high-impact area spell.
 
 ---
-
 ## Notes
 
 - Spell codes are entered by performing the listed actions in order: **R** = Right Click, **L** = Left Click, **S** = Hand Swap.
