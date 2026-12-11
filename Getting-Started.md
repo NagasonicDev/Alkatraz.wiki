@@ -2,8 +2,10 @@
 
 ## Installation
 
+> **Requirements:** Spigot, Paper, or Purpur on Minecraft 1.19–1.21.11 or 26.1–26.3. Java 17 or newer (newer Minecraft versions may require a newer Java -- see the 26.x server requirements).
+
 1.  Download the Latest Version from [Modrinth](https://modrinth.com/plugin/alkatraz/versions)
-2.  Place the `Alkatraz.jar` in your server's `plugins/` folder.
+2.  Place the downloaded `Alkatraz_1.0.0.jar` in your server's `plugins/` folder.
 3.  Restart the server.
 4.  Configuration files will be generated in `plugins/Alkatraz/`.
 
@@ -17,11 +19,11 @@ You start with nothing. Your first goal is to craft a **Wooden Wand**:
 
 ```
 |   |   | M |
-|   | W |   |
+|   | S |   |
 | S |   |   |
 ```
 
-*(Diagonal: Magic Stone top-right, Oak Wood center, Stick bottom-left)*
+*(Diagonal: Magic Stone top-right, Stick center, Stick bottom-left)*
 
 ### 2. Equip the Wand
 
@@ -59,11 +61,10 @@ See [Casting Spells](Casting-Spells) for a full guide on the casting system.
 
 Each spell cast grants:
 
--   **+1 Arcane Knowledge** (more for higher circles)
--   **+1 Research Point**
--   **+1 Spell Mastery** (toward maxing the spell)
+-   **Arcane Knowledge** (1 for Circle 0, more for higher circles)
+-   **Spell Mastery** toward maxing the spell (at least 1, more for higher circles)
 
-Accumulate Arcane Knowledge to advance through the [Progression & Circles](Progression) system.
+Research Points are earned separately: 10 for maxing a spell, 3 per magic mob kill, and 130 per circle advancement. Accumulate Arcane Knowledge to advance through the [Progression & Circles](Progression) system.
 
 ### 7. Upgrade Your Equipment
 
