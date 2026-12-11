@@ -8,9 +8,9 @@ Alkatraz adds elemental affinities and resistances to vanilla mobs, making some 
 
 Each mob has:
 
-- **Affinity** (per element) -- How much extra damage their attacks deal (player-facing)
-- **Resistance** (per element) -- How much incoming spell damage is reduced
-- **Spells** -- A list of spells the mob can cast
+- **Affinity** (per element) -- scales the damage of spells the mob casts. It does not affect melee attacks, and it has no effect on vanilla mobs because they never cast spells.
+- **Resistance** (per element) -- how much incoming spell damage is reduced
+- **Spells** -- the spells a mob can cast. Only Alkatraz's magic mobs actually cast; a vanilla mob may have a spell list in its config, but it has no AI brain to use it.
 
 The damage formula applies to mobs too:
 
@@ -18,7 +18,11 @@ The damage formula applies to mobs too:
 Final Damage = Base Damage x (1 + (Caster Affinity - Target Resistance) / 100)
 ```
 
-Negative resistance means the mob takes **extra** damage from that element. Affinity boosts the damage of spells the mob casts.
+Affinity and resistance are each clamped to the range 0-215 (the circle-9 budget) when spell damage is calculated, so negative values count as 0 in the formula -- a negative resistance does **not** make a mob take extra damage, and if the target's resistance exceeds the caster's affinity by 100 or more, that element deals no damage at all. Light spells get an extra multiplier on top: x2.0 against undead targets, and up to x2.5 against non-undead targets invested in Dark (scaled by how much the target's Dark affinity exceeds its Light affinity, capped at a 150 gap). Spell damage against boss entities (Ender Dragon, Wither) is further scaled by `combat.boss_damage_multiplier` in `config.yml` (default x0.6).
+
+**Player-strength scaling.** When a mob spawns, its affinity and resistance grow by a fraction of the strongest nearby player's matching stat, per element: it gains 25% of the highest Fire Affinity of any player inside a box extending 50 blocks on each axis from the spawn point as extra Fire Affinity, and so on for every element (negative player stats never count). For example, a Blaze spawning near a player with 200 Fire Resistance ends up with 150 Fire Resistance (100 base + 50), and a Zombie with 0 Fire Affinity spawning near a 200-Fire-Affinity player gains 50 Fire Affinity. This applies to vanilla and magic mobs alike, is fixed at spawn (it does not change as players come and go), and with no player nearby the values in this page apply unchanged. Tune it with `mobs.strength_scaling` in `config.yml`: `enabled` (true), `radius` (50), `affinity_factor` (0.25) and `resistance_factor` (0.25).
+
+All mob stats are config-driven (`mobs/<entity>.yml`, `brains/<id>.yml`) and reload with `/alkatraz reload`; brains re-attach to tracked mobs live, while affinity/resistance changes apply to newly spawned mobs.
 
 ---
 
@@ -29,8 +33,6 @@ Negative resistance means the mob takes **extra** damage from that element. Affi
 | Fire Aff | Fire Res | Water Aff | Water Res | Earth Aff | Earth Res | Air Aff | Air Res | Light Aff | Light Res | Dark Aff | Dark Res | Magic Aff | Magic Res |
 |----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
 | 60 | 100 | 0 | -50 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 20 | 0 |
-
-**Spells:** Fireball, Fire Blast
 
 ### Bogged
 
@@ -62,8 +64,6 @@ Negative resistance means the mob takes **extra** damage from that element. Affi
 |----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
 | 0 | -50 | 30 | 50 | 10 | 10 | 0 | -20 | 0 | -50 | 0 | 50 | 0.1 | 40 |
 
-**Spells:** Geyser, Water Pulse, Water Sphere
-
 ### Enderman
 
 | Fire Aff | Fire Res | Water Aff | Water Res | Earth Aff | Earth Res | Air Aff | Air Res | Light Aff | Light Res | Dark Aff | Dark Res | Magic Aff | Magic Res |
@@ -76,8 +76,6 @@ Negative resistance means the mob takes **extra** damage from that element. Affi
 |----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
 | 20 | 15 | 10 | 20 | 30 | 40 | 20 | 30 | 0 | -30 | 0 | 40 | 90 | 95 |
 
-**Spells:** Fireball, Fire Blast, Air Blades, Lesser Heal, Stealth
-
 ### Ghast
 
 | Fire Aff | Fire Res | Water Aff | Water Res | Earth Aff | Earth Res | Air Aff | Air Res | Light Aff | Light Res | Dark Aff | Dark Res | Magic Aff | Magic Res |
@@ -89,8 +87,6 @@ Negative resistance means the mob takes **extra** damage from that element. Affi
 | Fire Aff | Fire Res | Water Aff | Water Res | Earth Aff | Earth Res | Air Aff | Air Res | Light Aff | Light Res | Dark Aff | Dark Res | Magic Aff | Magic Res |
 |----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
 | 0 | -30 | 50 | 40 | 10 | 15 | 0 | -15 | 0 | 15 | 0 | 5 | 40 | 20 |
-
-**Spells:** Water Pulse, Water Sphere
 
 ### Hoglin
 
@@ -164,8 +160,6 @@ Negative resistance means the mob takes **extra** damage from that element. Affi
 |----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
 | 0 | -20 | 0 | 15 | 15 | 10 | 20 | 10 | 0 | -50 | 0 | 50 | 10 | 20 |
 
-**Spells:** Air Blades, Magic Missile, Air Burst
-
 ### Skeletal Mage
 
 *Replaces Skeleton (10% chance on natural spawn)*
@@ -224,8 +218,6 @@ Negative resistance means the mob takes **extra** damage from that element. Affi
 |----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
 | 30 | 20 | 30 | 20 | 30 | 20 | 30 | 20 | 30 | 20 | 30 | 20 | 70 | 40 |
 
-**Spells:** Fireball, Geyser, Water Pulse, Lesser Heal, Fire Blast
-
 ### Zoglin
 
 | Fire Aff | Fire Res | Water Aff | Water Res | Earth Aff | Earth Res | Air Aff | Air Res | Light Aff | Light Res | Dark Aff | Dark Res | Magic Aff | Magic Res |
@@ -247,12 +239,6 @@ Negative resistance means the mob takes **extra** damage from that element. Affi
 | 0 | -25 | 0 | 0 | 20 | 15 | 0 | 0 | -50 | 0 | 0 | 50 | 0 | 20 |
 
 **Spells:** Buff
-
-### Zombie Horse
-
-| Fire Aff | Fire Res | Water Aff | Water Res | Earth Aff | Earth Res | Air Aff | Air Res | Light Aff | Light Res | Dark Aff | Dark Res | Magic Aff | Magic Res |
-|----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
-| 0 | -20 | 0 | 0 | 10 | 5 | 0 | 0 | -50 | 0 | 0 | 40 | 0 | 10 |
 
 ### Zombie Mage
 
@@ -520,6 +506,14 @@ Negative resistance means the mob takes **extra** damage from that element. Affi
 |----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
 | 0 | 0 | 0 | 0 | 20 | 15 | 10 | 10 | 10 | 5 | 0 | 0 | 0 | 5 |
 
+### Zombie Horse
+
+A neutral mount rather than a passive mob, but harmless unless ridden.
+
+| Fire Aff | Fire Res | Water Aff | Water Res | Earth Aff | Earth Res | Air Aff | Air Res | Light Aff | Light Res | Dark Aff | Dark Res | Magic Aff | Magic Res |
+|----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
+| 0 | -20 | 0 | 0 | 10 | 5 | 0 | 0 | -50 | 0 | 0 | 40 | 0 | 10 |
+
 ---
 
 ## Boss Mobs
@@ -536,19 +530,11 @@ Negative resistance means the mob takes **extra** damage from that element. Affi
 |----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
 | 0 | -25 | 90 | 70 | 20 | 25 | 0 | -50 | 0 | 20 | 0 | 10 | 100 | 150 |
 
-**Spells:** Geyser
-
 ### Warden
 
 | Fire Aff | Fire Res | Water Aff | Water Res | Earth Aff | Earth Res | Air Aff | Air Res | Light Aff | Light Res | Dark Aff | Dark Res | Magic Aff | Magic Res |
 |----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
 | 20 | 30 | 0 | 20 | 60 | 50 | 0 | 20 | -40 | -30 | 30 | 60 | 20 | 60 |
-
-### Wither
-
-| Fire Aff | Fire Res | Water Aff | Water Res | Earth Aff | Earth Res | Air Aff | Air Res | Light Aff | Light Res | Dark Aff | Dark Res | Magic Aff | Magic Res |
-|----------|----------|-----------|-----------|-----------|-----------|---------|---------|-----------|-----------|----------|----------|-----------|-----------|
-| 0 | 75 | 40 | 60 | 20 | 15 | 30 | 50 | 0 | -50 | 30 | 55 | 50 | 100 |
 
 ---
 
@@ -572,40 +558,110 @@ Negative resistance means the mob takes **extra** damage from that element. Affi
 
 ### Extreme Resistances
 
-- **Ender Dragon** -- 150 Fire Resistance, 90 Air Resistance, 60 Dark/Magic Resistance. Immune to most magic except Light (vulnerable at -75) and Earth (-70)
-- **Elder Guardian** -- 150 Magic Resistance, 70 Water Resistance. Nearly immune to magic; use Fire, Air, or Light spells
-- **Wither** -- 100 Magic Resistance, 75 Fire Resistance, 60 Water Resistance. Weak to Light (-50)
-- **Warden** -- 60 Dark/Magic Resistance, 50 Earth Resistance. Vulnerable to Light (-30)
-- **Blaze** -- 100 Fire Resistance, completely immune to fire spells. Use Water (-50 vulnerability)
-- **Snow Golem** -- -100 Fire Resistance, instantly destroyed by fire spells
+- **Ender Dragon** -- 150 Fire Resistance, 90 Air Resistance, 60 Dark/Magic Resistance. Fire, Air, Dark and Magic spells are heavily reduced (damage from an element reaches zero when the caster's affinity is 100+ points below the resistance). Light spells are amplified x1.8 by its Dark affinity, and Earth spells deal full damage (its -70 Earth Resistance counts as 0 in the formula)
+- **Elder Guardian** -- 150 Magic Resistance, 70 Water Resistance. Magic and Water spells are heavily reduced; Fire and Air spells land at full effect (their -25/-50 resistances count as 0), and Light is resisted at +20
+- **Wither** -- 100 Magic Resistance, 75 Fire Resistance, 60 Water Resistance. It is on the undead roster, so Light spells deal double damage (its -50 Light Resistance itself counts as 0)
+- **Warden** -- 60 Dark/Magic Resistance, 50 Earth Resistance. Light spells deal full damage (its -30 Light Resistance counts as 0)
+- **Blaze** -- 100 Fire Resistance, which fully cancels fire spells from casters with 0 Fire Affinity (a caster with Fire Affinity still deals damage). Water spells land at full effect (its -50 Water Resistance counts as 0)
+- **Snow Golem** -- -100 Fire Resistance, which counts as 0 in the damage formula -- fire spells deal normal damage (not double, and not instant death)
 
 ### Extreme Vulnerabilities
 
-- **Enderman** -- -100 Water Resistance, takes massive water damage. Also weak to Light (-40)
-- **Drowned** -- -50 Fire AND -50 Light Resistance, extremely vulnerable to both
-- **Phantom** -- -70 Light Resistance, -30 Fire, -20 Earth. Use Light spells for massive damage
-- **Husk** -- -60 Light Resistance, -30 Water Resistance
-- **Zombified Piglin** -- -60 Light Resistance, -40 Water Resistance
-- **Stray** -- -50 Light Resistance, -30 Fire Resistance
+Negative resistances count as 0 in the damage formula, so they do **not** make a mob take extra damage -- the values below are the config numbers, but only positive resistances reduce damage. Where noted below, these mobs still take double Light damage because they are on the undead roster (Light spells deal x2.0 against undead targets).
+
+- **Enderman** -- -100 Water Resistance and -40 Light Resistance both count as 0: water and light spells deal normal damage
+- **Drowned** -- -50 Fire and -50 Light Resistance count as 0. As an undead mob, it takes double Light damage
+- **Phantom** -- -70 Light, -30 Fire and -20 Earth Resistance count as 0. As an undead mob, it takes double Light damage
+- **Husk** -- -60 Light and -30 Water Resistance count as 0. As an undead mob, it takes double Light damage
+- **Zombified Piglin** -- -60 Light and -40 Water Resistance count as 0. As an undead mob, it takes double Light damage
+- **Stray** -- -50 Light and -30 Fire Resistance count as 0. As an undead mob, it takes double Light damage
 
 ### Spell-Casting Mobs
 
-- **Evoker** -- The most dangerous spellcaster. Casts Fireball, Fire Blast, Air Blades, Lesser Heal, and Stealth. 90 Magic Affinity/95 Resistance makes it nearly immune to magic attacks
-- **Witch** -- Versatile caster with 5 spells (Fireball, Geyser, Water Pulse, Lesser Heal, Fire Blast). Balanced 20 resistance to all elements with 70 Magic Affinity
-- **Drowned** -- Casts Geyser, Water Pulse, Water Sphere. Water-themed attacks with 50 Water Resistance
-- **Guardian** -- Casts Water Pulse, Water Sphere. 50 Water Affinity/40 Resistance
-- **Elder Guardian** -- Casts Geyser. 90 Water Affinity with 150 Magic Resistance
-- **Skeleton** -- Casts Air Blades, Magic Missile, Air Burst. Air-themed attacks
-- **Skeletal Mage** (replaces Skeleton 10%) -- Casts Magic Missile, Stealth. Dark/Magic focused
-- **Zombie Mage** (replaces Zombie 7.5%) -- Casts Fireball, Earth Spike, Water Sphere. Multi-element
-- **Zombie Fighter** (replaces Zombie 10%) -- Casts Buff. Earth-focused melee enhancer
+Only Alkatraz's magic mobs cast spells -- vanilla mobs never do, even when their config lists spells. The magic casters are:
+
+- **Skeletal Mage** -- Magic Missile, Stealth
+- **Zombie Mage** -- Fireball, Earth Spike, Water Sphere
+- **Zombie Fighter** -- Buff
+- **Cinderbound Hexer** -- Fireball, Debuff, Air Burst
+- **Tideglass Acolyte** -- Water Sphere, Buff, Whirlpool
+- **Runebound Warden** -- Earthen Wall, Wind Barrier, Earth Spike
+- **Galehook Marauder** -- Blink, Air Burst, Magic Missile
+- **Lanternless Penitent** -- Stealth, Debuff, Magic Missile
+
+### Magic Mobs (Alkatraz)
+
+Custom magic mobs. Seven replace vanilla mobs on natural spawn; the Runebound Warden is summon-only (see below). The older Skeletal Mage, Zombie Mage and Zombie Fighter are covered in their tables above. Stats below **replace** the base mob's stats, not add to them.
+
+#### Cinderbound Hexer
+
+*Replaces Zombie (1.5% chance on natural spawn)*
+
+- **HP/Damage:** 28 HP, 7 attack damage
+- **Affinities:** Fire 18, Dark 10
+- **Resistances:** Fire 45, Dark 20, Magic 10; Water -30
+- **Spells:** Fireball, Debuff, Air Burst
+- **Behavior:** Ranged caster; maintains 10-16 blocks; casts at up to 18 blocks on a 140-tick cooldown; equipped with a wooden wand.
+
+#### Tideglass Acolyte
+
+*Replaces Drowned (100% chance on natural spawn)*
+
+- **HP/Damage:** 32 HP, 6 attack damage
+- **Affinities:** Water 28, Light 8
+- **Resistances:** Water 50, Light 15, Magic 10; Earth -25
+- **Spells:** Water Sphere, Buff, Whirlpool
+- **Behavior:** Ranged caster; maintains 8-14 blocks; casts at up to 16 blocks on a 160-tick cooldown; equipped with a wooden wand.
+
+#### Runebound Warden
+
+*Summon-only: never spawns naturally*
+
+- **HP/Damage/KB:** 80 HP, 10 attack damage, 0.8 knockback resistance
+- **Affinities:** Earth 40, Magic 15
+- **Resistances:** Earth 60, Fire 10; Air -25, Dark -20
+- **Spells:** Earthen Wall, Wind Barrier, Earth Spike
+- **Behavior:** Tanky melee caster; casts at up to 14 blocks on a 280-tick cooldown and also melee attacks; also targets villagers; equipped with a wooden wand.
+
+#### Galehook Marauder
+
+*Replaces Pillager (100% chance on natural spawn)*
+
+- **HP/Damage:** 24 HP, 5 attack damage
+- **Affinities:** Air 32, Magic 8
+- **Resistances:** Air 50, Magic 10; Earth -30, Water -10
+- **Spells:** Blink, Air Burst, Magic Missile
+- **Behavior:** Skirmisher; maintains 12-20 blocks; casts at up to 22 blocks on a 120-tick cooldown; equipped with a wooden wand.
+
+#### Lanternless Penitent
+
+*Replaces Skeleton (50% chance on natural spawn)*
+
+- **HP/Damage:** 30 HP, 4 attack damage
+- **Affinities:** Dark 35, Magic 10
+- **Resistances:** Dark 55, Magic 20; Light -35, Fire -10
+- **Spells:** Stealth, Debuff, Magic Missile
+- **Behavior:** Ranged caster; maintains 9-15 blocks; casts at up to 17 blocks on a 140-tick cooldown; equipped with a wooden wand.
 
 ### Spawn Replacements
 
-Some mobs have enhanced variants that replace them on natural spawn:
+Some mobs have enhanced variants that replace them on natural spawn (the Runebound Warden is the exception -- it is summon-only and never spawns naturally):
 
 | Base Mob | Variant | Spawn Chance | Notable Differences |
 |----------|---------|-------------|---------------------|
 | Zombie | Zombie Mage | 7.5% | Gains 3 offensive spells, higher resistances |
 | Zombie | Zombie Fighter | 10% | Gains Buff spell, same stats as base zombie |
+| Zombie | Cinderbound Hexer | 1.5% | Fire/dark ranged caster; gains Fireball, Debuff, Air Burst |
+| Drowned | Tideglass Acolyte | 100% | Water ranged caster; gains Water Sphere, Buff, Whirlpool |
 | Skeleton | Skeletal Mage | 10% | Dark affinity, gains Magic Missile and Stealth |
+| Skeleton | Lanternless Penitent | 50% | Dark skirmisher; gains Stealth, Debuff, Magic Missile |
+| Iron Golem | Runebound Warden | Summon only | Earth tank; gains Earthen Wall, Wind Barrier, Earth Spike |
+| Pillager | Galehook Marauder | 100% | Air skirmisher; gains Blink, Air Burst, Magic Missile |
+
+---
+
+## Summoning and Drops
+
+- **Summon:** `/alkatraz summon <mob_id> [count] [player|x,y,z]` spawns magic mobs (count 1-100; from the console a target player or coordinates are required). Requires `alkatraz.command.summon`.
+- **Magic stones:** magic mobs drop magic stones at a 75% base chance plus 10% per Looting level, dropping 1 to Looting+1 stones. Summoned zombies are excluded.
+- **Spawn reasons:** which spawns a magic mob can replace is configurable per mob (`spawn_reasons`, default `NATURAL`).
