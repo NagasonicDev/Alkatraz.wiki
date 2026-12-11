@@ -4,6 +4,35 @@ The research system allows players to spend **Research Points** to unlock new ab
 
 Research points are earned through gameplay. Each node has a cost, a set of prerequisites (parents), an objective that must be completed to finalize the unlock, and one or more rewards granted upon completion. Some nodes are hidden until their parents are unlocked.
 
+## Earning and Spending Research Points
+
+| Source | Points |
+|--------|--------|
+| Reaching max mastery on a spell | 10 |
+| Killing a magic mob | 3 |
+| Advancing a circle | 130 |
+
+These amounts are configurable under `research_points.sources` in `progression.yml`. World and group multipliers also apply.
+
+Open the research tree from the **Arcane Table** menu (right-click an Enchanting Table). The point cost is deducted when research is **started**; the node completes only once all of its objectives are met.
+
+### Placeholders
+
+| Placeholder | Shows |
+|-------------|-------|
+| `%alkatraz_stats_research_points%` | Current research points |
+| `%alkatraz_research_completed_count%` | Number of completed nodes |
+| `%alkatraz_research_has_<id>%` | Whether the node is completed |
+| `%alkatraz_research_state_<id>%` | Current state of the node |
+
+### For Developers
+
+- The public API in `api/.../progression/research/` exposes research data, and `ResearchCompletedEvent` fires when a node completes.
+- Spells can require research through the `research` requirement type.
+- Wand triggers support `on_research_complete`.
+- Node names and descriptions can be overridden in the language file with `override.research.nodes.<id>.name` / `.description`; category names can be overridden too.
+- Node and arrow icons can be changed in `texturepack.yml`.
+
 ---
 
 ## Categories
@@ -11,13 +40,13 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | Category | Display Name | Icon | Node Count |
 |----------|-------------|------|------------|
 | magic | &dMagic | ENCHANTING_TABLE | 19 |
-| fire | &cFire | BLAZE_POWDER | 13 |
+| fire | &cFire | BLAZE_POWDER | 12 |
 | water | &9Water | HEART_OF_THE_SEA | 13 |
 | earth | &2Earth | MOSS_BLOCK | 13 |
 | air | &fAir | FEATHER | 13 |
 | light | &eLight | GLOWSTONE_DUST | 13 |
-| dark | &8Dark | ECHO_SHARD | 13 |
-| **Total** | | | **97** |
+| dark | &8Dark | ECHO_SHARD | 12 |
+| **Total** | | | **95** |
 
 ---
 
@@ -51,6 +80,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 |------|--------|--------|---------|
 | magic_stat | arcaneKnowledge | 5 | +5 Arcane Knowledge. |
 | magic_stat | maxMana | 10 | +10 Maximum Mana. |
+| magic_stat | maxFocus | 20 | +20 Maximum Focus. |
 
 **Unlocks:**
 - Reveals the first elemental studies.
@@ -66,7 +96,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | LAPIS_LAZULI |
 | **Cost** | 25 |
-| **Position** | x: 0, y: -3 |
+| **Position** | x: -3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -99,7 +129,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | ENCHANTING_TABLE |
 | **Cost** | 25 |
-| **Position** | x: -3, y: -2 |
+| **Position** | x: -1, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -132,7 +162,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | WRITABLE_BOOK |
 | **Cost** | 25 |
-| **Position** | x: 3, y: -2 |
+| **Position** | x: 1, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -165,7 +195,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | NETHER_STAR |
 | **Cost** | 75 |
-| **Position** | x: 0, y: 3 |
+| **Position** | x: -5, y: 4 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -188,11 +218,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Marks the mage as ready for deeper elemental studies.
 
-**Edge Paths:**
-- From `mana_conservation`: (1, -2) → (1, 1)
-- From `ritual_geometry`: (-2, -1) → (-2, 1)
-- From `spellcraft_field_notes`: (2, -1) → (2, 1)
-
 ---
 
 ### focus_discipline
@@ -204,7 +229,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | CROSSBOW |
 | **Cost** | 25 |
-| **Position** | x: 3, y: 1 |
+| **Position** | x: 3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -222,6 +247,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | Type | Target | Amount | Display |
 |------|--------|--------|---------|
 | magic_stat | magicAffinity | 2 | +2 Magic Affinity. |
+| magic_stat | maxFocus | 10 | +10 Maximum Focus. |
 
 **Unlocks:**
 - Opens the path to applied combat magic.
@@ -237,7 +263,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | SHIELD |
 | **Cost** | 25 |
-| **Position** | x: -3, y: 1 |
+| **Position** | x: 5, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -259,9 +285,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Opens the path to advanced protective magic.
 
-**Edge Paths:**
-- From `awakened_focus`: (-2, 0)
-
 ---
 
 ### mana_reservoir
@@ -273,7 +296,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | LAPIS_BLOCK |
 | **Cost** | 50 |
-| **Position** | x: 0, y: -6 |
+| **Position** | x: -3, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -296,9 +319,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Unlocks deeper mana studies.
 
-**Edge Paths:**
-- From `ritual_geometry`: (-1, -5)
-
 ---
 
 ### spell_resonance
@@ -310,14 +330,14 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | ECHO_SHARD |
 | **Cost** | 60 |
-| **Position** | x: 5, y: -3 |
+| **Position** | x: 1, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
 - Find the frequency at which spells amplify each other.
 - Resonance turns a whisper into a roar.
 
-**Parents:** `spellcraft_notes`, `mana_conservation`
+**Parents:** `spellcraft_field_notes`, `mana_conservation`
 
 **Objectives:**
 | Display Name | Event | Amount |
@@ -343,14 +363,14 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | IRON_SWORD |
 | **Cost** | 60 |
-| **Position** | x: 5, y: 3 |
+| **Position** | x: 3, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
 - Apply spells under pressure when every second matters.
 - The battlefield is the harshest teacher, but the most honest.
 
-**Parents:** `focus_discipline`, `spellcraft_notes`
+**Parents:** `focus_discipline`, `spellcraft_field_notes`
 
 **Objectives:**
 | Display Name | Event | Amount | Filters |
@@ -377,7 +397,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | PRISMARINE_CRYSTALS |
 | **Cost** | 75 |
-| **Position** | x: 0, y: 6 |
+| **Position** | x: -5, y: 6 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -400,9 +420,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Unlocks the deepest mana channeling.
 
-**Edge Paths:**
-- From `disciplined_channel`: (1, 4) → (1, 5)
-
 ---
 
 ### barrier_weave
@@ -414,7 +431,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | IRON_DOOR |
 | **Cost** | 50 |
-| **Position** | x: -5, y: 3 |
+| **Position** | x: 5, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -436,10 +453,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Unlocks the grand defensive traditions.
 
-**Edge Paths:**
-- From `disciplined_channel`: (0, 2) → (-3, 1) → (-5, 2)
-- From `ward_craft`: (-4, 1) → (-5, 2)
-
 ---
 
 ### arcane_theory
@@ -451,7 +464,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | BOOK |
 | **Cost** | 75 |
-| **Position** | x: -5, y: -3 |
+| **Position** | x: -1, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -485,7 +498,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | DIAMOND |
 | **Cost** | 100 |
-| **Position** | x: 0, y: -9 |
+| **Position** | x: -3, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -509,9 +522,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Achieves the highest level of mana control.
 
-**Edge Paths:**
-- From `arcane_theory`: (-1, -7) → (-1, -8)
-
 ---
 
 ### spell_synthesis
@@ -523,7 +533,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | END_CRYSTAL |
 | **Cost** | 125 |
-| **Position** | x: 8, y: -5 |
+| **Position** | x: 1, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -546,9 +556,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Unlocks the synthesis of offensive spellcraft.
 
-**Edge Paths:**
-- From `spell_resonance`: (7, -4)
-
 ---
 
 ### battle_mage
@@ -560,7 +567,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | NETHERITE_SWORD |
 | **Cost** | 150 |
-| **Position** | x: 8, y: 5 |
+| **Position** | x: 3, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -594,7 +601,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | END_ROD |
 | **Cost** | 150 |
-| **Position** | x: 0, y: 9 |
+| **Position** | x: -5, y: 8 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -618,9 +625,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - The pinnacle of arcane understanding.
 
-**Edge Paths:**
-- From `combat_casting`: (1, 7) → (1, 8)
-
 ---
 
 ### grand_ward
@@ -632,7 +636,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | ENCHANTED_GOLDEN_APPLE |
 | **Cost** | 125 |
-| **Position** | x: -8, y: 5 |
+| **Position** | x: 5, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -655,9 +659,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Mastery of protective magic.
 
-**Edge Paths:**
-- From `barrier_weave`: (-7, 4) → (-8, 4)
-
 ---
 
 ### archmage
@@ -669,7 +670,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | magic |
 | **Icon** | DRAGON_EGG |
 | **Cost** | 150 |
-| **Position** | x: -8, y: -5 |
+| **Position** | x: -1, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -740,7 +741,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | FIRE_CHARGE |
 | **Cost** | 20 |
-| **Position** | x: 0, y: -3 |
+| **Position** | x: -3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -773,7 +774,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | MAGMA_CREAM |
 | **Cost** | 25 |
-| **Position** | x: 3, y: 2 |
+| **Position** | x: -2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -806,7 +807,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | SOUL_CAMPFIRE |
 | **Cost** | 20 |
-| **Position** | x: -3, y: 2 |
+| **Position** | x: -1, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -839,7 +840,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | FLINT_AND_STEEL |
 | **Cost** | 25 |
-| **Position** | x: -3, y: -1 |
+| **Position** | x: 2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -872,7 +873,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | CAMPFIRE |
 | **Cost** | 40 |
-| **Position** | x: 3, y: -1 |
+| **Position** | x: 3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -905,7 +906,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | SHIELD |
 | **Cost** | 50 |
-| **Position** | x: -5, y: 3 |
+| **Position** | x: 0, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -928,9 +929,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Unlocks the cinder ward technique.
 
-**Edge Paths:**
-- From `smoke_shroud`: (-4, 2)
-
 ---
 
 ### pyroclasm
@@ -942,14 +940,14 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | FIREWORK_STAR |
 | **Cost** | 60 |
-| **Position** | x: 5, y: -3 |
+| **Position** | x: -4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
 - Unleash destruction in its purest and most violent form.
 - Pyroclasm leaves nothing but ash and silence.
 
-**Parents:** `flame_study`, `ember_control`
+**Parents:** `flame_study`, `fire_ember_control`
 
 **Objectives:**
 | Display Name | Event | Amount | Filters |
@@ -975,14 +973,14 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | NETHER_WART |
 | **Cost** | 75 |
-| **Position** | x: 5, y: 3 |
+| **Position** | x: 4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
 - Surround yourself in a field of living flame that sears all who approach.
 - The aura does not distinguish between friend and foe.
 
-**Parents:** `ember_control`, `heat_siphon`
+**Parents:** `fire_ember_control`, `heat_siphon`
 
 **Objectives:**
 | Display Name | Event | Amount | Filters |
@@ -1009,7 +1007,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | WRITABLE_BOOK |
 | **Cost** | 60 |
-| **Position** | x: -5, y: -3 |
+| **Position** | x: 2, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1043,7 +1041,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | NETHERITE_INGOT |
 | **Cost** | 125 |
-| **Position** | x: 0, y: -9 |
+| **Position** | x: -4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -1066,9 +1064,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - The pinnacle of offensive fire magic.
 
-**Edge Paths:**
-- From `pyroclasm`: (1, -7) → (1, -8)
-
 ---
 
 ### hellfire_sovereign
@@ -1080,7 +1075,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | fire |
 | **Icon** | NETHER_STAR |
 | **Cost** | 150 |
-| **Position** | x: -8, y: 5 |
+| **Position** | x: 0, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -1104,46 +1099,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Mastery over all forms of fire.
 
-**Edge Paths:**
-- From `cinder_ward`: (-7, 4) → (-8, 4)
-
 ---
-
-### fire_inferno_rite
-
-| Property | Value |
-|----------|-------|
-| **Node ID** | `fire_inferno_rite` |
-| **Display Name** | &cInferno Rite |
-| **Category** | fire |
-| **Icon** | BLAZE_ROD |
-| **Cost** | 100 |
-| **Position** | x: 8, y: 5 |
-| **Visibility** | hidden_until_available: true |
-
-**Description:**
-- Call heat through motion, breath, and violent intent.
-- Only a focused mage can make destruction useful.
-
-**Parents:** `immolation_aura`, `pyroclasm`
-
-**Objectives:**
-| Display Name | Event | Amount | Filters |
-|-------------|-------|--------|---------|
-| Defeat ten enemies with Fire spells within eight blocks. | kill_with_spell | 10 | element: FIRE, max_distance: 8 |
-
-**Rewards:**
-| Type | Target | Amount | Display |
-|------|--------|--------|---------|
-| vanilla_attribute | GENERIC_ATTACK_SPEED | 0.05 | +0.05 Attack Speed. |
-| magic_stat | fireAffinity | 5 | +5 Fire Affinity. |
-
-**Unlocks:**
-- Completes the Inferno Rite.
-
----
-
-## Water
 
 ### water_first_tide
 
@@ -1188,7 +1144,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | PRISMARINE_SHARD |
 | **Cost** | 20 |
-| **Position** | x: 0, y: -3 |
+| **Position** | x: -3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1221,7 +1177,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | CLOCK |
 | **Cost** | 25 |
-| **Position** | x: 3, y: 2 |
+| **Position** | x: -2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1254,7 +1210,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | ICE |
 | **Cost** | 20 |
-| **Position** | x: -3, y: 2 |
+| **Position** | x: -1, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1287,7 +1243,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | CONDUIT |
 | **Cost** | 25 |
-| **Position** | x: -3, y: -1 |
+| **Position** | x: 2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1320,7 +1276,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | PRISMARINE_CRYSTALS |
 | **Cost** | 40 |
-| **Position** | x: 3, y: -1 |
+| **Position** | x: 3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1353,7 +1309,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | HEART_OF_THE_SEA |
 | **Cost** | 100 |
-| **Position** | x: 8, y: 5 |
+| **Position** | x: 4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -1386,7 +1342,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | BLUE_STAINED_GLASS |
 | **Cost** | 50 |
-| **Position** | x: -5, y: 3 |
+| **Position** | x: 0, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1409,9 +1365,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Creates powerful ice-based defenses.
 
-**Edge Paths:**
-- From `frost_ward`: (-4, 2)
-
 ---
 
 ### pressure_surge
@@ -1423,7 +1376,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | DIAMOND |
 | **Cost** | 60 |
-| **Position** | x: 5, y: -3 |
+| **Position** | x: -4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1456,7 +1409,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | GLISTERING_MELON_SLICE |
 | **Cost** | 75 |
-| **Position** | x: 5, y: 3 |
+| **Position** | x: 4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1490,7 +1443,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | BOOK |
 | **Cost** | 60 |
-| **Position** | x: -5, y: -3 |
+| **Position** | x: 2, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1524,7 +1477,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | NAUTILUS_SHELL |
 | **Cost** | 125 |
-| **Position** | x: 0, y: -9 |
+| **Position** | x: -4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -1547,9 +1500,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Achieves supreme mastery over deep water forces.
 
-**Edge Paths:**
-- From `pressure_surge`: (1, -7) → (1, -8)
-
 ---
 
 ### tidal_sovereign
@@ -1561,7 +1511,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | water |
 | **Icon** | TRIDENT |
 | **Cost** | 150 |
-| **Position** | x: -8, y: 5 |
+| **Position** | x: 0, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -1584,9 +1534,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 
 **Unlocks:**
 - Becomes the supreme water archmage.
-
-**Edge Paths:**
-- From `glacial_barrier`: (-7, 4) → (-8, 4)
 
 ---
 
@@ -1635,7 +1582,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | CRYING_OBSIDIAN |
 | **Cost** | 20 |
-| **Position** | x: 0, y: -3 |
+| **Position** | x: -3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1668,7 +1615,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | ANVIL |
 | **Cost** | 25 |
-| **Position** | x: 3, y: 2 |
+| **Position** | x: -2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1701,7 +1648,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | DEEPSLATE |
 | **Cost** | 20 |
-| **Position** | x: -3, y: 2 |
+| **Position** | x: -1, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1734,7 +1681,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | AMETHYST_SHARD |
 | **Cost** | 25 |
-| **Position** | x: -3, y: -1 |
+| **Position** | x: 2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1767,7 +1714,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | IRON_PICKAXE |
 | **Cost** | 40 |
-| **Position** | x: 3, y: -1 |
+| **Position** | x: 3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1800,7 +1747,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | AMETHYST_BLOCK |
 | **Cost** | 50 |
-| **Position** | x: -5, y: 3 |
+| **Position** | x: 0, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1823,9 +1770,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Deepens defensive earth attunement.
 
-**Edge Paths:**
-- From `bedrock_ward`: (-4, 2)
-
 ---
 
 ### seismic_focus
@@ -1837,7 +1781,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | POINTED_DRIPSTONE |
 | **Cost** | 60 |
-| **Position** | x: 5, y: -3 |
+| **Position** | x: -4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1870,7 +1814,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | DEEPSLATE_BRICKS |
 | **Cost** | 75 |
-| **Position** | x: 5, y: 3 |
+| **Position** | x: 4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1904,7 +1848,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | CRAFTING_TABLE |
 | **Cost** | 60 |
-| **Position** | x: -5, y: -3 |
+| **Position** | x: 2, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -1938,7 +1882,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | NETHERITE_BLOCK |
 | **Cost** | 125 |
-| **Position** | x: 0, y: -9 |
+| **Position** | x: -4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -1961,9 +1905,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Becomes the supreme earth archmage.
 
-**Edge Paths:**
-- From `seismic_focus`: (1, -7) → (1, -8)
-
 ---
 
 ### earth_bulwark_vow
@@ -1975,7 +1916,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | SHIELD |
 | **Cost** | 100 |
-| **Position** | x: 8, y: 5 |
+| **Position** | x: 4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -2009,7 +1950,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | earth |
 | **Icon** | GRINDSTONE |
 | **Cost** | 150 |
-| **Position** | x: -8, y: 5 |
+| **Position** | x: 0, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -2032,9 +1973,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 
 **Unlocks:**
 - Becomes a legendary earth guardian.
-
-**Edge Paths:**
-- From `crystal_resonance`: (-7, 4) → (-8, 4)
 
 ---
 
@@ -2083,7 +2021,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | PHANTOM_MEMBRANE |
 | **Cost** | 20 |
-| **Position** | x: 0, y: -3 |
+| **Position** | x: -3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2116,7 +2054,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | LIGHTNING_ROD |
 | **Cost** | 25 |
-| **Position** | x: 3, y: 2 |
+| **Position** | x: -2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2149,7 +2087,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | WHITE_WOOL |
 | **Cost** | 20 |
-| **Position** | x: -3, y: 2 |
+| **Position** | x: -1, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2182,7 +2120,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | FEATHER |
 | **Cost** | 25 |
-| **Position** | x: -3, y: -1 |
+| **Position** | x: 2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2215,7 +2153,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | RABBIT_FOOT |
 | **Cost** | 40 |
-| **Position** | x: 3, y: -1 |
+| **Position** | x: 3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2248,7 +2186,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | BARRIER |
 | **Cost** | 50 |
-| **Position** | x: -5, y: 3 |
+| **Position** | x: 0, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2271,9 +2209,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Advances protective air magic.
 
-**Edge Paths:**
-- From `squall_ward`: (-4, 2)
-
 ---
 
 ### tempest_focus
@@ -2285,7 +2220,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | IRON_SWORD |
 | **Cost** | 60 |
-| **Position** | x: 5, y: -3 |
+| **Position** | x: -4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2318,7 +2253,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | SHIELD |
 | **Cost** | 75 |
-| **Position** | x: 5, y: 3 |
+| **Position** | x: 4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2352,7 +2287,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | BOOK_AND_QUILL |
 | **Cost** | 60 |
-| **Position** | x: -5, y: -3 |
+| **Position** | x: 2, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2386,7 +2321,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | NETHER_STAR |
 | **Cost** | 125 |
-| **Position** | x: 0, y: -9 |
+| **Position** | x: -4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -2409,9 +2344,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Achieves total mastery over wind currents.
 
-**Edge Paths:**
-- From `tempest_focus`: (1, -7) → (1, -8)
-
 ---
 
 ### air_storm_eye
@@ -2423,7 +2355,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | PHANTOM_MEMBRANE |
 | **Cost** | 100 |
-| **Position** | x: 8, y: 5 |
+| **Position** | x: 4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -2456,7 +2388,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | air |
 | **Icon** | PHANTOM_MEMBRANE |
 | **Cost** | 150 |
-| **Position** | x: -8, y: 5 |
+| **Position** | x: 0, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -2479,9 +2411,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 
 **Unlocks:**
 - Masters the boundary between wind and shadow.
-
-**Edge Paths:**
-- From `skyward_barrier`: (-7, 4) → (-8, 4)
 
 ---
 
@@ -2530,7 +2459,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | GLOWSTONE_DUST |
 | **Cost** | 20 |
-| **Position** | x: 0, y: -3 |
+| **Position** | x: -3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2563,7 +2492,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | CRAFTING_TABLE |
 | **Cost** | 25 |
-| **Position** | x: 3, y: 2 |
+| **Position** | x: -2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2596,7 +2525,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | SHIELD |
 | **Cost** | 20 |
-| **Position** | x: -3, y: 2 |
+| **Position** | x: -1, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2629,7 +2558,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | BOOK_AND_QUILL |
 | **Cost** | 25 |
-| **Position** | x: -3, y: -1 |
+| **Position** | x: 2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2662,7 +2591,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | GOLDEN_APPLE |
 | **Cost** | 40 |
-| **Position** | x: 3, y: -1 |
+| **Position** | x: 3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2695,7 +2624,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | BEACON |
 | **Cost** | 50 |
-| **Position** | x: -5, y: 3 |
+| **Position** | x: 0, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2718,9 +2647,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Advances restorative light magic.
 
-**Edge Paths:**
-- From `aegis_light`: (-4, 2)
-
 ---
 
 ### solar_focus
@@ -2732,7 +2658,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | FIREWORK_STAR |
 | **Cost** | 60 |
-| **Position** | x: 5, y: -3 |
+| **Position** | x: -4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2765,7 +2691,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | GOLDEN_CHESTPLATE |
 | **Cost** | 75 |
-| **Position** | x: 5, y: 3 |
+| **Position** | x: 4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2799,7 +2725,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | ENCHANTED_BOOK |
 | **Cost** | 60 |
-| **Position** | x: -5, y: -3 |
+| **Position** | x: 2, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -2833,11 +2759,11 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | NETHER_STAR |
 | **Cost** | 125 |
-| **Position** | x: 0, y: -9 |
+| **Position** | x: -4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
-- Command every frequency of light from the faintest glow to the blinding radiance.
+- Command every frequency of light from the faintest glow to the blinding flare.
 - The sovereign does not merely heal; they redefine what it means to be whole.
 
 **Parents:** `solar_focus`, `sanctum_theory`
@@ -2856,9 +2782,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Achieves total mastery over radiant energy.
 
-**Edge Paths:**
-- From `solar_focus`: (1, -7) → (1, -8)
-
 ---
 
 ### light_radiant_oath
@@ -2870,7 +2793,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | GLOWSTONE |
 | **Cost** | 100 |
-| **Position** | x: 8, y: 5 |
+| **Position** | x: 4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -2904,12 +2827,12 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | light |
 | **Icon** | PHANTOM_MEMBRANE |
 | **Cost** | 150 |
-| **Position** | x: -8, y: 5 |
+| **Position** | x: 0, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
 - Move between the spaces where light pools and lingers.
-- Phantoms of radiance protect what mortals cannot see.
+- Phantoms of the dawn protect what mortals cannot see.
 
 **Parents:** `restoration_ward`, `bulwark_light`
 
@@ -2927,9 +2850,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 
 **Unlocks:**
 - Masters the boundary between light and shadow.
-
-**Edge Paths:**
-- From `restoration_ward`: (-7, 4) → (-8, 4)
 
 ---
 
@@ -2978,7 +2898,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | ECHO_SHARD |
 | **Cost** | 20 |
-| **Position** | x: 0, y: -3 |
+| **Position** | x: -3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -3011,7 +2931,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | WITHER_SKELETON_SKULL |
 | **Cost** | 25 |
-| **Position** | x: 3, y: 2 |
+| **Position** | x: -2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -3044,7 +2964,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | SCULK_SENSOR |
 | **Cost** | 20 |
-| **Position** | x: -3, y: 2 |
+| **Position** | x: -1, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -3077,7 +2997,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | WITHER_ROSE |
 | **Cost** | 25 |
-| **Position** | x: -3, y: -1 |
+| **Position** | x: 2, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -3110,7 +3030,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | SCULK |
 | **Cost** | 40 |
-| **Position** | x: 3, y: -1 |
+| **Position** | x: 3, y: 2 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -3143,7 +3063,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | SCULK_CATALYST |
 | **Cost** | 50 |
-| **Position** | x: -5, y: 3 |
+| **Position** | x: 0, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -3166,9 +3086,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Advances destructive dark magic.
 
-**Edge Paths:**
-- From `void_ward`: (-4, 2)
-
 ---
 
 ### shadow_focus
@@ -3180,7 +3097,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | NETHERITE_SWORD |
 | **Cost** | 60 |
-| **Position** | x: 5, y: -3 |
+| **Position** | x: -4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -3213,7 +3130,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | END_ROD |
 | **Cost** | 75 |
-| **Position** | x: 5, y: 3 |
+| **Position** | x: 4, y: 4 |
 | **Visibility** | hidden_until_available: false |
 
 **Description:**
@@ -3238,40 +3155,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 
 ---
 
-### oblivion_theory
-
-| Property | Value |
-|----------|-------|
-| **Node ID** | `oblivion_theory` |
-| **Display Name** | &5Oblivion Theory |
-| **Category** | dark |
-| **Icon** | WITHER_SKELETON_SKULL |
-| **Cost** | 60 |
-| **Position** | x: -5, y: -3 |
-| **Visibility** | hidden_until_available: false |
-
-**Description:**
-- Map the complete lifecycle of shadow from birth to consumption.
-- Theory turns raw destruction into repeatable annihilation.
-
-**Parents:** `entropy_theory`, `void_ward`
-
-**Objectives:**
-| Display Name | Event | Amount | Filters |
-|-------------|-------|--------|---------|
-| Cast twenty Dark spells. | spell_cast | 20 | element: DARK |
-
-**Rewards:**
-| Type | Target | Amount | Display |
-|------|--------|--------|---------|
-| magic_stat | arcaneKnowledge | 10 | +10 Arcane Knowledge. |
-| magic_stat | statPoints | 1 | +1 Stat Point. |
-
-**Unlocks:**
-- Unlocks advanced entropic theory.
-
----
-
 ### dark_eclipse_compact
 
 | Property | Value |
@@ -3281,7 +3164,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | BLACK_CANDLE |
 | **Cost** | 100 |
-| **Position** | x: 8, y: 5 |
+| **Position** | x: 4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -3315,14 +3198,14 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | NETHER_STAR |
 | **Cost** | 125 |
-| **Position** | x: 0, y: -9 |
+| **Position** | x: -4, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
 - Command every shadow from the faintest gloom to the all-consuming void.
 - The sovereign does not merely destroy; they redefine what it means to end.
 
-**Parents:** `shadow_focus`, `oblivion_theory`
+**Parents:** `shadow_focus`
 
 **Objectives:**
 | Display Name | Event | Amount | Filters |
@@ -3338,9 +3221,6 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Achieves total mastery over shadow currents.
 
-**Edge Paths:**
-- From `shadow_focus`: (1, -7) → (1, -8)
-
 ---
 
 ### eclipse_phantom
@@ -3352,7 +3232,7 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 | **Category** | dark |
 | **Icon** | PHANTOM_MEMBRANE |
 | **Cost** | 150 |
-| **Position** | x: -8, y: 5 |
+| **Position** | x: 0, y: 6 |
 | **Visibility** | hidden_until_available: true |
 
 **Description:**
@@ -3376,5 +3256,3 @@ Research points are earned through gameplay. Each node has a cost, a set of prer
 **Unlocks:**
 - Masters the boundary between void and shadow.
 
-**Edge Paths:**
-- From `abyssal_ward`: (-7, 4) → (-8, 4)
