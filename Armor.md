@@ -6,7 +6,7 @@ Alkatraz features four tiers of magical armor sets. Each set consists of 4 piece
 
 ## Armor Sets Overview
 
-| Set | Color | Tier | Total Max Mana | Total Armor |
+| Set | Color | Tier | Total Max Mana | Total Armor Bonus |
 |-----|-------|------|----------------|-------------|
 | **Apprentice** | Blue (#3344AA) | Starter | 100 | 0 |
 | **Scholar** | Purple (#8833AA) | Mid | 250 | 8 |
@@ -19,7 +19,7 @@ Alkatraz features four tiers of magical armor sets. Each set consists of 4 piece
 
 > *Simple gear for the aspiring wizard.*
 
-| Piece | Material | Max Mana | Mana Regen | Cast Time | Affinities | Armor | Engravings |
+| Piece | Material | Max Mana | Mana Regen | Cast Time | Affinities | Armor Bonus | Engravings |
 |-------|----------|----------|------------|-----------|------------|-------|------------|
 | Hat | Leather Helmet | +25 | -- | -- | -- | 0 | 0 |
 | Robe | Leather Chestplate | +40 | +1 | -- | -- | 0 | 0 |
@@ -39,7 +39,7 @@ Alkatraz features four tiers of magical armor sets. Each set consists of 4 piece
 
 > *Refined gear for the scholarly wizard.*
 
-| Piece | Material | Max Mana | Mana Regen | Cast Time | Affinities | Armor | Engravings |
+| Piece | Material | Max Mana | Mana Regen | Cast Time | Affinities | Armor Bonus | Engravings |
 |-------|----------|----------|------------|-----------|------------|-------|------------|
 | Hat | Leather Helmet | +65 | +1 | 0.98x | -- | 2 | 1 |
 | Robe | Leather Chestplate | +90 | +2 | -- | -- | 3 | 1 |
@@ -59,7 +59,7 @@ Alkatraz features four tiers of magical armor sets. Each set consists of 4 piece
 
 > *Powerful gear imbued with enchantments.*
 
-| Piece | Material | Max Mana | Mana Regen | Cast Time | Affinities | Armor | Engravings |
+| Piece | Material | Max Mana | Mana Regen | Cast Time | Affinities | Armor Bonus | Engravings |
 |-------|----------|----------|------------|-----------|------------|-------|------------|
 | Hat | Leather Helmet | +125 | +2 | 0.97x | All +2 | 4 | 1 |
 | Robe | Leather Chestplate | +175 | +3 | -- | All +2 | 5 | 1 |
@@ -79,7 +79,7 @@ Alkatraz features four tiers of magical armor sets. Each set consists of 4 piece
 
 > *Legendary gear of an archmage.*
 
-| Piece | Material | Max Mana | Mana Regen | Cast Time | Affinities | Armor | Engravings |
+| Piece | Material | Max Mana | Mana Regen | Cast Time | Affinities | Armor Bonus | Engravings |
 |-------|----------|----------|------------|-----------|------------|-------|------------|
 | Hat | Leather Helmet | +250 | +3 | 0.95x | All +5 | 6 | 2 |
 | Robe | Leather Chestplate | +350 | +5 | -- | All +5 | 8 | 2 |
@@ -116,11 +116,13 @@ Higher-tier armor pieces support engravings, allowing you to further customize y
 
 ## Crafting
 
-Armor pieces are crafted using leather as the base material with custom dye colors applied:
+Armor sets form an upgrade chain — each tier is crafted from the previous tier's piece plus extra ingredients, and every step has a circle gate:
 
-| Set | Dye Color |
-|-----|-----------|
-| Apprentice | Blue (#3344AA) |
-| Scholar | Purple (#8833AA) |
-| Enchanter | Red (#AA3333) |
-| Archmage | Gold (#FFCC88) |
+| Set | Dye Color | Crafting |
+|-----|-----------|----------|
+| Apprentice | Blue (#3344AA) | Base leather pieces |
+| Scholar | Purple (#8833AA) | Apprentice piece + Book + Leather (Circle 3+) |
+| Enchanter | Red (#AA3333) | Scholar piece + Blaze Powder + Arcane Ring (Circle 6+) |
+| Archmage | Gold (#FFCC88) | Enchanter piece + Nether Star + Leather (Circle 8+) |
+
+The dye colour is built into each piece's item definition, not applied during crafting.
