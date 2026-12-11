@@ -3,7 +3,7 @@
 
 # Scrolls
 
-Scrolls are single-use consumable items that cast a specific spell when used. They are equipped in the off-hand slot and consumed upon activation.
+Scrolls are single-use consumable items that teach (permanently unlock) a spell when right-clicked. They work similarly to spellbooks, and are consumed only when they successfully teach a spell you do not already know.
 
 ---
 
@@ -12,7 +12,7 @@ Scrolls are single-use consumable items that cast a specific spell when used. Th
 | Scroll | Spell ID | Element | Description |
 |--------|----------|---------|-------------|
 | **Scroll of Fireball** | `fireball` | Fire | A blazing scroll containing the secrets of fire magic. |
-| **Scroll of Magic Missile** | `magic_missile` | Arcane | A basic scroll for the aspiring arcane archer. |
+| **Scroll of Magic Missile** | `magic_missile` | None | A basic scroll for the aspiring arcane archer. |
 | **Scroll of Earth Spike** | `earth_spike` | Earth | A sturdy scroll etched with the strength of the earth. |
 | **Scroll of Air Burst** | `air_burst` | Air | A crackling scroll holding the force of the wind. |
 | **Scroll of Healing** | `heal` | Light | A soothing scroll imbued with restorative magic. |
@@ -22,15 +22,15 @@ Scrolls are single-use consumable items that cast a specific spell when used. Th
 ## Scroll Mechanics
 
 ### Usage
-1. Equip the scroll in your **off-hand** slot
-2. Activate the scroll to cast its associated spell
-3. The scroll is consumed upon use
+1. Right-click the scroll from your inventory (any hand)
+2. The scroll teaches you the associated spell permanently
+3. The scroll is consumed only after successfully teaching the spell. If you already know the spell (or do not meet its requirements), you get a message instead and the scroll is **not** consumed.
 
 ### Components
-All scrolls have the `scroll` component, which marks them as single-use consumables.
+All scrolls have the `scroll` component, which marks them as items that teach a spell on right-click.
 
 ### Spell Reference
-Each scroll references a spell by `spell_id`. The scroll casts the exact spell defined in the spell registry, using the scroll's inherent power.
+Each scroll references a spell by `spell_id`. When used, the scroll teaches the spell defined in the spell registry, permanently unlocking it for the player.
 
 ---
 
@@ -48,7 +48,7 @@ Each scroll references a spell by `spell_id`. The scroll casts the exact spell d
 
 - **Material**: Paper
 - **Spell**: `magic_missile`
-- **Element**: Arcane
+- **Element**: None
 
 ### Scroll of Earth Spike
 > *A sturdy scroll etched with the strength of the earth.*
@@ -73,6 +73,6 @@ Each scroll references a spell by `spell_id`. The scroll casts the exact spell d
 
 ---
 
-## Crafting
+## Obtaining Scrolls
 
-Scrolls are crafted using paper as the base material. Each scroll requires specific reagents corresponding to its spell's element. Scrolls are consumable -- once used, they must be crafted again.
+Scrolls currently have no crafting recipes and do not appear in any shipped loot tables or villager trades. Obtain them with `/alkatraz give`, the Item Editor, or custom content added by your server.
