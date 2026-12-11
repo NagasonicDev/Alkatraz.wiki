@@ -20,7 +20,7 @@ Add the Maven repository and dependency to your plugin:
 <dependency>
     <groupId>me.nagasonic</groupId>
     <artifactId>alkatraz-api</artifactId>
-    <version>0.9.1</version>
+    <version>1.0.0</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -28,10 +28,10 @@ Add the Maven repository and dependency to your plugin:
 **Gradle:**
 
 ```groovy
-compileOnly 'me.nagasonic:alkatraz-api:0.9.1'
+compileOnly 'me.nagasonic:alkatraz-api:1.0.0'
 ```
 
-> All API types live in the `me.nagasonic.alkatraz.api` package.
+> All API types live under the `me.nagasonic.alkatraz.api` package, in subpackages such as `api.spells`, `api.events`, `api.magic.*`, `api.mobs` and `api.recipe`.
 
 ---
 
@@ -58,7 +58,7 @@ compileOnly 'me.nagasonic:alkatraz-api:0.9.1'
 19. [Recipe API](#recipe-api)
 20. [DOM Utilities](#dom-utilities)
 21. [Permissions](#permissions)
-22. [Complete Example Plugin](#complete-example-plugin)
+22. [Example Plugin Skeleton](#example-plugin-skeleton)
 
 ---
 
@@ -99,10 +99,12 @@ Extend `Spell` and implement all abstract methods:
 ```java
 package com.example.spells;
 
+import me.nagasonic.alkatraz.Alkatraz;
 import me.nagasonic.alkatraz.api.Element;
 import me.nagasonic.alkatraz.api.events.SpellPrepareEvent;
 import me.nagasonic.alkatraz.api.spells.Spell;
 import org.bukkit.*;
+import org.bukkit.boss.BarColor;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -150,7 +152,7 @@ public class FireballSpell extends Spell {
         var world = start.getWorld();
 
         var step = new AtomicInteger(0);
-        Bukkit.getScheduler().runTaskTimer(this, task -> {
+        Bukkit.getScheduler().runTaskTimer(Alkatraz.getInstance(), task -> {
             if (step.get() > 20) { task.cancel(); return; }
             double t = step.getAndIncrement() / 20.0;
             var loc = start.clone().add(
@@ -177,7 +179,7 @@ public class FireballSpell extends Spell {
 
     @Override
     public int circleAction(LivingEntity caster, SpellPrepareEvent event) {
-        return Bukkit.getScheduler().scheduleSyncRepeatingTask(this, () -> {
+        return Bukkit.getScheduler().scheduleSyncRepeatingTask(Alkatraz.getInstance(), () -> {
             if (event.isCancelled()) return;
             var loc = caster.getEyeLocation().add(
                     caster.getEyeLocation().getDirection().multiply(2));
@@ -204,6 +206,8 @@ public class FireballSpell extends Spell {
     }
 }
 ```
+
+`Spell` is not a `Plugin`, so scheduled tasks are owned by the Alkatraz plugin instance (`Alkatraz.getInstance()`).
 
 ### Abstract Methods
 
@@ -260,7 +264,7 @@ SpellAPI.registerSpell(spell);
 | `getSpell(String id)` | `Spell` (nullable) | Look up a spell by ID |
 | `getSpellByCode(String code)` | `Spell` (nullable) | Look up a spell by cast code |
 | `getAllSpells()` | `Map<String, Spell>` | All registered spells |
-| `canCast(Player, Spell)` | `boolean` | Checks enabled + circle level |
+| `canCast(Player, Spell)` | `boolean` | Checks the spell is enabled and the player's magic circle is at least `spell.getRequiredCircle()`. The circle comes from the injected `StatsProvider`, falling back to the `ProfileProvider`; if neither is available it returns `false` |
 | `getProfile(OfflinePlayer)` | `MagicProfileView` (nullable) | Get a player's magic profile |
 | `getProfile(UUID)` | `MagicProfileView` (nullable) | Get a player's magic profile by UUID |
 | `saveProfile(MagicProfileView)` | `void` | Persist a profile |
@@ -269,14 +273,14 @@ SpellAPI.registerSpell(spell);
 
 ## Listening to Spell Events
 
-Alkatraz fires Bukkit events you can listen to:
+For built-in spells Alkatraz fires **both** event families for each cast: first the core event in `me.nagasonic.alkatraz.events.*` (plugin jar only), then its same-named counterpart in `me.nagasonic.alkatraz.api.events.*`, propagating cancellation both ways. Pick **one** family to listen to -- listening to both handles every cast twice:
 
-| Event | Description |
-|-------|-------------|
-| `SpellPrepareEvent` | Fired when any entity begins casting (Cancellable). Access `getCaster()`, `getSpell()`, `getWand()` |
-| `PlayerSpellPrepareEvent` | Same as above, but `getCaster()` is guaranteed to return a `Player` |
-| `CastEvent` | Fired when any entity fires a spell (Cancellable). Same accessors |
-| `PlayerCastEvent` | Same as above, but `getCaster()` is guaranteed to return a `Player` |
+| Event | Fired for built-in spells? |
+|-------|---------------------------|
+| `api.events.SpellPrepareEvent` | No (mob prepare has no api counterpart; the core `SpellPrepareEvent` still fires) |
+| `api.events.PlayerSpellPrepareEvent` | Yes, right after the core event |
+| `api.events.CastEvent` | Yes, right after the core event (player and mob casts) |
+| `api.events.PlayerCastEvent` | Yes, right after the core event |
 
 ```java
 public class MyListener implements Listener {
@@ -319,14 +323,21 @@ if (profile != null) {
 
 | Method | Type | Description |
 |--------|------|-------------|
-| `getCircleLevel()` / `setCircleLevel(int)` | `int` | Current magic circle (1-9) |
+| `getCircleLevel()` / `setCircleLevel(int)` | `int` | Current magic circle (0-9) |
 | `getStatPoints()` / `setStatPoints(int)` | `int` | Unspent stat points |
 | `getMana()` / `setMana(double)` | `double` | Current mana |
 | `getMaxMana()` / `setMaxMana(double)` | `double` | Maximum mana |
-| `getManaRegeneration()` | `double` | Mana regen rate |
-| `getExperience()` | `double` | Total experience |
-| `getArcaneKnowledge()` | `double` | Arcane knowledge |
-| `getResearchPoints()` | `int` | Unspent research points |
+| `getManaRegeneration()` / `setManaRegeneration(double)` | `double` | Mana regen rate |
+| `getFocus()` / `setFocus(double)` | `double` | Current focus |
+| `getMaxFocus()` / `setMaxFocus(double)` | `double` | Maximum focus |
+| `getExperience()` / `setExperience(double)` | `double` | Total experience |
+| `getArcaneKnowledge()` / `setArcaneKnowledge(double)` | `double` | Arcane knowledge |
+| `getResearchPoints()` / `setResearchPoints(int)` | `int` | Unspent research points |
+| `getResetTokens()` / `setResetTokens(int)` | `int` | Remaining stat reset tokens |
+| `getMagicAffinity()` / `setMagicAffinity(double)` | `double` | Global magic affinity |
+| `getMagicResistance()` / `setMagicResistance(double)` | `double` | Global magic resistance |
+| `getDisguise()` / `setDisguise(String)` | `String` | Current disguise player name |
+| `getCastMode()` / `setCastMode(String)` | `String` | Current cast mode (code/hotbar) |
 
 ### Element Stats
 
@@ -343,6 +354,9 @@ if (profile != null) {
 | `hasDiscoveredSpell(String)` | `boolean` | Whether the player knows a spell |
 | `getAllDiscoveredSpellTypes()` | `Collection<String>` | All discovered spell IDs |
 | `getSpellMastery(String)` | `int` | Mastery level of a spell |
+| `setSpellMastery(String, int)` | `void` | Set mastery level for a spell |
+| `getCooldown(String)` | `Long` (nullable) | Cooldown end timestamp for a spell |
+| `setCooldown(String, Long)` | `void` | Set cooldown end timestamp for a spell (`null` clears) |
 
 ### Research
 
@@ -401,6 +415,8 @@ boolean exists = MagicItemRegistries.ITEM_DEFINITIONS.isRegistered(
 // Iterate all
 Collection<ItemDefinition> all = MagicItemRegistries.ITEM_DEFINITIONS.values();
 ```
+
+Also available (1.0.0): `remove(key)`, `clear()`, `registerAll(...)`, `get(String)`/`require(String)`, `asMap()`, and `keySet()` on every registry; `MagicItemRegistries.clearNamespace(namespace)` to clear one namespace; and `ComponentHandlerRegistry.unregister(...)`/`clear()` (registering a duplicate handler key now throws). `api.playerdata.Profile` also gained `addToStringSet`/`removeFromStringSet`/`removeIfFromStringSet` string-set mutators (its getters return unmodifiable views). The mob AI surface in `me.nagasonic.alkatraz.api.ai.*` (`AiProfile`/`AiSpec`, `MagicAiService`, `MagicBrainService`, `GoalBrain`, `GoalFlag`, ...) has no stable external contract yet -- treat it as internal/unsupported.
 
 ### Namespaced Keys
 
@@ -484,7 +500,7 @@ import me.nagasonic.alkatraz.api.magic.registry.MagicKeys;
 var instance = MagicItemInstance.createDefault(
     MagicKeys.alkatraz("magic_sword"));
 
-// Add modifiers (engravings)
+// Add a modifier (engravings are a separate list: instance.addEngraving(...))
 instance.addModifier(MagicKeys.alkatraz("fire_rune"));
 
 // Store progression data
@@ -501,7 +517,7 @@ List<Engraving> engs = instance.engravings();
 Map<String, Object> prog = instance.progression();
 Map<String, Object> custom = instance.customData();
 
-// Copy for independent mutation
+// Copy: same instanceId, independent collections
 var copy = instance.copy();
 ```
 
@@ -586,7 +602,7 @@ public class CircleBonusSource implements AttributeSource {
 ```java
 import me.nagasonic.alkatraz.api.magic.attribute.AttributeService;
 
-// Register the source
+// Register the source (keep a reference so you can unregister it on disable)
 AttributeService.getInstance().registerSource(new CircleBonusSource());
 
 // Query a single attribute
@@ -599,6 +615,8 @@ var snapshot = AttributeService.getInstance().snapshot(player, ctx);
 double val = snapshot.get(MagicKeys.alkatraz("spell_power"), 0.0);
 Map<NamespacedKey, Double> all = snapshot.asMap();
 ```
+
+Keep a reference to your source and call `AttributeService.getInstance().removeSource(source)` in `onDisable` to unregister it.
 
 ### AttributeContribution Operations
 
@@ -824,9 +842,18 @@ A `TriggerType` defines when effects fire. A `TriggerBinding` connects a trigger
 | Key | Description |
 |-----|-------------|
 | `alkatraz:on_equip` | When the item is equipped |
+| `alkatraz:on_unequip` | When the item is unequipped |
 | `alkatraz:on_spell_cast` | When a spell is cast |
 | `alkatraz:on_spell_hit` | When a spell hits a target |
 | `alkatraz:on_kill` | When an entity is killed |
+| `alkatraz:on_damage_dealt` | When the holder deals damage |
+| `alkatraz:on_projectile_hit` | When a projectile fired by the holder hits an entity |
+| `alkatraz:on_sneak` | When the holder starts sneaking |
+| `alkatraz:on_jump` | When the holder jumps |
+| `alkatraz:on_day` | When day starts |
+| `alkatraz:on_region_enter` | When the holder enters a WorldGuard region |
+
+These are examples only: core registers around 100 built-in trigger types in `MagicItemBootstrap` (`registerTrigger(...)`); see that class for the full list.
 
 ### Registering a Custom Trigger Type
 
@@ -897,6 +924,7 @@ Internal trigger events (not Bukkit events) are fired by the core pipeline:
 |-------|-----|---------------------|
 | `SpellCastTriggerEvent` | `alkatraz:on_spell_cast` | `caster()` |
 | `SpellHitTriggerEvent` | `alkatraz:on_spell_hit` | `caster()`, `hitTarget()` |
+| `ProjectileHitTriggerEvent` | `alkatraz:on_projectile_hit` | `shooter()`, `hitTarget()` |
 | `EquipTriggerEvent` | `alkatraz:on_equip` | `player()` |
 | `EntityKilledTriggerEvent` | `alkatraz:on_kill` | `killer()`, `victim()` |
 
@@ -942,13 +970,13 @@ The `EquipmentSlot` class extends vanilla slots with virtual slots for accessori
 
 | Constant | Virtual? | Description |
 |----------|----------|-------------|
-| `MAIN_HAND` | No | Vanilla main hand |
-| `OFF_HAND` | No | Vanilla off hand |
+| `MAIN_HAND` | No | Main hand (wraps the vanilla slot) |
+| `OFF_HAND` | No | Off hand (wraps the vanilla slot) |
 | `HEAD` | No | Helmet slot |
 | `CHEST` | No | Chestplate slot |
 | `LEGS` | No | Leggings slot |
 | `FEET` | No | Boots slot |
-| `BODY` | No | Body slot |
+| `BODY` | Yes | Body slot |
 | `RING` | Yes | Ring accessory |
 | `NECKLACE` | Yes | Necklace accessory |
 | `BRACELET` | Yes | Bracelet accessory |
@@ -1049,9 +1077,10 @@ Map<String, ArcaneKnowledgeSource> all = ArcaneKnowledgeRegistry.all();
 ```java
 import me.nagasonic.alkatraz.api.mobs.MagicEntityType;
 
-// Built-in types
+// Built-in types (8 total)
 for (MagicEntityType type : MagicEntityType.values()) {
-    // ZOMBIE_MAGE, ZOMBIE_FIGHTER, SKELETAL_MAGE
+    // ZOMBIE_MAGE, ZOMBIE_FIGHTER, SKELETAL_MAGE, CINDERBOUND_HEXER,
+    // TIDEGLASS_ACOLYTE, RUNEBOUND_WARDEN, GALEHOOK_MARAUDER, LANTERNLESS_PENITENT
 }
 
 Optional<MagicEntityType> resolved = MagicEntityType.fromId("zombie_mage");
@@ -1073,19 +1102,47 @@ boolean hasRangeKeeping = castConfig.hasRangeKeeping();
 
 ### Mob Brain
 
-Build a declarative AI description for magic mobs:
+Build a declarative AI description for magic mobs with `GoalBrain`. A `Goal` is a version-agnostic behaviour unit that receives a `MobBrainContext`:
 
 ```java
-import me.nagasonic.alkatraz.api.mobs.MobBrain;
+import me.nagasonic.alkatraz.api.mobs.Goal;
+import me.nagasonic.alkatraz.api.mobs.GoalBrain;
+import me.nagasonic.alkatraz.api.mobs.MobBrainContext;
+import me.nagasonic.alkatraz.api.mobs.NativeGoalSpec;
+import org.bukkit.entity.Player;
 
-var brain = MobBrain.builder()
-    .canSwim(true)
-    .spellCast(castConfig)
-    .meleeAttack(true)
-    .lookAtPlayerRange(8.0f)
-    .randomStroll(true)
+// A custom goal: back away while the target is closer than `distance`.
+public class KeepDistanceGoal implements Goal {
+
+    private final double distance;
+
+    public KeepDistanceGoal(double distance) {
+        this.distance = distance;
+    }
+
+    @Override
+    public boolean canStart(MobBrainContext context) {
+        return context.getTarget() != null;
+    }
+
+    @Override
+    public void tick(MobBrainContext context) {
+        var target = context.getTarget();
+        if (target != null && context.distanceSq(target) < distance * distance) {
+            context.strafeAwayFrom(target.getLocation(), distance, 1.0);
+        }
+    }
+}
+
+// Compose a brain from api goals and native (vanilla) goal specs.
+var brain = GoalBrain.builder()
+    .addNative(1, new NativeGoalSpec.Float())
+    .addGoal(2, new KeepDistanceGoal(8.0))
+    .addNativeTarget(2, new NativeGoalSpec.NearestAttackableTarget(Player.class, true))
     .build();
 ```
+
+`addGoal`/`addTargetGoal` take an api `Goal`, while `addNative`/`addNativeTarget` take a `NativeGoalSpec`; lower priority numbers run first.
 
 ---
 
@@ -1094,6 +1151,8 @@ var brain = MobBrain.builder()
 The recipe manager exposes a public API for querying and mutating recipes, listening for unlocks, and extending the recipe system with custom requirement types and crafting adapters.
 
 ### RecipeManagerAPI
+
+> **Note:** `RecipeManagerAPI` lives in the `alkatraz-core` module (package `me.nagasonic.alkatraz.items.magic.recipe`), not `alkatraz-api`. Only `alkatraz-api` is published to the Maven repository, so external plugins should depend on `alkatraz-api`; `alkatraz-core` ships inside the Alkatraz plugin jar and is not available as a dependency.
 
 Obtain the API instance from `Alkatraz.getRecipeManager()`:
 
@@ -1153,6 +1212,7 @@ Implement the `RecipeRequirement` contract from the `api` module and register it
 ```java
 import me.nagasonic.alkatraz.Alkatraz;
 import me.nagasonic.alkatraz.api.recipe.RecipeRequirement;
+import me.nagasonic.alkatraz.configuration.requirement.RecipeRequirementAdapter;
 import org.bukkit.entity.Player;
 
 // 1. Implement the requirement
@@ -1173,14 +1233,8 @@ public class HasDiamondsRequirement implements RecipeRequirement {
 
 // 2. Register the type; the builder receives the recipe's requirement section
 Alkatraz.getRecipeManager().registerRequirementType("has_diamonds", (spell, section) ->
-    new me.nagasonic.alkatraz.configuration.requirement.Requirement() {
-        private final RecipeRequirement req =
-            new HasDiamondsRequirement(section.getInt("count", 1));
-
-        @Override public boolean isMet(Player p) { return req.isMet(p); }
-        @Override public String getDescription() { return req.getDescription(); }
-        @Override public int getProgress(Player p) { return req.getProgress(p); }
-    });
+    new RecipeRequirementAdapter(
+        new HasDiamondsRequirement(section.getInt("count", 1))));
 ```
 
 The registered type can then be used in any `magic/recipes/*.yml`:
@@ -1250,8 +1304,8 @@ import me.nagasonic.alkatraz.api.dom.Permission;
 boolean has = Permission.hasPermission(player, Permission.ALL_SPELLS);
 
 // Get the permission string
-String perm = Permission.COMMAND_CAST.getPermissionString();
-// "alkatraz.command.cast"
+String perm = Permission.COMMAND_GIVE.getPermissionString();
+// "alkatraz.command.give"
 ```
 
 | Permission | String |
@@ -1266,17 +1320,35 @@ String perm = Permission.COMMAND_CAST.getPermissionString();
 | `COMMAND_STATS_OTHER` | `alkatraz.command.stats.other` |
 | `COMMAND_RELOAD` | `alkatraz.command.reload` |
 | `COMMAND_SUMMON` | `alkatraz.command.summon` |
-| `COMMAND_CAST` | `alkatraz.command.cast` |
 | `COMMAND_CONVERT` | `alkatraz.command.convert` |
 | `COMMAND_EQUIPMENT` | `alkatraz.command.equipment` |
+| `COMMAND_EDITOR` | `alkatraz.command.editor` |
 | `COMMAND_PROFILE` | `alkatraz.command.profile` |
 | `ALL_SPELLS` | `alkatraz.allspells` |
+| `RECIPE_BOOK` | `alkatraz.recipebook` |
+| `COMMAND_RECIPE_UNLOCK` | `alkatraz.recipe.unlock` |
+| `COMMAND_RECIPE_LOCK` | `alkatraz.recipe.lock` |
+| `COMMAND_RECIPE_RELOAD` | `alkatraz.recipe.reload` |
+| `COMMAND_RECIPE_GIVE` | `alkatraz.recipe.give` |
+| `COMMAND_RECIPE_CHECK` | `alkatraz.recipe.check` |
+| `RECIPES_VIEW` | `alkatraz.recipes.view` |
+| `RECIPES_VIEW_LOCKED` | `alkatraz.recipes.view.locked` |
+| `RECIPES_EDIT` | `alkatraz.recipes.edit` |
+| `RECIPES_DELETE` | `alkatraz.recipes.delete` |
+| `RECIPES_CREATE` | `alkatraz.recipes.create` |
+| `NO_COOLDOWN` | `alkatraz.nocooldown` |
+| `REGION_BYPASS` | `alkatraz.bypass.regions` |
+| `COMMAND_DEBUG` | `alkatraz.command.debug` |
+| `COMMAND_MODIFIER` | `alkatraz.command.modifier` |
+| `COMMAND_BOOSTER` | `alkatraz.command.booster` |
+| `COMMAND_CONFIG` | `alkatraz.command.config` |
+| `COMMAND_DIAGNOSE` | `alkatraz.command.diagnose` |
 
 ---
 
-## Complete Example Plugin
+## Example Plugin Skeleton
 
-Below is a minimal but complete plugin that demonstrates the major API features:
+Below is a skeleton that ties the major API features together. It is not a complete plugin on its own: `ExampleSpell`, `ExampleListener` and `CircleBonusSource` stand in for the custom classes shown in the earlier sections.
 
 ```java
 package au.nagasonic.alkatrazTestPlugin;
@@ -1343,3 +1415,5 @@ public class ExamplePlugin extends JavaPlugin {
 ```
 
 For a full working example with all subcommands demonstrating every API type, see the [AlkatrazTestPlugin](https://github.com/NagasonicDev/AlkatrazTestPlugin) repository.
+
+Other public API surfaces not covered on this page include the AI task framework (`api.ai.task.*`), `TreeGUI`, `PlayerStats`, `ProfileProvider`, `SpellOption` and `SpellValidator`.
