@@ -1,6 +1,6 @@
 # Configuration
 
-This page is for server administrators who want to configure Alkatraz.
+This page is for server administrators who want to configure Alkatraz. On first run the plugin extracts these files into `plugins/Alkatraz/`: `config.yml`, `progression.yml`, `research.yml`, `boosters.yml` (plus the runtime `boosters_active.yml`), `modifiers.yml`, `loot.yml`, `texturepack.yml`, `spells/domains.yml`, `mobs/*.yml`, `brains/*.yml`, `magic/items/*.yml`, `magic/recipes/*.yml`, `magic/engravings/*.yml`, and `lang/*.lang`.
 
 ---
 
@@ -13,7 +13,7 @@ Located at `plugins/Alkatraz/config.yml`:
 check_updates: true
 
 # Determines how much info is logged.
-# Allowed values: low, normal, high, very high, debug
+# Allowed values: low, normal, high, very_high, debug
 verbose: normal
 
 # The amount of stat points a player starts with. DEFAULT: 5
@@ -27,6 +27,12 @@ affinity_per_point: 10
 
 # How much resistance you gain from investing 1 stat point. DEFAULT: 10
 resistance_per_point: 10
+
+# Diminishing-returns exponent applied to invested stat points.
+# affinity = affinity_per_point * points ^ affinity_exponent. DEFAULT: 0.65
+affinity_exponent: 0.65
+# Same formula for resistance. DEFAULT: 0.65
+resistance_exponent: 0.65
 
 # The delay (ticks) of spawning the magic circle particles. DEFAULT: 10
 circle_ticks: 10
@@ -102,6 +108,7 @@ imbuing:
 
 # Recipe unlock notifications
 recipes:
+  unlock_check_interval_ticks: 60  # How often (ticks) the passive unlock sweep runs
   unlock_notifications:
     chat: true
     title: true
@@ -115,7 +122,51 @@ placeholders:
     enabled: true
     refresh_interval_minutes: 5
     max_entries: 10
+
+# Focus system (FocusConfig). Gates, regen, penalties and the bossbar are disabled when enabled:false.
+focus:
+  enabled: true
+  max_focus: 250
+  regen_base: 2.0
+  regen_growth_factor: 1.5
+  regen_max: 25.0
+  movement:
+    penalty_per_speed: 0.02
+    max_penalty_ratio: 0.55
+  damage:
+    factor: 1.0
+  low_health:
+    threshold: 6.0
+    multiplier: 0.5
+
+# Particle performance (ParticleConfig).
+particles:
+  enabled: true
+  dense_radius: 12
+  max_radius: 32
+  min_scale: 0.25
+  caster_full_density: true
+
+# ==============================
+# Combat
+# ==============================
+combat:
+  # Multiplier applied to spell damage dealt to boss entities. 1.0 disables the guard.
+  boss_damage_multiplier: 0.6
+
+# ==============================
+# Magic mobs
+# ==============================
+mobs:
+  strength_scaling:
+    enabled: true
+    # Half-extent of the box scanned for nearby players at spawn.
+    radius: 50
+    affinity_factor: 0.25
+    resistance_factor: 0.25
 ```
+
+One optional key is not shipped in the default `config.yml`: `language` (default `english`), the language file stem under `plugins/Alkatraz/language/`. Add it only if you install an extra language file.
 
 ---
 
@@ -125,24 +176,24 @@ Spells are configured in `plugins/Alkatraz/spells/<spell_id>.yml`. Each file def
 
 ```yaml
 id: 'fireball'
-display_name: '&6Fireball'
-description:
-  - '&7A small ball of fire that can be shot'
-  - '&7at an enemy.'
 enabled: true              # Set to false to disable a spell
-element: 'FIRE'
+element: 'FIRE'            # NONE means damage scales only with magic damage
 code: 'LLLLL'              # 5-character cast code (R/L/S)
-level: 1
-cooldown: 3                # Seconds
+level: 1                   # Magic circle required to cast
+required_focus: 20
+cooldown: 4                # Seconds
 cast_time: 0.5             # Seconds
 mana_cost: 15
 maximum_mastery: 100
-power: 2                   # Base damage
+power: 3.0                 # Base damage
+role: 'BURST'              # What the spell is judged on (used by SpellBudgetTest)
 mastery_bar_color: 'RED'
 gui_item: 'FIRE_CHARGE'
+gui_custom_model_data: 4102
+cast_sound: 'ITEM_FIRECHARGE_USE'
 ```
 
-Type-specific fields (e.g., `power`, `max_hitpoints`, `base_heal`, `radius`, `duration`, `damage_per_tick`, `pull_strength`) vary by spell.
+Type-specific fields (e.g., `max_hitpoints`, `base_heal`, `radius`, `duration`, `damage_per_tick`, `pull_strength`) vary by spell. Spell display names and descriptions are **not** in these files: they come from the language files (`spells.<id without underscores>.name` / `spells.<id without underscores>.description`).
 
 ---
 
@@ -176,6 +227,22 @@ Option values can have:
 -   **requirements** -- Conditions to unlock the value (circle level, mastery, permission)
 -   **impacts** -- Effects when the value is selected (stat modifiers, mana cost changes, tags)
 
+### Player-versus-player damage cap
+
+Damaging spells can declare `pvp_damage_cap` in their `*_options.yml` files. It is the per-spell ceiling on health damage that spell may deal to another player; PvE damage is unaffected. The value is defined per spell in that spell's own options file.
+
+| Spell options file | Default |
+|--------------------|---------|
+| `dragons_wake_options.yml` | 4.0 HP |
+| `abyssal_dominion_options.yml` | 6.0 HP |
+| `phoenix_reprieve_options.yml` | 4.0 HP (health floor) |
+| `riptide_convoy_options.yml` | 2.0 HP |
+| `infernal_sovereignty_options.yml` | 12.0 HP |
+| `starfall_crucible_options.yml` | 9.0 HP |
+| `titans_causeway_options.yml` | 9.0 HP |
+
+Domain spells additionally define per-element PvP caps in `spells/domains.yml`.
+
 ### Requirement Types
 
 | Type | Description |
@@ -190,6 +257,10 @@ Option values can have:
 | `spell_mastery` | Requires mastery of a specific spell |
 | `spell_discovered` | Requires a specific spell to be discovered |
 | `mastered_spell_count` | Requires N mastered spells of a given circle |
+| `xp_level` | Requires a minimum XP level |
+| `playtime` | Requires a minimum playtime |
+| `world` | Requires being in a specific world |
+| `recipe_unlocked` | Requires a recipe to be unlocked |
 
 ### Impact Types
 
@@ -199,6 +270,7 @@ Option values can have:
 | `mana_cost` | Changes mana cost |
 | `tag` | Applies a tag to the spell |
 | `cast_modifier` | Applies attribute/stat/potion effect during cast |
+| `cooldown` | Modifies the spell cooldown |
 
 ---
 
@@ -224,6 +296,10 @@ arcane_knowledge:
         8: 179
         9: 340
 
+# Mana recovers by this percentage of the maximum pool every second.
+mana:
+  regeneration_percent: 1.0
+
 research_points:
   sources:
     mastery_max:
@@ -234,7 +310,7 @@ research_points:
       amount: 3
     circle_up_bonus:
       enabled: true
-      amount: 50
+      amount: 130
 
 circle:
   auto_advance: true
@@ -242,7 +318,8 @@ circle:
     1:
       stat_points: 5
       max_mana: 200
-      mana_regeneration: 2
+      max_focus: 110
+      mana_regeneration: 1
       magic_affinity: 2
       magic_resistance: 1
       requirements:
@@ -254,6 +331,8 @@ circle:
           description: "Requires max mastery Magic Missile"
 ```
 
+The file also ships a top-level `multipliers:` block (`global: 1.0`, `worlds: {}`, `groups: {}`) scaling arcane knowledge/research gains per world or progression group; the groups named there are what the `group` booster scope targets.
+
 ---
 
 ## Magic Item Configuration
@@ -261,39 +340,44 @@ circle:
 Items are defined in YAML files under `magic/items/`:
 
 ```yaml
-id: 'reinforced_wand'
-display_name: '&r&9Reinforced Wand'
+key: alkatraz:reinforced_wand   # Required, namespaced
 material: BLAZE_ROD
+custom_model_data: 1002
+display_name: '&r&fReinforced Wand'
 lore:
-  - '&7A wand forged in dragonfire.'
+  - '&7A reinforced wand capable of'
+  - '&7holding engraved upgrades.'
+max_engravings: 2
 components:
-  - wand
-  - mana_container
-  - socket_holder
+  - alkatraz:wand
+  - alkatraz:mana_container
 attributes:
   alkatraz:spell_power: 10
-  alkatraz:max_mana: 50
-max_engravings: 2
-max_circle: 5
-cast_time_multiplier: 0.8
+  alkatraz:max_circle: 5
+  alkatraz:cast_time_multiplier: 0.8
 triggers:
-  - event: on_equip
+  - trigger: on_equip
     conditions:
       - type: always
     effects:
-      - type: apply_potion
+      - type: potion_effect
         effect: HASTE
         duration_ticks: 200
         amplifier: 0
+```
+
+Item files do not define crafting recipes -- recipes live in `magic/recipes/<id>.yml` (see Recipe Configuration below). For example, the wand above is crafted by:
+
+```yaml
+# magic/recipes/reinforced_wand.yml
 recipe:
   shape:
-    - " L "
-    - "IBI"
-    - " S "
+    - "  I"
+    - " M "
+    - "S  "
   ingredients:
-    L: LAPIS_LAZULI
     I: IRON_INGOT
-    B: BLAZE_ROD
+    M: MAGIC_STONE
     S: STICK
 ```
 
@@ -304,21 +388,23 @@ recipe:
 Engravings are defined in `magic/engravings/<engraving_id>.yml`:
 
 ```yaml
-key: alkatraz:frost_rune
+key: frost_rune
 allowed_item_types:
   - sword
   - axe
   - wand
+triggers:
+  - on_damage_dealt
+  - on_kill
 item:
   material: ICE
+  custom_model_data: 3002
   display_name: '&bFrost Rune'
   lore:
-    - '&7&oA shard of eternal ice.'
+    - '&7&oA shard of eternal ice, humming with cold.'
+    - '&7&oApplies slowness effect to targets.'
 attributes:
   alkatraz:water_affinity: 10
-conditions:
-  - type: spell_element
-    element: WATER
 effects:
   - type: potion_effect
     effect: SLOWNESS
@@ -330,9 +416,9 @@ recipe:
     - "SMS"
     - " M "
   ingredients:
+    M: alkatraz:magic_stone
     I: ICE
     S: SNOWBALL
-    M: AMETHYST_SHARD
 ```
 
 ---
@@ -351,7 +437,7 @@ result:
   amount: 1
 display_name: 'Reinforced Wand'        # Optional GUI/notification name
 override_vanilla: false                # Remove the conflicting Bukkit recipe with this key
-hidden_when_locked: false              # Reserved GUI hint (not yet rendered)
+hidden_when_locked: false              # Hide this recipe in the Recipe Manager until unlocked (players with alkatraz.recipes.view.locked still see it)
 experience: 0                          # Cooking experience default
 cooking_time: 0                        # Cooking time default (native recipes use 200 if <= 0)
 permissions:
@@ -436,7 +522,7 @@ ingredients:
 
 ### Requirements
 
-See [Recipes](Recipes.md#requirements) for the full list of built-in requirement types. Recipes with requirements are **locked** until the player unlocks them (via the GUI, `/recipes unlock`, or automatic evaluation). See [Crafting Gating](Recipes.md#crafting-gating) for station-specific behavior.
+See [Recipes](https://github.com/NagasonicDev/Alkatraz/wiki/Recipes#requirements) for the full list of built-in requirement types. Recipes with requirements are **locked** until the player unlocks them (via the GUI, `/recipes unlock`, or automatic evaluation). See [Crafting Gating](https://github.com/NagasonicDev/Alkatraz/wiki/Recipes#crafting-gating) for station-specific behavior.
 
 ---
 
@@ -445,22 +531,48 @@ See [Recipes](Recipes.md#requirements) for the full list of built-in requirement
 Set bonuses are defined in `magic/set_bonuses.yml`:
 
 ```yaml
-sets:
-  flameheart:
-    display_name: '&cFlameheart Set'
-    required_count: 4
-    bonus:
-      - type: stat_modifier
-        stat: fire_affinity
-        value: 20
-        modifier: ADD
+set_bonuses:
+  ember:            # Set name
+    2:              # Number of equipped pieces required
+      alkatraz:fire_affinity: 2
+      alkatraz:max_mana: 15
+    4:
+      alkatraz:fire_affinity: 5
+      alkatraz:spell_power: 0.5
+      alkatraz:max_mana: 30
 ```
 
 ---
 
 ## Item Types
 
-Item type categories are defined in `magic/item_types.yml`. These determine which equipment slot an item can occupy.
+Item type categories are defined in `magic/item_types.yml`. These determine which equipment slot an item can occupy. `mace` and `artifact` are empty lists by default; add materials to populate them.
+
+```yaml
+types:
+  wand:
+    - STICK
+    - BLAZE_ROD
+    - END_ROD
+  mace: []       # Empty by default
+  artifact: []   # Empty by default; add materials to populate
+```
+
+---
+
+## Texture Pack (texturepack.yml)
+
+Separate file `plugins/Alkatraz/texturepack.yml`. Custom model data and ASCII codes live here; resource-pack auto-download settings:
+
+```yaml
+resource_pack:
+  enabled: false
+  url: ""                                    # Download URL
+  hash: ""                                   # SHA-1 hash for verification
+  prompt: "Alkatraz Texture Pack"            # Prompt title
+```
+
+(The loader only reads `enabled`, `url`, `hash`, and `prompt` -- there is no `message` key.) Other top-level sections in `texturepack.yml` cover ASCII codes, custom model data, GUI items, research node icons/arrows, and connector textures.
 
 ---
 
@@ -533,27 +645,50 @@ loot:
     nothing_weight: 900
 ```
 
+Element spellbook circle caps and per-source `enabled` flags (`loot.chest_loot.enabled`, each chest tier `enabled`, `structure_loot.<structure>.enabled`, `mob_drops.<mob>.enabled`, `fishing.enabled`, `piglin_bartering.enabled`) are also supported (examples below are abridged). `loot.yml` ships an `element_book_caps` block bounding random element spellbook circles per source:
+
+```yaml
+loot:
+  element_book_caps:   # Must stay nested under loot:
+    chest:
+      nether: 6
+      end: 9
+    mob:
+      blaze: 3
+      enderman:
+        dark: 4
+        air: 4
+    fishing:
+      water: 7
+      air: 7
+      light: 7
+```
+
 See [Spellbooks & Loot](Spellbooks-and-Loot) for full details on loot sources and drop chances.
 
 ---
 
 ## Mob Configuration
 
-Mob resistances and spell lists are in `plugins/Alkatraz/mobs/<mob>.yml`:
+Mob resistances and spell lists are in `plugins/Alkatraz/mobs/<mob>.yml`. A mob may also have a paired AI brain file at `plugins/Alkatraz/brains/<mob>.yml` (goal lists, sensors, memory); most mobs use the simple flat goal list, and only some brains use the full task/sensor/memory format -- see [Mobs](Mobs):
 
 ```yaml
 # Simple mob
 fire_resistance:  -40.0
 water_resistance: 0.0
 earth_resistance: 40.0
-# ...
+fire_affinity: 0.0
+# ... one affinity/resistance pair per element (missing keys default to 0) ...
 spells: []
 
 # Replacement mob (spawns instead of vanilla)
 replaces: zombie
-spawn_chance: 5              # Percentage
+spawn_chance: 5              # 5% -- a fraction (0.05) means the same
 spawn_reasons:
   - NATURAL
+max_health: 28.0             # Replacement mob only
+attack_damage: 7.0           # Replacement mob only
+knockback_resistance: 0.8    # Replacement mob only (optional)
 # ... resistances ...
 spells:
   - fireball
@@ -565,7 +700,8 @@ spells:
 
 Research nodes are defined in `plugins/Alkatraz/research.yml`. Each node has:
 
--   `display_name` -- Colored name
+-   `display_name` -- Colored name (falls back to the node id when omitted)
+-   `description` -- Flavour text shown in the node's menu
 -   `category` -- One of: magic, fire, water, earth, air, light, dark
 -   `icon` -- Material
 -   `research_points_cost` -- Cost to unlock
@@ -573,4 +709,5 @@ Research nodes are defined in `plugins/Alkatraz/research.yml`. Each node has:
 -   `parents` -- Prerequisite nodes
 -   `objectives` -- Tasks to complete (event type, amount, optional filters)
 -   `rewards` -- Bonuses granted on completion
+-   `unlocks` -- Text describing what the node unlocks
 -   `visibility` -- `hidden_until_available` controls if locked nodes are visible
