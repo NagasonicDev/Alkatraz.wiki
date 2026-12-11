@@ -11,7 +11,7 @@ The engraving system allows players to customize their equipment with powerful r
 - Add **passive attributes** (elemental affinities, spell power, mana regeneration, max mana, max circle, etc.)
 - Trigger **conditional effects** when specific events occur (spell cast, damage dealt, damage taken, sneaking, low health, equip, etc.)
 
-Runes are **physical items** that are consumed when applied. They can be crafted with standard recipes or obtained through commands (see [Commands & Permissions](Commands-and-Permissions.md)). Each rune restricts which item types it can be applied to and — unless it is a **passive** rune — is bound to a single trigger the player selects at apply time.
+Runes are **physical items** that are consumed when applied. They can be crafted with standard recipes or obtained through commands (see [Commands & Permissions](https://github.com/NagasonicDev/Alkatraz/wiki/Commands-and-Permissions)). Each rune restricts which item types it can be applied to and — unless it is a **passive** rune — is bound to a single trigger the player selects at apply time.
 
 Engravings are applied at the **Engraving Table**.
 
@@ -27,7 +27,7 @@ The Engraving Table is a custom GUI for applying and managing engravings on magi
 2. **Right-click** it and choose **Arcane Table** from the choice menu.
 3. In the Arcane Table hub, select **Magic Engineering**.
 
-See [Arcane Table](Arcane-Table.md) for the full flow.
+See [Arcane Table](https://github.com/NagasonicDev/Alkatraz/wiki/Arcane-Table) for the full flow.
 
 ### Applying an Engraving
 
@@ -40,11 +40,11 @@ Applying details:
 
 - **Mana cost:** `100 + (current engravings × 50)` mana. The cost is displayed on the confirmation screen.
 - **Success chance:** 80%. On failure the rune and mana are consumed but the item is left unchanged.
-- **Slot limit:** Each item has a `max_engravings` limit defined in its own config (default 1; higher-tier items can hold up to 2). Installed engravings fill the slots on the table; slots beyond the limit appear locked.
+- **Slot limit:** Each item has a `max_engravings` limit defined in its own config (default 1; higher-tier items can hold up to 3). Installed engravings fill the slots on the table; slots beyond the limit appear locked.
 
 ### Removing an Engraving
 
-Click any installed engraving slot in the table to **unequip** it. The engraving is removed instantly — the rune itself is not returned.
+Click any installed engraving slot in the table to **unequip** it. The engraving is removed instantly, and the rune itself is returned to your inventory (dropped on the ground if your inventory is full).
 
 ---
 
@@ -98,9 +98,10 @@ recipe:
 | `conditions` | Conditions that gate the effects (AND logic, see [Condition Types](#condition-types)). |
 | `effects` | Effects that fire when the conditions are met (see [Effect Types](#effect-types)). |
 | `recipe` | Shaped crafting recipe (see [Crafting](#crafting)). |
-| `barrier_config` | Rune-specific settings (only used by `barrier_rune`: `durability_cost`). |
 
 The number of engravings an **item** can hold is set with `max_engravings` in the item's own YAML config (default 1).
+
+> The shipped `artifact` item type has no materials assigned, so runes that list it can currently only be applied to their other allowed types.
 
 ---
 
@@ -122,7 +123,6 @@ Conditions gate when an engraving's effects activate. All conditions on a rune m
 | `spell_element` | Only passes for spells of a specific element | `element` |
 | `compare_attribute` | Compares a player attribute | `attribute`, `comparison`, `value` |
 | `cooldown` | Limits how often the rune can activate | `seconds` (default 1.0) |
-| `composite` | AND of nested conditions | `conditions` (list) |
 
 Comparison operators for `mana` and `compare_attribute`: `GREATER_THAN`, `GREATER_OR_EQUAL`, `LESS_THAN`, `LESS_OR_EQUAL`, `EQUAL`.
 
@@ -141,9 +141,9 @@ Comparison operators for `mana` and `compare_attribute`: `GREATER_THAN`, `GREATE
 | `heal` | Heals the player | `amount` (2.0) |
 | `particle` | Spawns particles | `particle` (FLAME), `count` (10), `offset_x` / `offset_y` / `offset_z` (0.5), `speed` (0.1) |
 | `teleport` | Teleports the player forward | `distance` (5.0) |
-| `command` | Executes a console command | `command` (`%player%` and `%target%` placeholders) |
 | `message` | Sends the player a message | `message`, `action_bar` (false) |
 | `explosion` | Creates an explosion at the target | `power` (2.0), `set_fire` (false), `break_blocks` (true) |
+| `barrier` | Summons a barrier wall while its trigger condition holds | `hold_mode`, `max_hitpoints`, `regen`, `shape`, `cooldown` |
 
 ---
 
@@ -336,7 +336,7 @@ This is the complete set of runes shipped with Alkatraz. **Triggered** runes let
 | Thunder Rune | `alkatraz:thunder_rune` | +10 Air Affinity | Sword, Axe, Wand | `on_damage_dealt`, `on_kill` | 50% chance to deal 4 bonus damage |
 | Berserker Rune | `alkatraz:berserker_rune` | — | Sword, Axe | `on_damage_dealt`, `on_kill` | 50% chance to deal 6 damage (circle 1+) |
 | Crippling Rune | `alkatraz:crippling_rune` | — | Sword, Axe | `on_damage_dealt`, `on_kill` | 50% chance to slow the target (200 ticks, amp 1) |
-| Explosive Rune | `alkatraz:explosive_rune` | — | Bow, Crossbow, Trident | `on_damage_dealt` | Explosion on hit (power 2.5, sets fire; 3s cooldown, circle 2+) |
+| Explosive Rune | `alkatraz:explosive_rune` | — | Bow, Crossbow, Trident | `on_damage_dealt` | Explosion on hit (power 2.5, sets fire, does not break blocks; 3s cooldown, circle 2+) |
 | Marksman Rune | `alkatraz:marksman_rune` | — | Bow, Crossbow | `on_projectile_hit` | 35% chance to deal 4 bonus damage (circle 1+) |
 | Frost Shot Rune | `alkatraz:frost_shot_rune` | — | Bow, Crossbow | `on_damage_dealt` | Slows the target (160 ticks, amp 1, circle 1+) |
 
@@ -344,13 +344,13 @@ This is the complete set of runes shipped with Alkatraz. **Triggered** runes let
 
 | Engraving | Key | Attributes | Allowed Types | Trigger(s) | Effect |
 |-----------|-----|------------|---------------|------------|--------|
-| Barrier Rune | `alkatraz:barrier_rune` | — | Helmet, Chestplate, Leggings, Boots | **Passive** | Absorbs incoming damage into the item's durability (circle 2+) |
+| Glass Ward Rune | `alkatraz:barrier_rune` | — | Helmet, Chestplate, Leggings, Boots | `on_sneak` | Summons a 40 HP barrier wall while sneaking that absorbs incoming damage. The wall regenerates 0.75 HP/s at 2 mana per HP and has a 90s cooldown after it shatters (circle 2+). HP scales by +1 per 10 Light affinity; the cap-shaped wall has radius 3 (110° yaw, ±25° pitch); HP persists across summons and resets on shatter, death, quit, or unequip |
 | Fortification Rune | `alkatraz:fortification_rune` | — | Helmet, Chestplate, Leggings, Boots | `on_damage_taken` | 40% chance to grant Resistance (100 ticks, circle 1+) |
 | Guardian Rune | `alkatraz:guardian_rune` | — | Helmet, Chestplate | `on_damage_taken` | 40% chance to grant Resistance (200 ticks, circle 2+) |
 | Thorns Rune | `alkatraz:thorns_rune` | — | Chestplate, Leggings | `on_damage_taken` | Deals 4 damage to attackers (circle 1+) |
 | Phoenix Rune | `alkatraz:phoenix_rune` | — | Chestplate, Leggings, Boots | `on_equip`, `on_join` | Grants Fire Resistance (600 ticks, circle 1+) |
 | Veil Rune | `alkatraz:veil_rune` | — | Helmet, Chestplate, Leggings, Boots | `on_sneak` | Grants Invisibility while sneaking (100 ticks, 8s cooldown, circle 2+) |
-| Feather Fall Rune | `alkatraz:feather_fall_rune` | — | Boots | **Passive** | Grants Slow Falling when taking fall damage (100 ticks, circle 3+) |
+| Feather Fall Rune | `alkatraz:feather_fall_rune` | — | Boots | `on_damage_taken` | Grants Slow Falling when taking fall damage (100 ticks, circle 3+) |
 
 ### Utility Runes
 
