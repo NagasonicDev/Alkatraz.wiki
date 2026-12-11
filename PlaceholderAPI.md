@@ -36,7 +36,7 @@ All placeholders follow the format `%alkatraz_<category>_<params>%`. Player-spec
 | Placeholder | Description |
 |-------------|-------------|
 | `%alkatraz_stats_circle%` | Current Magic Circle level (0–9) |
-| `%alkatraz_stats_circle_roman%` | Current circle as a Roman numeral (I, II, III, ...) |
+| `%alkatraz_stats_circle_roman%` | Current circle as a Roman numeral (I, II, III, ...); Circle 0 returns an empty string |
 | `%alkatraz_stats_mana%` | Current mana |
 | `%alkatraz_stats_max_mana%` | Maximum mana |
 | `%alkatraz_stats_mana_percent%` | Mana as a percentage (0–100) |
@@ -99,6 +99,8 @@ Replace `<spell_id>` with the spell's internal ID (e.g. `magic_missile`, `fireba
 | `%alkatraz_spells_cooldown_<spell_id>_ready%` | `true` if off cooldown |
 | `%alkatraz_spells_cooldown_time_<spell_id>%` | Base cooldown time in seconds |
 
+With an unknown spell id, `cooldown` returns `0` and `cooldown_ready` returns `true`.
+
 **Examples:**
 
 ```
@@ -124,8 +126,8 @@ Replace `<research_id>` with the research node's internal ID.
 
 ```
 %alkatraz_research_completed_count%
-%alkatraz_research_has_arcane_basics%
-%alkatraz_research_state_advanced_enchanting%
+%alkatraz_research_has_awakened_focus%
+%alkatraz_research_state_mana_conservation%
 ```
 
 ---
@@ -134,7 +136,7 @@ Replace `<research_id>` with the research node's internal ID.
 
 | Placeholder | Description |
 |-------------|-------------|
-| `%alkatraz_hotbar_slot_<slot>%` | Spell ID assigned to hotbar slot (1–9) |
+| `%alkatraz_hotbar_slot_<slot>%` | Spell ID assigned to hotbar slot (1–8) |
 | `%alkatraz_hotbar_count%` | Number of spells assigned to hotbar |
 
 **Examples:**
@@ -148,11 +150,11 @@ Replace `<research_id>` with the research node's internal ID.
 
 ### Leaderboard
 
-The leaderboard is ranked by Arcane Knowledge and is periodically refreshed based on your config.
+The leaderboard is ranked by Arcane Knowledge and is periodically refreshed based on your config. If `placeholders.leaderboard.enabled` is `false` in `config.yml`, the leaderboard placeholders are never registered and all of them return an empty string.
 
 | Placeholder | Description |
 |-------------|-------------|
-| `%alkatraz_leaderboard_total_players%` | Total players on the leaderboard |
+| `%alkatraz_leaderboard_total_players%` | Number of entries in the cached leaderboard (capped by `max_entries`) |
 | `%alkatraz_leaderboard_rank%` | The viewing player's rank (1-indexed) |
 | `%alkatraz_leaderboard_top_<position>_name%` | Username at the given position |
 | `%alkatraz_leaderboard_top_<position>_uuid%` | UUID at the given position |
@@ -167,6 +169,52 @@ The leaderboard is ranked by Arcane Knowledge and is periodically refreshed base
 %alkatraz_leaderboard_rank%
 %alkatraz_leaderboard_top_1_name%
 %alkatraz_leaderboard_top_3_ak%
+```
+
+---
+
+### Focus
+
+| Placeholder | Description |
+|-------------|-------------|
+| `%alkatraz_focus_value%` | Current focus value |
+| `%alkatraz_focus_max%` | Maximum focus |
+| `%alkatraz_focus_percent%` | Focus as a percentage (0–100) |
+
+**Examples:**
+
+```
+%alkatraz_focus_value%
+%alkatraz_focus_max%
+%alkatraz_focus_percent%
+```
+
+---
+
+### Effects
+
+Active-effect placeholders are registered under four interchangeable prefixes: `effect`, `effects`, `activeeffect`, `activeeffects` (e.g. `%alkatraz_effect_count%` and `%alkatraz_activeeffects_count%` are equivalent).
+
+| Placeholder Pattern | Description |
+|---------------------|-------------|
+| `%alkatraz_<prefix>_count%` | Number of active effects |
+| `%alkatraz_<prefix>_source%` | Source of the active effect |
+| `%alkatraz_<prefix>_sources%` | Comma-separated list of sources |
+| `%alkatraz_<prefix>_duration%` | Remaining duration (seconds) |
+| `%alkatraz_<prefix>_durations%` | Comma-separated list of durations |
+| `%alkatraz_<prefix>_has_<spellId>%` | `true` if an effect sourced from that spell is active |
+| `%alkatraz_<prefix>_source_<index>%` | Source of the effect at the given index (0-based) |
+| `%alkatraz_<prefix>_duration_<index>%` | Duration of the effect at the given index (0-based) |
+
+Permanent durations are reported as `-1`.
+
+**Examples:**
+
+```
+%alkatraz_effect_count%
+%alkatraz_effects_has_fireball%
+%alkatraz_activeeffect_duration_1%
+%alkatraz_activeeffects_sources%
 ```
 
 ---
@@ -213,6 +261,6 @@ The leaderboard is ranked by Arcane Knowledge and is periodically refreshed base
 
 -   **Leaderboard caching**: The leaderboard cache refreshes at the interval defined in `config.yml` (default: 5 minutes). During this window, the data is stale. Set a shorter interval if your server has fewer players.
 -   **Offline players**: The leaderboard reads player data files directly and can rank offline players, but only online players can use player-specific placeholders (stats, spells, hotbar).
--   **Empty returns**: If a placeholder returns an empty string, verify the player is online, the spell/research ID is correct, and the profile is loaded.
+-   **Empty returns**: If a placeholder returns an empty string, verify the player is online, the spell/research ID is correct, and the profile is loaded. Note that `%alkatraz_leaderboard_rank%` returns `0` (not an empty string) when the player is not on the leaderboard.
 -   **Spell IDs**: Use internal spell IDs (lowercase with underscores), not display names. Run `/spells` to see your spells, or check [Spells](https://github.com/NagasonicDev/Alkatraz/wiki/Spells) for a full list.
 -   **Research states**: Possible values for `%alkatraz_research_state_<id>%` correspond to the `ResearchState` enum (e.g. `COMPLETED`, `LOCKED`, `AVAILABLE`).
