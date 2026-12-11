@@ -8,6 +8,8 @@ Alkatraz features a fully configurable recipe manager that lets you browse, craf
 
 Run `/recipes` to open the **Recipe Manager** GUI. From here you can browse every craftable magic item, search, inspect requirements, unlock recipes, and (with the right permissions) create, edit, duplicate, or delete recipes in-game.
 
+**Permission:** `alkatraz.recipes.view` (locked recipes also need `alkatraz.recipes.view.locked`; editing needs `alkatraz.recipes.edit` or the per-category `alkatraz.recipes.edit.<category>` nodes)
+
 The manager is organized into **9 categories**, each covering one or more recipe types:
 
 | Category | Icon | Recipe Types |
@@ -83,10 +85,10 @@ All changes write directly to `plugins/Alkatraz/magic/recipes/<key>.yml` and rel
 
 ## Unlock Progression
 
-Recipes with `requirements` are **locked** by default. A player must unlock the recipe before it can be crafted:
+Recipes with `requirements` stay **locked** until their requirements are met. Requirements are checked automatically, so a recipe unlocks on its own as soon as you qualify:
 
-- Requirements are evaluated automatically when the player joins and whenever they open a crafting menu.
-- When all requirements are met, the player can click the **Unlock** button in the recipe detail view (or be unlocked via command).
+- Requirements are evaluated automatically when the player joins, changes level or world, and on a periodic sweep (see `recipes.unlock_check_interval_ticks` in `config.yml`; the interval is floored at 600 ticks / 30 seconds regardless of the configured value).
+- When all requirements are met, the recipe unlocks automatically (with an unlock notification). You can also unlock manually from the recipe detail view (the **Unlock** button) or via command.
 - Once unlocked, the recipe stays unlocked permanently for that player.
 
 ### Unlock Notifications
@@ -103,7 +105,7 @@ recipes:
     particles: true
 ```
 
-The notification shows the recipe's `display_name` (or `unlock.message` if set) and defaults to the result item's name.
+The notification uses `unlock.message` if set; otherwise it shows the recipe's `display_name`, falling back to the result item's name.
 
 ### Admin Commands
 
@@ -124,10 +126,10 @@ Requirements are conditions a player must satisfy to unlock (and craft) a recipe
 | Type | Fields | Description |
 |------|--------|-------------|
 | `number_stat` | `stat`, `minimum`, `description` | A stat (e.g. `circleLevel`) must be at least `minimum` |
-| `boolean_stat` | `stat`, `requires` | A boolean stat must be `true` |
+| `boolean_stat` | `stat`, `requires` | A boolean stat must equal `requires` |
 | `permission` | `permission`, `description` | Player must have the permission node |
 | `option_value` | `option`, `value` | A spell option must be set to a value |
-| `composite` | `requirements` (nested list) | AND/OR combination of requirements |
+| `composite` | `requirements` (nested list) | All nested requirements must be met (AND) |
 | `arcane_knowledge` | `amount` | Minimum arcane knowledge |
 | `research` | `provider`, `research` | Completed research node |
 | `spell_mastery` | `spell`, `mastery` (or `minimum`) | Mastery level of a spell |
@@ -138,7 +140,7 @@ Requirements are conditions a player must satisfy to unlock (and craft) a recipe
 | `world` | `worlds` | Player must be in one of the listed worlds |
 | `recipe_unlocked` | `recipe` | Another recipe must be unlocked |
 
-> Note: a recipe with requirements must be **explicitly unlocked** to craft -- meeting the stats alone is not enough (it only enables the Unlock button). See [Crafting Gating](#crafting-gating).
+> Note: a recipe with requirements unlocks **automatically** as soon as you meet them -- you do not need to click anything. See [Crafting Gating](#crafting-gating).
 
 ---
 
@@ -147,7 +149,8 @@ Requirements are conditions a player must satisfy to unlock (and craft) a recipe
 - **Shaped / Shapeless** -- The result slot is cleared until the player can craft the recipe.
 - **Smithing** -- The result slot is cleared for gated recipes.
 - **Stonecutter** -- Result clicks are cancelled for gated recipes.
-- **Brewing / Anvil** -- Results are gated, but the brewing and anvil events do not expose the crafting player, so recipes with requirements are effectively uncraftable at these stations.
+- **Brewing** -- Results are gated on the player viewing the brewing stand, so gated recipes work while a player has the stand open; brews completed with nobody viewing the stand are cancelled.
+- **Anvil** -- The anvil event exposes the player, so gated recipes become craftable once unlocked and the requirements are met.
 - **Cooking (furnace / blast furnace / smoker / campfire)** -- Gated recipes are not registered as native smelting recipes, so they will not smelt at all (the `FurnaceStartSmeltEvent` is not cancellable in the supported Spigot API version).
 - **`custom`** -- No built-in custom crafting GUI exists; custom recipes are registered in the registry and handled by third-party `CustomCraftingAdapter` implementations.
 
