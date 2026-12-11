@@ -1,5 +1,4 @@
 # Alkatraz Wiki
-
 ## Getting Started
 
 - [Home](https://github.com/NagasonicDev/Alkatraz/wiki/Home)
@@ -8,6 +7,7 @@
 ## Spells & Casting
 
 - [Spells](https://github.com/NagasonicDev/Alkatraz/wiki/Spells)
+- [Focus](https://github.com/NagasonicDev/Alkatraz/wiki/Focus)
 - [Casting Spells](https://github.com/NagasonicDev/Alkatraz/wiki/Casting-Spells)
 - [Spellbooks & Loot](https://github.com/NagasonicDev/Alkatraz/wiki/Spellbooks-and-Loot)
 
@@ -17,6 +17,7 @@
 - [Arcane Table](https://github.com/NagasonicDev/Alkatraz/wiki/Arcane-Table)
 - [Stats & Elements](https://github.com/NagasonicDev/Alkatraz/wiki/Stats-and-Elements)
 - [Research](https://github.com/NagasonicDev/Alkatraz/wiki/Research)
+- [Boosters](https://github.com/NagasonicDev/Alkatraz/wiki/Boosters)
 
 ## Equipment & Items
 
@@ -38,6 +39,7 @@
 - [Commands & Permissions](https://github.com/NagasonicDev/Alkatraz/wiki/Commands-and-Permissions)
 - [Configuration](https://github.com/NagasonicDev/Alkatraz/wiki/Configuration)
 - [Item Editor](https://github.com/NagasonicDev/Alkatraz/wiki/Item-Editor)
+- [Modifiers](https://github.com/NagasonicDev/Alkatraz/wiki/Modifiers)
 
 ## Developer
 
