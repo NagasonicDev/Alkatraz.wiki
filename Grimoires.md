@@ -1,6 +1,6 @@
 # Grimoires
 
-Grimoires are spell books that can be carried as equipment. Each grimoire stores spells on enchanted pages and provides stat bonuses similar to wands. Right-clicking a grimoire opens a virtual lectern UI for casting and page management.
+Grimoires are spell books that can be carried as equipment. Each grimoire stores spells on enchanted pages and provides stat bonuses similar to wands. Right-clicking a grimoire opens the 54-slot chest-style page menu for casting and page management.
 
 ---
 
@@ -9,13 +9,13 @@ Grimoires are spell books that can be carried as equipment. Each grimoire stores
 | Tier | Material | Spell Power | Max Circle | Cast Time Multiplier | Affinities | Max Engravings | Page Count |
 |------|----------|-------------|------------|---------------------|------------|----------------|------------|
 | **Leather** | Book | 1 | 2 | 0.6x | All 0 | 1 | 3 |
-| **Runic** | Book | 15 | 5 | 0.7x | All +3 | 2 | 5 |
-| **Blaze** | Book | 10 | 5 | 0.7x | Fire +15 | 2 | 5 |
-| **Glacier** | Book | 10 | 5 | 0.7x | Water +15 | 2 | 5 |
-| **Storm** | Book | 10 | 5 | 0.7x | Air +15 | 2 | 5 |
-| **Void** | Book | 10 | 5 | 0.7x | Dark +15 | 2 | 5 |
-| **Luminous** | Book | 10 | 5 | 0.7x | Light +15 | 2 | 5 |
-| **Mountain** | Book | 10 | 5 | 0.7x | Earth +15 | 2 | 5 |
+| **Runic** | Book | 15 | 7 | 0.7x | All +3 | 2 | 5 |
+| **Blaze** | Book | 10 | 7 | 0.7x | Fire +15 | 2 | 5 |
+| **Glacier** | Book | 10 | 7 | 0.7x | Water +15 | 2 | 5 |
+| **Storm** | Book | 10 | 7 | 0.7x | Air +15 | 2 | 5 |
+| **Void** | Book | 10 | 7 | 0.7x | Dark +15 | 2 | 5 |
+| **Luminous** | Book | 10 | 7 | 0.7x | Light +15 | 2 | 5 |
+| **Mountain** | Book | 10 | 7 | 0.7x | Earth +15 | 2 | 5 |
 
 ---
 
@@ -34,7 +34,7 @@ The highest raw spell power grimoire with small bonuses to all elements equally.
 ### Elemental Grimoires
 Each elemental grimoire focuses power into a single element, granting +15 affinity in that element.
 
-| Grimoire | Element | Lore |
+| Grimoire | Element | Description |
 |----------|---------|------|
 | **Blaze** | Fire | *Wreathed in embers, its pages smolder with fiery secrets.* |
 | **Glacier** | Water | *Frozen in time, its pages drip with oceanic wisdom.* |
@@ -53,18 +53,18 @@ Each grimoire has a **page count** that determines how many spells it can store:
 - **All others**: 5 pages
 
 ### Cast Time
-Grimoires have a faster base cast time multiplier than wands:
+Only the Leather Grimoire casts faster than its wand counterpart (0.6x vs the Wooden Wand's 1.0x). Runic and elemental grimoires match their wand counterparts at 0.7x:
 - Leather: **0.6x** (fastest)
-- All others: **0.7x**
+- All others: **0.7x** (same as their wand counterparts)
 
 ### Stat Comparison with Wands
-Grimoires mirror wand stats closely but with faster cast times. The main differences:
+Grimoires mirror wand stats closely; only the Leather Grimoire is faster than its wand counterpart. The main differences:
 - Grimoires provide the `grimoire` component instead of `wand`
 - Grimoires have a page count for spell storage
-- Grimoires open a virtual lectern UI for spell casting
+- Grimoires open the chest-style page menu for spell casting and page management
 
-### Lectern UI
-Right-click a grimoire to open a virtual lectern UI that displays the grimoire's pages as a written book. Navigate to a spell page and close the book to cast. Sneak + right-click to open the Page Menu (chest GUI) for direct page management. See [Casting Spells](Casting-Spells) for full details.
+### Page Menu
+Right-click a grimoire to open the 54-slot chest-style Page Menu, with or without sneaking. See [Casting Spells](Casting-Spells) for full details.
 
 ---
 
@@ -72,12 +72,15 @@ Right-click a grimoire to open a virtual lectern UI that displays the grimoire's
 
 All grimoires provide the `grimoire` component, which enables:
 - Spell storage on enchanted pages
-- Virtual lectern UI for casting
-- Page management menu
+- Chest-style page menu for casting and page management
 - Stat bonuses when held
 
 ---
 
 ## Crafting
 
-Grimoires are crafted using books as the base material. Elemental grimoires require additional elemental reagents corresponding to their element.
+Grimoires are crafted using shaped recipes:
+- **Runic Grimoire** -- Diamond + Book + Magic Stone + Blaze Rod (requires Circle 6)
+- **Elemental Grimoires** -- Built from a Runic Grimoire plus element-specific reagents (requires Circle 6)
+
+The Leather Grimoire has no crafting recipe and is obtained through other means (loot, trades, etc.).
