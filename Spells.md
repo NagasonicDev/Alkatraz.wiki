@@ -1,6 +1,8 @@
 # Spells
 
-Alkatraz features **36 spells** across **7 elements**. Each spell has configurable options that can be adjusted from the Spell Menu (`/spells`).
+Alkatraz features **68 spells** across **7 elements**. Most spells have configurable options that can be adjusted from the Spell Menu (`/spells`). Light Bolt and Updraft ship without options files, so they cannot be customised.
+
+Cast Time is the input-to-effect delay from the final click to the spell firing, stored in spell YAML as `cast_time`; wand and mastery modifiers scale this delay. The per-spell numbers below are the base values; options selected in the spell menu can change mana cost and other stats.
 
 ---
 
@@ -23,985 +25,1235 @@ You must discover a spell before you can cast it. New players start with **Magic
 | Earth | Brown | High damage, terrain manipulation |
 | Air | White | Mobility, crowd control |
 | Light | Yellow | Healing, buffs, support |
-| Dark | Dark Purple | Debuffs, stealth, summons |
+| Dark | Dark gray | Debuffs, stealth, summons |
 | None | Gray | Utility, raw magic |
-
----
-
-## Quick Reference
-
-| Spell | Element | Circle | Mana | Cooldown | Cast Type | Description |
-|-------|---------|--------|------|----------|-----------|-------------|
-| Magic Missile | None | 0 | 5 | 0.5s | Projectile | Short burst of mana dealing small damage |
-| Air Burst | Air | 1 | 15 | 3s | Self | Burst of air launching enemies backward |
-| Earth Throw | Earth | 1 | 15 | 4s | Projectile | Chunk of earth launched forward |
-| Fireball | Fire | 1 | 15 | 3s | Projectile | Small ball of fire shot at an enemy |
-| Water Sphere | Water | 1 | 15 | 5s | Projectile | Ball of water propelled in a direction |
-| Air Blades | Air | 2 | 40 | 6s | Fan | Fan of cutting air blades |
-| Buff | Light | 2 | 40 | 30s | Self/Target | Applies configured buffs for a duration |
-| Debuff | Dark | 2 | 45 | 25s | Target | Applies configured debuffs to a target |
-| Detect | None | 2 | 75 | 15s | Self | Glows nearby entities |
-| Earth Spike | Earth | 2 | 45 | 10s | Target | Spike of rock launching enemies upward |
-| Fire Blast | Fire | 2 | 75 | 7.5s | Projectile | Large fireball igniting surroundings |
-| Lesser Heal | Light | 2 | 75 | 20s | Target | Heals self or a target |
-| Stealth | None | 2 | 75 | 0s | Self | Hides the player, costing mana per second |
-| Swift | Air | 2 | 35 | 5s | Self | Gust of air propelling caster forward |
-| Water Pulse | Water | 2 | 50 | 8s | Self/AoE | Wave knocking back enemies, extinguishes fire |
-| Wind Vortex | Air | 2 | 30 | 8s | Self/AoE | Vortex pulling enemies toward caster |
-| Barrier | None | 3 | 100 | 30s | Self | Shield of mana blocking attacks |
-| Dark Tendrils | Dark | 3 | 50 | 15s | Summon | Tendrils that hunt targets and inflict debuffs |
-| Disguise | None | 3 | 105 | 60s | Self | Changes appearance to another player |
-| Fire Wall | Fire | 3 | 125 | 12.5s | Wall | Wall of fire blocking and damaging enemies |
-| Geyser | Water | 3 | 40 | 6s | Self/AoE | Column of water erupting in front of caster |
-| Heal | Light | 3 | 90 | 45s | Target | Powerful healing for self or a target |
-| Tremor | Earth | 3 | 101 | 25s | AoE | Shockwave through the ground |
-| Blink | None | 4 | 40 | 8s | Self | Teleport a short distance |
-| Earthen Wall | Earth | 4 | 70 | 15s | Wall | Wall of earth blocking and damaging enemies |
-| Flaming Volley | Fire | 4 | 60 | 10s | Volley | Volley of flaming arrows |
-| Light Buff | Light | 4 | 50 | 20s | AoE | AoE buff blessing nearby allies |
-| Summon Zombies | Dark | 4 | 90 | 30s | Summon | Summons zombies from the ground |
-| Whirlpool | Water | 4 | 55 | 25s | AoE | Whirlpool pulling and damaging enemies |
-| Wind Barrier | Air | 4 | 80 | 25s | Self | Barrier deflecting projectiles and damaging enemies |
-| Meteor Shower | Fire | 5 | 100 | 30s | AoE | Rain of fiery meteors from the sky |
-| Tsunami | Water | 5 | 90 | 25s | Wave | Massive wave surging forward |
-| Fissure | Earth | 5 | 105 | 28s | AoE | Cracks the earth open with a widening fissure |
-| Tornado | Air | 5 | 110 | 35s | AoE | Violent vortex pulling and tearing apart enemies |
-| Radiance | Light | 5 | 95 | 30s | AoE | Burst of holy light healing allies and searing undead |
-| Shadow Realm | Dark | 5 | 115 | 35s | AoE | Envelops an area in pure darkness |
 
 ---
 
 ## Circle 0 (Starting)
 
+| Spell | Code |
+|-------|------|
+| Magic Missile | `RRRRR` |
+
 ### Magic Missile
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `magic_missile` |
-| **Element** | None |
-| **Code** | `RRRRR` |
-| **Mana Cost** | 5 |
-| **Cooldown** | 0.5s |
-| **Cast Time** | 0.25s |
-| **Max Mastery** | 250 |
-| **Power** | 1 |
-| **Mastery Bar** | Blue |
+- **Internal ID:** `magic_missile`
+- **Element:** None
+- **Circle:** 0
+- **Code:** `RRRRR`
+- **Mana Cost:** 5
+- **Cooldown:** 2s
+- **Cast Time:** 0.25s
+- **Required Focus:** 0
+- **Max Mastery:** 250
+- **Role:** BURST
 
 A short burst of mana that deals small damage to enemies.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Range | Short (12) / Normal (20) / Long (30) |
 
 ---
 
 ## Circle 1
 
+| Spell | Code |
+|-------|------|
+| Air Burst | `RRLLS` |
+| Earth Throw | `SSRRR` |
+| Fireball | `LLLLL` |
+| Light Bolt | `LLLRR` |
+| Water Sphere | `RRSLL` |
+
 ### Air Burst
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `air_burst` |
-| **Element** | Air |
-| **Code** | `RRLLS` |
-| **Mana Cost** | 15 |
-| **Cooldown** | 3s |
-| **Cast Time** | 0.5s |
-| **Max Mastery** | 100 |
-| **Power** | 1.5 |
+- **Internal ID:** `air_burst`
+- **Element:** Air
+- **Circle:** 1
+- **Code:** `RRLLS`
+- **Mana Cost:** 15
+- **Cooldown:** 4s
+- **Cast Time:** 0.5s
+- **Required Focus:** 20
+- **Max Mastery:** 100
+- **Role:** BURST
 
-A burst of air that launches enemies backward. Doesn't do any damage.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Blast Size | Small (0.75) / Normal (1.0) / Large (1.3) |
-| Range | Extra Low (5) / Low (7.5) / Normal (10) / Extended (12.5) |
+A burst of air that damages and launches enemies backward.
 
 ### Earth Throw
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `earth_throw` |
-| **Element** | Earth |
-| **Code** | `SSRRR` |
-| **Mana Cost** | 15 |
-| **Cooldown** | 4s |
-| **Cast Time** | 0.75s |
-| **Max Mastery** | 100 |
-| **Power** | 4 |
+- **Internal ID:** `earth_throw`
+- **Element:** Earth
+- **Circle:** 1
+- **Code:** `SSRRR`
+- **Mana Cost:** 15
+- **Cooldown:** 4s
+- **Cast Time:** 0.5s
+- **Required Focus:** 20
+- **Max Mastery:** 100
+- **Role:** BURST
 
 Throws a chunk of earth forward. Launches enemies upwards when landing.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Throw Force | Lob (0.7) / Normal (1.0) / Hurl (1.35) |
-| Impact Radius | Tight (2) / Standard (3) / Wide (4) |
-
 ### Fireball
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `fireball` |
-| **Element** | Fire |
-| **Code** | `LLLLL` |
-| **Mana Cost** | 15 |
-| **Cooldown** | 3s |
-| **Cast Time** | 0.5s |
-| **Max Mastery** | 100 |
-| **Power** | 2 |
+- **Internal ID:** `fireball`
+- **Element:** Fire
+- **Circle:** 1
+- **Code:** `LLLLL`
+- **Mana Cost:** 15
+- **Cooldown:** 4s
+- **Cast Time:** 0.5s
+- **Required Focus:** 20
+- **Max Mastery:** 100
+- **Role:** BURST
 
 A small ball of fire that can be shot at an enemy.
 
-**Options:**
+### Light Bolt
 
-| Option | Values |
-|--------|--------|
-| Speed | Slow (0.3) / Normal (0.5) / Fast (0.8) / Blazing (1.2) |
-| Breaks Blocks | Breaks Blocks / Blocks Protected |
-| Size | Small (0.5) / Normal (1.5) / Large (2.0) |
+- **Internal ID:** `light_bolt`
+- **Element:** Light
+- **Circle:** 1
+- **Code:** `LLLRR`
+- **Mana Cost:** 15
+- **Cooldown:** 4s
+- **Cast Time:** 0.5s
+- **Required Focus:** 20
+- **Max Mastery:** 100
+- **Role:** BURST
+
+A pale bolt of gathered light, hurled straight down your aim. It bites the risen dead twice as hard.
 
 ### Water Sphere
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `water_sphere` |
-| **Element** | Water |
-| **Code** | `RRSLL` |
-| **Mana Cost** | 15 |
-| **Cooldown** | 5s |
-| **Cast Time** | 0.5s |
-| **Max Mastery** | 100 |
-| **Power** | 2 |
+- **Internal ID:** `water_sphere`
+- **Element:** Water
+- **Circle:** 1
+- **Code:** `RRSLL`
+- **Mana Cost:** 15
+- **Cooldown:** 4s
+- **Cast Time:** 0.5s
+- **Required Focus:** 20
+- **Max Mastery:** 100
+- **Role:** BURST
 
 A small ball of water that can be propelled in a direction.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Range | Close (25) / Normal (40) / Far (55) |
-| Size | Small (0.5) / Standard (0.75) / Large (1.1) |
 
 ---
 
 ## Circle 2
 
+| Spell | Code |
+|-------|------|
+| Air Blades | `RLSRS` |
+| Buff | `SRLSS` |
+| Debuff | `LSLSS` |
+| Detect | `LSLRS` |
+| Earth Spike | `RLRSR` |
+| Fire Blast | `RRLSR` |
+| Lesser Heal | `LRRSS` |
+| Stealth | `SSLRS` |
+| Swift | `RLLRS` |
+| Water Pulse | `RSLLR` |
+| Wind Vortex | `SRLRS` |
+
 ### Air Blades
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `air_blades` |
-| **Element** | Air |
-| **Code** | `RLSRS` |
-| **Mana Cost** | 40 |
-| **Cooldown** | 6s |
-| **Cast Time** | 0.8s |
-| **Max Mastery** | 100 |
-| **Power** | 4.5 |
-| **Blade Speed** | 1.2 blocks/tick |
-| **Blade Range** | 24 blocks |
-| **Blade Spread** | 30 degrees |
+- **Internal ID:** `air_blades`
+- **Element:** Air
+- **Circle:** 2
+- **Code:** `RLSRS`
+- **Mana Cost:** 24
+- **Cooldown:** 5s
+- **Cast Time:** 0.8s
+- **Required Focus:** 40
+- **Max Mastery:** 100
+- **Role:** BURST
 
 Arm yourself with blades of wind, releasing a fan of cutting air towards your foes.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Blade Count | Single (1) / Tri-Blade (3) / Five Blades (5) |
-| Size | Small (0.4) / Normal (0.6) / Large (0.8) |
-
 ### Buff
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `buff` |
-| **Element** | Light |
-| **Code** | `SRLSS` |
-| **Mana Cost** | 40 |
-| **Cooldown** | 30s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 100 |
-| **Base Duration** | 30s |
-| **Target Range** | 20 |
+- **Internal ID:** `buff`
+- **Element:** Light
+- **Circle:** 2
+- **Code:** `SRLSS`
+- **Mana Cost:** 24
+- **Cooldown:** 5s
+- **Cast Time:** 1.5s
+- **Required Focus:** 40
+- **Max Mastery:** 100
+- **Role:** UTILITY
 
 Applies your configured buffs for a set duration. Sneak to buff another player.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Duration | Short (15s, -10 mana) / Normal (30s) / Extended (60s, +20 mana) |
-| Buff Pool | Configure up to 3 buff slots from: +15% Strength, +25% Strength, +20% Speed, +35% Speed, +15% Defence, +25% Defence, +20% Mana Regen, +20% Magic Power, +15% Cast Speed, +10 Elemental Affinity |
-
 ### Debuff
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `debuff` |
-| **Element** | Dark |
-| **Code** | `LSLSS` |
-| **Mana Cost** | 45 |
-| **Cooldown** | 25s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 100 |
-| **Base Duration** | 20s |
-| **Target Range** | 24 |
+- **Internal ID:** `debuff`
+- **Element:** Dark
+- **Circle:** 2
+- **Code:** `LSLSS`
+- **Mana Cost:** 24
+- **Cooldown:** 5s
+- **Cast Time:** 1.5s
+- **Required Focus:** 40
+- **Max Mastery:** 100
+- **Role:** UTILITY
 
 Applies your configured debuffs to a target you are looking at.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Duration | Short (10s, -10 mana) / Normal (20s) / Extended (40s, +15 mana) |
-| Debuff Pool | Configure up to 3 debuff slots from: -15% Strength, -25% Strength, -20% Speed, -35% Speed, -15% Armour, -25% Armour, -20% Mana Regen, -20% Magic Power, -15% Cast Speed, -10 Elemental Affinity |
-
 ### Detect
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `detect` |
-| **Element** | None |
-| **Code** | `LSLRS` |
-| **Mana Cost** | 75 |
-| **Cooldown** | 15s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 200 |
-| **Detect Duration** | 7.5s |
+- **Internal ID:** `detect`
+- **Element:** None
+- **Circle:** 2
+- **Code:** `LSLRS`
+- **Mana Cost:** 24
+- **Cooldown:** 5s
+- **Cast Time:** 1.5s
+- **Required Focus:** 40
+- **Max Mastery:** 200
+- **Role:** UTILITY
 
-Uses magic power to search the surroundings. Detection range scales with circle level (10 at Circle 2, up to 65 at Circle 9).
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Scan Range | Focused (0.75x) / Normal (1.0x) / Wide (1.5x) |
-| Glow Duration | Brief (10s, -5 mana) / Standard (15s) / Lingering (25s, +10 mana) |
+Uses magic power to search the surroundings. Detection range varies with circle level.
 
 ### Earth Spike
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `earth_spike` |
-| **Element** | Earth |
-| **Code** | `RLRSR` |
-| **Mana Cost** | 45 |
-| **Cooldown** | 10s |
-| **Cast Time** | 1.25s |
-| **Max Mastery** | 200 |
-| **Power** | 5 |
-| **Self-Destruct Ticks** | 100 (5s) |
+- **Internal ID:** `earth_spike`
+- **Element:** Earth
+- **Circle:** 2
+- **Code:** `RLRSR`
+- **Mana Cost:** 24
+- **Cooldown:** 5s
+- **Cast Time:** 0.75s
+- **Required Focus:** 40
+- **Max Mastery:** 200
+- **Role:** BURST
 
 Creates a spike of condensed rock, launching enemies up and dealing damage.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Reach | Close (12) / Normal (20) / Far (28) |
-| Height | Low (0.75x) / Standard (1.0x) / High (1.3x) |
-| Self-Destruct | No Undo / Self-Destruct |
-
 ### Fire Blast
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `fire_blast` |
-| **Element** | Fire |
-| **Code** | `RRLSR` |
-| **Mana Cost** | 75 |
-| **Cooldown** | 7.5s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 150 |
-| **Power** | 5 |
+- **Internal ID:** `fire_blast`
+- **Element:** Fire
+- **Circle:** 2
+- **Code:** `RRLSR`
+- **Mana Cost:** 24
+- **Cooldown:** 5s
+- **Cast Time:** 1.5s
+- **Required Focus:** 40
+- **Max Mastery:** 150
+- **Role:** BURST
 
 A large ball of fire that can be shot at an enemy and ignites their surroundings.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Speed | Heavy (0.35) / Normal (0.5) / Fast (0.75) |
-| Fire Spread | Contained (1.5) / Normal (3.0) / Wildfire (4.5) |
-
 ### Lesser Heal
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `lesser_heal` |
-| **Element** | Light |
-| **Code** | `LRRSS` |
-| **Mana Cost** | 75 |
-| **Cooldown** | 20s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 150 |
-| **Base Heal** | 2 |
-| **Max Heal** | 5 |
+- **Internal ID:** `lesser_heal`
+- **Element:** Light
+- **Circle:** 2
+- **Code:** `LRRSS`
+- **Mana Cost:** 24
+- **Cooldown:** 5s
+- **Cast Time:** 1.5s
+- **Required Focus:** 40
+- **Max Mastery:** 150
+- **Role:** UTILITY
 
-Heal yourself (sneak) or any target player.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Potency | Minor (0.6x) / Normal (1.0x) / Greater (1.5x, +15 mana) |
-| Range | Short (8) / Normal (20) / Long (35, +10 mana) |
+Restore up to 5 HP to yourself while sneaking or to the player you target.
 
 ### Stealth
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `stealth` |
-| **Element** | None |
-| **Code** | `SSLRS` |
-| **Mana Cost** | 75 |
-| **Cooldown** | 0s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 200 |
-| **Cost Over Time** | 5 mana/s (Circle 2), scaling up to 65 mana/s (Circle 9) |
+- **Internal ID:** `stealth`
+- **Element:** None
+- **Circle:** 2
+- **Code:** `SSLRS`
+- **Mana Cost:** 24
+- **Cooldown:** 0s
+- **Cast Time:** 1.5s
+- **Required Focus:** 40
+- **Max Mastery:** 200
+- **Role:** UTILITY
 
 Uses magic power to hide the player, costing mana every second. Mana cost varies with circle level.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Armor Visibility | Armor Shown / Armor Hidden (requires 100 Stealth mastery) |
-
 ### Swift
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `swift` |
-| **Element** | Air |
-| **Code** | `RLLRS` |
-| **Mana Cost** | 35 |
-| **Cooldown** | 5s |
-| **Cast Time** | 0.25s |
-| **Max Mastery** | 500 |
-| **Dash Strength** | 1.5 |
+- **Internal ID:** `swift`
+- **Element:** Air
+- **Circle:** 2
+- **Code:** `RLLRS`
+- **Mana Cost:** 24
+- **Cooldown:** 5s
+- **Cast Time:** 0.25s
+- **Required Focus:** 40
+- **Max Mastery:** 500
+- **Role:** UTILITY
 
-Generates a gust of air behind the caster, propelling you forward.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Dash Style | Controlled (0.75) / Balanced (1.0) / Burst (1.35) |
+Generates a gust of air behind the caster, propelling them forward.
 
 ### Water Pulse
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `water_pulse` |
-| **Element** | Water |
-| **Code** | `RSLLR` |
-| **Mana Cost** | 50 |
-| **Cooldown** | 8s |
-| **Cast Time** | 1s |
-| **Max Mastery** | 125 |
-| **Power** | 1.5 |
+- **Internal ID:** `water_pulse`
+- **Element:** Water
+- **Circle:** 2
+- **Code:** `RSLLR`
+- **Mana Cost:** 24
+- **Cooldown:** 5s
+- **Cast Time:** 1s
+- **Required Focus:** 40
+- **Max Mastery:** 125
+- **Role:** BURST
 
-A wave of water that knocks back enemies and extinguishes fire and lava.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Radius | Compact (6) / Normal (10) / Tidal (14) |
-| Speed | Slow (0.35) / Standard (0.5) / Fast (0.75) |
+A wave of water that knocks back enemies and extinquishes fire and lava
 
 ### Wind Vortex
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `wind_vortex` |
-| **Element** | Air |
-| **Code** | `SRLRS` |
-| **Mana Cost** | 30 |
-| **Cooldown** | 8s |
-| **Cast Time** | 1s |
-| **Max Mastery** | 100 |
-| **Power** | 0.5 |
-| **Duration** | 5s |
-| **Radius** | 8 |
-| **Pull Strength** | 0.4 |
+- **Internal ID:** `wind_vortex`
+- **Element:** Air
+- **Circle:** 2
+- **Code:** `SRLRS`
+- **Mana Cost:** 24
+- **Cooldown:** 5s
+- **Cast Time:** 1s
+- **Required Focus:** 40
+- **Max Mastery:** 100
+- **Role:** SUSTAIN
 
-Create a powerful vortex that pulls enemies toward you. Enemies caught in the vortex take damage and are left vulnerable.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Pull Strength | Gentle (0.3, -10 mana) / Normal (0.4) / Strong (0.6, +15 mana) |
-| Radius | Small (5, -10 mana) / Normal (8) / Large (12, +20 mana) |
-| Duration | Brief (3s, -15 mana) / Normal (5s) / Extended (8s, +20 mana) |
+Create a powerful vortex of wind that pulls enemies toward you. Enemies caught in the vortex take damage and are left vulnerable.
 
 ---
 
 ## Circle 3
 
+| Spell | Code |
+|-------|------|
+| Barrier | `RRRSL` |
+| Dark Tendrils | `RLRLS` |
+| Disguise | `RRLRS` |
+| Dispel | `SLLLS` |
+| Fire Wall | `SSSRR` |
+| Geyser | `LSRLS` |
+| Heal | `RSRRS` |
+| Tremor | `SLLRS` |
+| Updraft | `LLSSL` |
+
 ### Barrier
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `barrier` |
-| **Element** | None |
-| **Code** | `RRRSL` |
-| **Mana Cost** | 100 |
-| **Cooldown** | 30s |
-| **Cast Time** | 1.75s |
-| **Max Mastery** | 150 |
-| **Hitpoints** | 20 |
-| **Radius** | 3 |
-| **Duration** | 60s |
+- **Internal ID:** `barrier`
+- **Element:** None
+- **Circle:** 3
+- **Code:** `RRRSL`
+- **Mana Cost:** 48
+- **Cooldown:** 6s
+- **Cast Time:** 1.75s
+- **Required Focus:** 65
+- **Max Mastery:** 150
+- **Role:** DENIAL
 
-Creates a shield of mana to block incoming attacks.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Size | Compact (2) / Normal (3) / Wide (4) |
-| Duration | Brief (30s, -10 mana) / Standard (60s) / Enduring (90s, +15 mana) |
-| Hitpoints | Fragile (14, -5 mana) / Standard (20) / Reinforced (28, +10 mana) |
-| Follow Player | Stationary / Mobile (requires max Barrier mastery) |
+Creates a shield of mana to block incoming attacks
 
 ### Dark Tendrils
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `dark_tendrils` |
-| **Element** | Dark |
-| **Code** | `RLRLS` |
-| **Mana Cost** | 50 |
-| **Cooldown** | 15s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 200 |
-| **Power** | 4 |
-| **Tendril Duration** | 30s |
-| **Tendril Speed** | 0.3 |
-| **Lock-on Speed** | 0.8 |
-| **Lock-on Range** | 10 |
-| **Effect Duration** | 5s |
+- **Internal ID:** `dark_tendrils`
+- **Element:** Dark
+- **Circle:** 3
+- **Code:** `RLRLS`
+- **Mana Cost:** 48
+- **Cooldown:** 6s
+- **Cast Time:** 1.5s
+- **Required Focus:** 65
+- **Max Mastery:** 200
+- **Role:** BURST
 
 Summon tendrils of dark mana that hunt nearby targets and inflict debilitating effects.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Speed | Slow Hunt (0.2) / Normal Hunt (0.3) / Rapid Hunt (0.5, +10 mana) |
-| Duration | Short Life (15s, -15 mana) / Normal Life (30s) / Extended Life (60s, +25 mana) |
-| Effects | Normal Debuffs (5s) / Strong Debuffs (10s, +20 mana) |
-| Count | Single (1) / Double (2, +25 mana) / Triple (3, +40 mana) |
-
 ### Disguise
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `disguise` |
-| **Element** | None |
-| **Code** | `RRLRS` |
-| **Mana Cost** | 105 |
-| **Cooldown** | 60s |
-| **Cast Time** | 2.5s |
-| **Max Mastery** | 100 |
+- **Internal ID:** `disguise`
+- **Element:** None
+- **Circle:** 3
+- **Code:** `RRLRS`
+- **Mana Cost:** 48
+- **Cooldown:** 6s
+- **Cast Time:** 2.5s
+- **Required Focus:** 65
+- **Max Mastery:** 100
+- **Role:** UTILITY
 
 Uses mana to change the appearance of the player to another player.
 
-**Options:**
+### Dispel
 
-| Option | Values |
-|--------|--------|
-| Target Scope | All Players / Nearby Players (24 blocks) |
+- **Internal ID:** `dispel`
+- **Element:** Light
+- **Circle:** 3
+- **Code:** `SLLLS`
+- **Mana Cost:** 48
+- **Cooldown:** 6s
+- **Cast Time:** 1s
+- **Required Focus:** 65
+- **Max Mastery:** 100
+- **Role:** UTILITY
+
+Strips the buffs, debuffs and illusions carrying a single target. Out-ranks each one by circle.
 
 ### Fire Wall
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `fire_wall` |
-| **Element** | Fire |
-| **Code** | `SSSRR` |
-| **Mana Cost** | 125 |
-| **Cooldown** | 12.5s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 100 |
-| **Power** | 3 |
-| **Duration** | 12.5s |
-| **Height** | 3 |
-| **Length** | 25 |
+- **Internal ID:** `fire_wall`
+- **Element:** Fire
+- **Circle:** 3
+- **Code:** `SSSRR`
+- **Mana Cost:** 48
+- **Cooldown:** 6s
+- **Cast Time:** 1.5s
+- **Required Focus:** 65
+- **Max Mastery:** 100
+- **Role:** DENIAL
 
 Creates a wall of fire to block enemies and deal heavy damage.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Fire Blocks | Alights Blocks / No Fire |
-| Wall Curves | Curves / Doesn't Curve |
-| Wall Length | Short (15) / Normal (25) / Long (35) |
-
 ### Geyser
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `geyser` |
-| **Element** | Water |
-| **Code** | `LSRLS` |
-| **Mana Cost** | 40 |
-| **Cooldown** | 6s |
-| **Cast Time** | 0.8s |
-| **Max Mastery** | 250 |
-| **Power** | 2 |
+- **Internal ID:** `geyser`
+- **Element:** Water
+- **Circle:** 3
+- **Code:** `LSRLS`
+- **Mana Cost:** 48
+- **Cooldown:** 6s
+- **Cast Time:** 0.8s
+- **Required Focus:** 65
+- **Max Mastery:** 250
+- **Role:** BURST
 
 Summons a column of water that erupts in front of the player, launching enemies and dealing damage.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Height | Short (5) / Normal (10) / Tall (18, +10 mana) |
-| Power | Weak (0.6) / Normal (1.0) / Strong (1.6, +12 mana) |
-| Radius | Narrow (1.0) / Normal (2.5) / Wide (4.5, +8 mana) |
-
 ### Heal
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `heal` |
-| **Element** | Light |
-| **Code** | `RSRRS` |
-| **Mana Cost** | 90 |
-| **Cooldown** | 45s |
-| **Cast Time** | 2s |
-| **Max Mastery** | 200 |
-| **Base Heal** | 4 |
-| **Max Heal** | 9 |
+- **Internal ID:** `heal`
+- **Element:** Light
+- **Circle:** 3
+- **Code:** `RSRRS`
+- **Mana Cost:** 48
+- **Cooldown:** 6s
+- **Cast Time:** 2s
+- **Required Focus:** 65
+- **Max Mastery:** 200
+- **Role:** UTILITY
 
-Heal yourself (sneak) or any target. Powerful but long cooldown.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Potency | Minor (0.6x) / Normal (1.0x) / Greater (1.5x, +15 mana) |
-| Range | Short (8) / Normal (20) / Long (35, +10 mana) |
+Restore up to 9 HP to yourself while sneaking or to the player you target.
 
 ### Tremor
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `tremor` |
-| **Element** | Earth |
-| **Code** | `SLLRS` |
-| **Mana Cost** | 101 |
-| **Cooldown** | 25s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 250 |
-| **Power** | 4.5 |
+- **Internal ID:** `tremor`
+- **Element:** Earth
+- **Circle:** 3
+- **Code:** `SLLRS`
+- **Mana Cost:** 48
+- **Cooldown:** 6s
+- **Cast Time:** 1s
+- **Required Focus:** 65
+- **Max Mastery:** 250
+- **Role:** BURST
 
-Sends a shockwave through the ground, launching enemies up and dealing damage.
+Sends out a shockwave through the ground launching enemies up and dealing damage.
 
-**Options:**
+### Updraft
 
-| Option | Values |
-|--------|--------|
-| Width | Narrow (0.75x) / Normal (1.0x) / Wide (1.4x) |
-| Length | Short (7) / Standard (11) / Long (15) |
+- **Internal ID:** `updraft`
+- **Element:** Air
+- **Circle:** 3
+- **Code:** `LLSSL`
+- **Mana Cost:** 48
+- **Cooldown:** 6s
+- **Cast Time:** 1s
+- **Required Focus:** 65
+- **Max Mastery:** 100
+- **Role:** BURST
+
+A column of rising air that tears enemies off their feet.
 
 ---
 
 ## Circle 4
 
+| Spell | Code |
+|-------|------|
+| Blink | `SSRRS` |
+| Earthen Wall | `LLRSR` |
+| Flaming Volley | `RLRRR` |
+| Light Buff | `RRRLS` |
+| Summon Zombies | `SRSRS` |
+| Whirlpool | `RLLSR` |
+| Wind Barrier | `RRSSR` |
+
 ### Blink
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `blink` |
-| **Element** | None |
-| **Code** | `SSRRS` |
-| **Mana Cost** | 40 |
-| **Cooldown** | 8s |
-| **Cast Time** | 0.5s |
-| **Max Mastery** | 100 |
-| **Base Distance** | 12 |
+- **Internal ID:** `blink`
+- **Element:** None
+- **Circle:** 4
+- **Code:** `SSRRS`
+- **Mana Cost:** 75
+- **Cooldown:** 7s
+- **Cast Time:** 0.5s
+- **Required Focus:** 90
+- **Max Mastery:** 100
+- **Role:** UTILITY
 
-Teleports you a short distance in the direction you are facing.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Teleport Distance | Short (8) / Medium (12) / Long (16) |
+Teleports you a short distance in the direction you are facing. Players default to the Short option (8 blocks); Medium (12 blocks) and Long (16 blocks; requires Circle 3+ and 50 Blink mastery) can be selected in the spell menu. Mob casts use the configured 12-block distance.
 
 ### Earthen Wall
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `earthen_wall` |
-| **Element** | Earth |
-| **Code** | `LLRSR` |
-| **Mana Cost** | 70 |
-| **Cooldown** | 15s |
-| **Cast Time** | 2s |
-| **Max Mastery** | 200 |
-| **Power** | 3 |
-| **Duration** | 10s |
-| **Height** | 6 |
-| **Length** | 20 |
-| **Self-Destruct Ticks** | 100 (5s) |
+- **Internal ID:** `earthen_wall`
+- **Element:** Earth
+- **Circle:** 4
+- **Code:** `LLRSR`
+- **Mana Cost:** 75
+- **Cooldown:** 7s
+- **Cast Time:** 1.25s
+- **Required Focus:** 90
+- **Max Mastery:** 200
+- **Role:** DENIAL
 
 Raises a wall of earth to block and damage enemies.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Wall Height | Low (5) / Medium (6) / High (7) |
-| Wall Length | Short (15) / Medium (20) / Long (25) |
-| Self-Destruct | No Undo / Self-Destruct |
-
 ### Flaming Volley
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `flaming_volley` |
-| **Element** | Fire |
-| **Code** | `RLRRR` |
-| **Mana Cost** | 60 |
-| **Cooldown** | 10s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 200 |
-| **Power** | 3 |
-| **Arrow Speed** | 0.8 |
-| **Arrow Range** | 50 |
-| **Arrow Spread** | 45 degrees |
+- **Internal ID:** `flaming_volley`
+- **Element:** Fire
+- **Circle:** 4
+- **Code:** `RLRRR`
+- **Mana Cost:** 75
+- **Cooldown:** 7s
+- **Cast Time:** 1.5s
+- **Required Focus:** 90
+- **Max Mastery:** 200
+- **Role:** BURST
 
 Fires a volley of flaming arrows that ignite enemies on impact.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Arrow Count | 3 Arrows / 5 Arrows / 7 Arrows |
-| Fire Blocks | Disabled / Enabled |
-
 ### Light Buff
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `light_buff` |
-| **Element** | Light |
-| **Code** | `RRRLS` |
-| **Mana Cost** | 50 |
-| **Cooldown** | 20s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 200 |
-| **Buff Radius** | 8 |
-| **Base Duration** | 15s |
+- **Internal ID:** `light_buff`
+- **Element:** Light
+- **Circle:** 4
+- **Code:** `RRRLS`
+- **Mana Cost:** 75
+- **Cooldown:** 7s
+- **Cast Time:** 1.5s
+- **Required Focus:** 90
+- **Max Mastery:** 200
+- **Role:** UTILITY
 
-Blesses nearby allies with a short burst of power. AoE buff.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Duration | Short (8s) / Normal (15s) / Extended (30s) |
-| Buff Radius | Close (5) / Standard (8) / Far (12) |
+Blesses nearby allies with a short burst of power.
 
 ### Summon Zombies
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `summon_zombies` |
-| **Element** | Dark |
-| **Code** | `SRSRS` |
-| **Mana Cost** | 90 |
-| **Cooldown** | 30s |
-| **Cast Time** | 2.5s |
-| **Max Mastery** | 150 |
-| **Zombie Power** | 2 |
-| **Zombie Duration** | 30s |
-| **Summon Range** | 5 |
+- **Internal ID:** `summon_zombies`
+- **Element:** Dark
+- **Circle:** 4
+- **Code:** `SRSRS`
+- **Mana Cost:** 75
+- **Cooldown:** 7s
+- **Cast Time:** 2.5s
+- **Required Focus:** 90
+- **Max Mastery:** 150
+- **Role:** UTILITY
 
 Summons zombies from the ground to attack your enemies.
 
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Zombie Count | Two (2) / Three (3) / Four (4) |
-
 ### Whirlpool
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `whirlpool` |
-| **Element** | Water |
-| **Code** | `RLLSR` |
-| **Mana Cost** | 55 |
-| **Cooldown** | 25s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 200 |
-| **Power** | 3 |
-| **Radius** | 5 |
-| **Duration** | 8s |
-| **Damage/Tick** | 1.0 |
-| **Pull Strength** | 0.4 |
+- **Internal ID:** `whirlpool`
+- **Element:** Water
+- **Circle:** 4
+- **Code:** `RLLSR`
+- **Mana Cost:** 75
+- **Cooldown:** 7s
+- **Cast Time:** 1.5s
+- **Required Focus:** 90
+- **Max Mastery:** 200
+- **Role:** SUSTAIN
 
-Summons a whirlpool at the target location that pulls enemies in and damages them near the center.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Radius | Small (4) / Medium (5) / Large (7) |
-| Duration | Brief (5s) / Standard (8s) / Prolonged (12s) |
-| Damage/Tick | Low (0.5) / Medium (1.0) / High (1.5) |
-| Pull Strength | Gentle (0.3) / Strong (0.5) / Violent (0.7) |
+Summons a whirlpool at the target location that pulls enemies in and damages them.
 
 ### Wind Barrier
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `wind_barrier` |
-| **Element** | Air |
-| **Code** | `RRSSR` |
-| **Mana Cost** | 80 |
-| **Cooldown** | 25s |
-| **Cast Time** | 2s |
-| **Max Mastery** | 150 |
-| **Hitpoints** | 30 |
-| **Radius** | 3 |
-| **Duration** | 30s |
+- **Internal ID:** `wind_barrier`
+- **Element:** Air
+- **Circle:** 4
+- **Code:** `RRSSR`
+- **Mana Cost:** 75
+- **Cooldown:** 7s
+- **Cast Time:** 2s
+- **Required Focus:** 90
+- **Max Mastery:** 150
+- **Role:** DENIAL
 
 Creates a barrier of wind that deflects incoming projectiles.
 
-**Options:**
+---
 
-| Option | Values |
-|--------|--------|
-| Barrier Size | Small (3) / Medium (4) / Large (5) |
-| Barrier Duration | Short (15s) / Medium (30s) / Long (45s) |
-| Follow Player | Stationary / Mobile (requires max Wind Barrier mastery) |
+## High-Circle Spell Design
+
+Circles 5–9 are intended to feel like a genuine progression from advanced magic to world-shaping magic. Higher circles should unlock new capabilities and larger-scale effects, not simply repeat lower-circle damage spells with bigger numbers. The spell list deliberately includes exploration, crafting, traversal, recovery, group support, construction, and PvE specialisation alongside combat options.
+
+### Power and balance conventions
+
+- **Power values are base values.** Mastery does not increase damage or healing; it only reduces cast time at max mastery and gates some options. They can be adjusted through the spell's configurable options. Damage and healing are measured in Minecraft health points (HP), where 2 HP equals one heart.
+- **PvE and PvP are tuned separately.** Where a spell can damage players, its PvP limit is stated. Spells without a stated PvP limit use a default cap of 2 HP per hit against players. The `pvp_damage_cap` option key in a spell's options file is that spell's PvP damage ceiling. Unless stated otherwise, normal armour, resistance, region protection, and server damage rules still apply.
+- **Cooldowns are real cooldowns, not effect durations.** A persistent effect does not become reusable when its duration ends early. Every spell has a finite cooldown except Stealth, which is a toggle with a mana-drain upkeep and no cooldown; none of the highest-circle spells should be permanently maintained for free.
+- **Constructed terrain is reversible.** Constructed blocks must not replace containers, ores, player builds, or protected blocks. Save the original block states and restore only blocks that have not been changed by a player since the spell placed them. Domain spells claim terrain and hold it while their upkeep is paid; when a domain ends, all claimed tiles are restored at once. Transformed domain blocks cannot be broken while owned by an active domain. No spell below should cause uncontrolled fire spread; Fire domain fire is tracked/clamped to fire-owned domain space and cleaned up when the domain ends.
+- Summons should respect per-caster entity limits, despawn cleanly, and avoid targeting players unless a spell explicitly says otherwise.
 
 ---
 
 ## Circle 5
 
-> **Note:** All Circle 5 spells have a **wind-up phase** before the spell activates. The caster must remain in range during this phase.
+Circle 5 introduces advanced magic with a clear specialist identity: useful tools, stronger support, and reliable battlefield options. These spells should feel like a substantial upgrade without being equivalent to the world-scale effects of the final circles.
 
-### Meteor Shower
+| Spell | Code |
+|-------|------|
+| Runic Survey | `LLRRL` |
+| Stonebridge | `SRRLL` |
+| Emberforge | `RLSLR` |
+| Sanctuary Bloom | `LRLRS` |
+| Soul Lantern | `SLLSR` |
+| Skyglass Glide | `RRSRR` |
+| Undertow Veil | `LLRSS` |
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `meteor_shower` |
-| **Element** | Fire |
-| **Code** | `SSRLL` |
-| **Mana Cost** | 100 |
-| **Cooldown** | 30s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 100 |
-| **Power** | 8 |
-| **Wind-Up Duration** | 2s |
+### Runic Survey
 
-Calls down a rain of fiery meteors from the sky, devastating a large area.
+- **Internal ID:** `runic_survey`
+- **Element:** None
+- **Circle:** 5
+- **Code:** `LLRRL`
+- **Mana Cost:** 120
+- **Cooldown:** 28s
+- **Cast Time:** 1.5s
+- **Required Focus:** 115
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Scans a 24-block radius and marks up to 12 nearby points of interest for 10 seconds. Marked targets can include containers, spawners, portals, and ore blocks. Markers are visible only to the caster; players and dropped items are not revealed.
 
-**Options:**
+A precise pulse of arcane energy maps the useful things hidden around you. This is an exploration and dungeon-delving spell, not a wallhack for locating players.
 
-| Option | Values |
-|--------|--------|
-| Radius | Tight (4) / Normal (6) / Wide (8) |
+### Stonebridge
 
-### Tsunami
+- **Internal ID:** `stonebridge`
+- **Element:** Earth
+- **Circle:** 5
+- **Code:** `SRRLL`
+- **Mana Cost:** 120
+- **Cooldown:** 24s
+- **Cast Time:** 2s
+- **Required Focus:** 115
+- **Max Mastery:** 100
+- **Role:** TERRAIN
+- **Power:** Lays a 3-block-wide stone bridge up to 18 blocks long along the caster's facing direction, starting at their feet and stepping forward. There is no target point. The bridge lasts 45 seconds and can span gaps and liquid surfaces. It cannot replace protected or non-replaceable blocks.
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `tsunami` |
-| **Element** | Water |
-| **Code** | `LLRSS` |
-| **Mana Cost** | 90 |
-| **Cooldown** | 25s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 100 |
-| **Power** | 7 |
-| **Wind-Up Duration** | 2s |
+Call a bridge out of the earth itself, making dangerous crossings straightforward for you and your group. Unlike a combat wall, its main purpose is getting somewhere that would otherwise be difficult to reach.
 
-Summons a massive wave that surges forward, placing water blocks and crushing everything in its path.
+### Emberforge
 
-**Options:**
+- **Internal ID:** `emberforge`
+- **Element:** Fire
+- **Circle:** 5
+- **Code:** `RLSLR`
+- **Mana Cost:** 120
+- **Cooldown:** 30s
+- **Cast Time:** 1.25s
+- **Required Focus:** 115
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Instantly smelts up to 16 eligible raw ores or food items in the caster's inventory. It produces the normal furnace output, consumes no fuel, and grants no furnace experience.
 
-| Option | Values |
-|--------|--------|
-| Range | Short (12) / Normal (18) / Long (24) |
+A miniature forge burns in the caster's hands, transforming raw materials without the need to return to a base. A practical spell for miners, explorers, and anyone operating far from home.
 
-### Fissure
+### Sanctuary Bloom
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `earthsplitter` |
-| **Element** | Earth |
-| **Code** | `SRRLL` |
-| **Mana Cost** | 105 |
-| **Cooldown** | 28s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 100 |
-| **Power** | 9 |
-| **Wind-Up Duration** | 2s |
+- **Internal ID:** `sanctuary_bloom`
+- **Element:** Light
+- **Circle:** 5
+- **Code:** `LRLRS`
+- **Mana Cost:** 120
+- **Cooldown:** 32s
+- **Cast Time:** 1.5s
+- **Required Focus:** 115
+- **Max Mastery:** 100
+- **Role:** SUSTAIN
+- **Power:** Restores 6 HP to up to 6 players total (the caster plus 5 allies) within an 8-block radius and removes one negative potion effect from each. It does not damage enemies.
 
-Cracks the earth open with a widening fissure that travels forward, launching enemies into the air.
+A flower of light opens at the caster's feet and sends restorative energy through nearby allies. It is a dependable group recovery tool rather than a high-damage burst.
 
-**Options:**
+### Soul Lantern
 
-| Option | Values |
-|--------|--------|
-| Range | Short (10) / Normal (15) / Long (20) |
+- **Internal ID:** `soul_lantern`
+- **Element:** Dark
+- **Circle:** 5
+- **Code:** `SLLSR`
+- **Mana Cost:** 120
+- **Cooldown:** 35s
+- **Cast Time:** 1.5s
+- **Required Focus:** 115
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Summons a wisp for 35 seconds. It is anchored to a point up to 10 blocks above the caster and illuminates the area there, highlights the caster's own dropped items within 16 blocks, and draws those items toward the caster from up to 8 blocks away. It ignores items dropped by other players.
 
-### Tornado
+A small spirit follows the caster, making dark caves easier to navigate and helping recover scattered belongings. It is a companion and retrieval tool, not another damage summon.
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `tornado` |
-| **Element** | Air |
-| **Code** | `RRSRR` |
-| **Mana Cost** | 110 |
-| **Cooldown** | 35s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 100 |
-| **Radius** | 6 |
-| **Duration** | 5s |
-| **Damage/Tick** | 2.0 |
-| **Pull Strength** | 0.5 |
-| **Speed** | 0.4 |
-| **Wind-Up Duration** | 2s |
+### Skyglass Glide
 
-Creates a violent vortex that pulls in and tears apart nearby enemies.
+- **Internal ID:** `skyglass_glide`
+- **Element:** Air
+- **Circle:** 5
+- **Code:** `RRSRR`
+- **Mana Cost:** 120
+- **Cooldown:** 30s
+- **Cast Time:** 1.25s
+- **Required Focus:** 115
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Grants Slow Falling for 18 seconds, with a velocity top-up that sustains horizontal movement. The caster takes no fall damage while the effect is active.
 
-**Options:**
+A layer of nearly invisible airglass forms beneath the caster, allowing them to drift across ravines, descend safely from cliffs, and cover ground from elevated positions.
 
-| Option | Values |
-|--------|--------|
-| Radius | Small (4) / Normal (6) / Large (8) |
+### Undertow Veil
 
-### Radiance
+- **Internal ID:** `undertow_veil`
+- **Element:** Water
+- **Circle:** 5
+- **Code:** `LLRSS`
+- **Mana Cost:** 120
+- **Cooldown:** 40s
+- **Cast Time:** 1.5s
+- **Required Focus:** 115
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Grants Water Breathing and Dolphin's Grace for 45 seconds (options: 30/45/60 seconds). It immediately extinguishes the caster and up to 3 nearby allies.
 
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `radiance` |
-| **Element** | Light |
-| **Code** | `LRLRS` |
-| **Mana Cost** | 95 |
-| **Cooldown** | 30s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 100 |
-| **Heal Amount** | 8 |
-| **Radius** | 8 |
-| **Duration** | 5s |
-| **Wind-Up Duration** | 3s |
-
-A burst of holy light that heals allies and sears undead creatures (zombies, skeletons, phantoms, withers, etc.).
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Radius | Small (6) / Normal (8) / Large (10) |
-
-### Shadow Realm
-
-| Property | Value |
-|----------|-------|
-| **Internal ID** | `shadow_realm` |
-| **Element** | Dark |
-| **Code** | `SLLSR` |
-| **Mana Cost** | 115 |
-| **Cooldown** | 35s |
-| **Cast Time** | 1.5s |
-| **Max Mastery** | 100 |
-| **Radius** | 10 |
-| **Duration** | 5s |
-| **Damage/Tick** | 3.0 |
-| **Wind-Up Duration** | 2s |
-
-Envelops an area in pure darkness, corrupting all who enter with BLINDNESS, SLOW, and WEAKNESS debuffs.
-
-**Options:**
-
-| Option | Values |
-|--------|--------|
-| Radius | Small (5) / Normal (7) / Large (9) |
+A moving veil of water protects a small expedition beneath the surface. This is a dedicated underwater exploration spell, with enough duration to make deep dives practical.
 
 ---
 
-## Spell Codes
+## Circle 6
 
-Codes are entered by performing the listed actions in order:
+Circle 6 magic starts to affect entire encounters and expeditions. These spells introduce group movement, advanced resource gathering, emergency protection, and specialised summons.
 
-| Spell | Code | Sequence |
-|-------|------|----------|
-| Magic Missile | `RRRRR` | Right, Right, Right, Right, Right |
-| Air Burst | `RRLLS` | Right, Right, Left, Left, Swap |
-| Earth Throw | `SSRRR` | Swap, Swap, Right, Right, Right |
-| Fireball | `LLLLL` | Left, Left, Left, Left, Left |
-| Water Sphere | `RRSLL` | Right, Right, Swap, Left, Left |
-| Air Blades | `RLSRS` | Right, Left, Swap, Right, Swap |
-| Buff | `SRLSS` | Swap, Right, Left, Swap, Swap |
-| Debuff | `LSLSS` | Left, Swap, Left, Swap, Swap |
-| Detect | `LSLRS` | Left, Swap, Left, Right, Swap |
-| Earth Spike | `RLRSR` | Right, Left, Right, Swap, Right |
-| Fire Blast | `RRLSR` | Right, Right, Left, Swap, Right |
-| Lesser Heal | `LRRSS` | Left, Right, Right, Swap, Swap |
-| Stealth | `SSLRS` | Swap, Swap, Left, Right, Swap |
-| Swift | `RLLRS` | Right, Left, Left, Right, Swap |
-| Water Pulse | `RSLLR` | Right, Swap, Left, Left, Right |
-| Wind Vortex | `SRLRS` | Swap, Right, Left, Right, Swap |
-| Barrier | `RRRSL` | Right, Right, Right, Swap, Left |
-| Dark Tendrils | `RLRLS` | Right, Left, Right, Left, Swap |
-| Disguise | `RRLRS` | Right, Right, Left, Right, Swap |
-| Fire Wall | `SSSRR` | Swap, Swap, Swap, Right, Right |
-| Geyser | `LSRLS` | Left, Swap, Right, Left, Swap |
-| Heal | `RSRRS` | Right, Swap, Right, Right, Swap |
-| Tremor | `SLLRS` | Swap, Left, Left, Right, Swap |
-| Blink | `SSRRS` | Swap, Swap, Right, Right, Swap |
-| Earthen Wall | `LLRSR` | Left, Left, Right, Swap, Right |
-| Flaming Volley | `RLRRR` | Right, Left, Right, Right, Right |
-| Light Buff | `RRRLS` | Right, Right, Right, Left, Swap |
-| Summon Zombies | `SRSRS` | Swap, Right, Swap, Right, Swap |
-| Whirlpool | `RLLSR` | Right, Left, Left, Swap, Right |
-| Wind Barrier | `RRSSR` | Right, Right, Swap, Swap, Right |
-| Meteor Shower | `SSRLL` | Swap, Swap, Right, Left, Left |
-| Tsunami | `LLRSS` | Left, Left, Right, Swap, Swap |
-| Fissure | `SRRLL` | Swap, Right, Right, Left, Left |
-| Tornado | `RRSRR` | Right, Right, Swap, Right, Right |
-| Radiance | `LRLRS` | Left, Right, Left, Right, Swap |
-| Shadow Realm | `SLLSR` | Swap, Left, Left, Swap, Right |
+| Spell | Code |
+|-------|------|
+| Foldstep | `SRSSR` |
+| Quarryheart | `LRRLR` |
+| Phoenix Reprieve | `SSRLL` |
+| Beacon of Accord | `SRLLR` |
+| Wraithbound Retinue | `SRRLS` |
+| Skyhook | `LRSLS` |
+| Riptide Convoy | `LSSLL` |
 
-> **Legend:** R = Right Click, L = Left Click, S = Hand Swap
+### Foldstep
+
+- **Internal ID:** `foldstep`
+- **Element:** None
+- **Circle:** 6
+- **Code:** `SRSSR`
+- **Mana Cost:** 165
+- **Cooldown:** 36s
+- **Cast Time:** 1.5s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Teleports the caster to the furthest safe point along their aim, up to 30 blocks away, stopping at the first solid block it cannot step past. Up to 2 nearby consenting allies are brought along to safe destinations. It cannot cross worlds.
+
+The caster folds a short stretch of space into itself, moving a small group past a wall, ravine, or dangerous approach. It is a tactical repositioning spell, not a long-distance replacement for travel magic.
+
+### Quarryheart
+
+- **Internal ID:** `quarryheart`
+- **Element:** Earth
+- **Circle:** 6
+- **Code:** `LRRLR`
+- **Mana Cost:** 165
+- **Cooldown:** 45s
+- **Cast Time:** 2.25s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** TERRAIN
+- **Power:** Extracts up to 24 natural stone-family blocks from a targeted 5×5×5 area within 24 blocks. Eligible blocks become their normal drops; ores, containers, and protected blocks are excluded. Player-placed stone-family blocks are harvested too.
+
+A stone heart turns beneath the ground and draws a measured quantity of rock to the surface. It speeds up quarrying without becoming an unrestricted vein-mining or base-destruction tool.
+
+### Phoenix Reprieve
+
+- **Internal ID:** `phoenix_reprieve`
+- **Element:** Fire
+- **Circle:** 6
+- **Code:** `SSRLL`
+- **Mana Cost:** 165
+- **Cooldown:** 60s
+- **Cast Time:** 1.5s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Places a 45-second phoenix seal on the nearest ally within 20 blocks, or on the caster if no ally is in range. The next otherwise-lethal hit instead leaves them at 4 HP and grants 3 seconds of fire resistance. In PvP, the seal uses the configured health floor (4 HP by default) and grants no invulnerability window.
+
+A phoenix mark burns above the recipient's heart. It does not make them invincible, but gives one ally a chance to survive a mistake or a dangerous boss attack.
+
+### Beacon of Accord
+
+- **Internal ID:** `beacon_of_accord`
+- **Element:** Light
+- **Circle:** 6
+- **Code:** `SRLLR`
+- **Mana Cost:** 165
+- **Cooldown:** 45s
+- **Cast Time:** 2s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** SUSTAIN
+- **Power:** Heals up to 8 players total (the caster plus 7 allies) within 12 blocks for 8 HP and removes up to 2 negative potion effects from each. It has no offensive effect.
+
+A radiant beacon forms overhead and sends a coordinated wave of recovery through the party. Its strength is reliable group stabilisation after a difficult encounter.
+
+### Wraithbound Retinue
+
+- **Internal ID:** `wraithbound_retinue`
+- **Element:** Dark
+- **Circle:** 6
+- **Code:** `SRRLS`
+- **Mana Cost:** 165
+- **Cooldown:** 50s
+- **Cast Time:** 2.25s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Summons 2 wraith sentinels for 45 seconds. Each deals 4 HP to the nearest hostile mob within 8 blocks every 3 seconds (up to 8 strikes per wraith), and briefly marks targets for the party. They do not attack players.
+
+Two bound spirits take formation around the caster, guarding an expedition and drawing hostile creatures away from more vulnerable allies.
+
+### Skyhook
+
+- **Internal ID:** `skyhook`
+- **Element:** Air
+- **Circle:** 6
+- **Code:** `LRSLS`
+- **Mana Cost:** 165
+- **Cooldown:** 36s
+- **Cast Time:** 1.5s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Launches the caster and up to 3 allies within 12 blocks approximately 12 blocks upward, then grants 12 seconds of Slow Falling. The launch cannot cause fall damage.
+
+A hooked current of wind lifts an entire group onto rooftops, cliffs, or high ledges. The spell is about vertical access and traversal, not knocking enemies into the air.
+
+### Riptide Convoy
+
+- **Internal ID:** `riptide_convoy`
+- **Element:** Water
+- **Circle:** 6
+- **Code:** `LSSLL`
+- **Mana Cost:** 165
+- **Cooldown:** 42s
+- **Cast Time:** 1.75s
+- **Required Focus:** 135
+- **Max Mastery:** 100
+- **Role:** BURST
+- **Power:** Sends a 5-block-wide surge up to 28 blocks forward. The current carries the caster and up to 4 allies along its path; hostile mobs struck take 6 HP and are pushed aside. PvP damage is capped at 2 HP.
+
+A fast-moving current sweeps a group through a flooded passage or across open ground. It can be used to escape, cross terrain, or disrupt a cluster of mobs without relying on raw damage.
 
 ---
 
+## Circle 7
+
+Circle 7 spells are major expedition and encounter tools. They can reshape a local battlefield, move a whole party, or sustain allies through a prolonged fight.
+
+| Spell | Code |
+|-------|------|
+| Wayfarers Call | `SSSLS` |
+| Stone Bastion | `LLSLR` |
+| Dragons Wake | `SLRLR` |
+| Dawn Chorus | `RSSRL` |
+| Veil of the Unseen Court | `LRSLR` |
+| Tempest Road | `LRSRL` |
+| Leviathans Passage | `LSRSL` |
+
+### Wayfarers Call
+
+- **Internal ID:** `wayfarers_call`
+- **Element:** None
+- **Circle:** 7
+- **Code:** `SSSLS`
+- **Mana Cost:** 240
+- **Cooldown:** 60s
+- **Cast Time:** 2.5s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Calls up to 5 consenting party members from within 64 blocks to the caster's location after the 2.5-second cast and a further 5-second gather delay. The spell fails safely if the destination is obstructed or the teleport would cross a world or protected-region boundary.
+
+A great rune appears above the caster and answers the call of nearby allies. It is designed to regroup an expedition after the party gets separated, rather than to pull unwilling players into combat.
+
+### Stone Bastion
+
+- **Internal ID:** `stone_bastion`
+- **Element:** Earth
+- **Circle:** 7
+- **Code:** `LLSLR`
+- **Mana Cost:** 240
+- **Cooldown:** 60s
+- **Cast Time:** 2.25s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** DENIAL
+- **Power:** Raises a living stone guardian with 48 health that lasts up to 45 seconds. It protects the caster and up to 4 nearby allies within 8 blocks, periodically drawing up to 6 hostile mobs within 10 blocks onto itself and intercepting their projectiles before they reach a protected player — the guardian takes that damage instead. It is destroyed when its health runs out or its time ends. Choose Escort to have it follow you, or Anchor to have it hold ground you aim at. It never attacks, cannot taunt bosses, and does not intercept player-fired projectiles.
+
+A guardian of living stone rises to defend the expedition, walking beside its master or standing watch over a chosen position.
+
+### Dragons Wake
+
+- **Internal ID:** `dragons_wake`
+- **Element:** Fire
+- **Circle:** 7
+- **Code:** `SLRLR`
+- **Mana Cost:** 240
+- **Cooldown:** 48s
+- **Cast Time:** 2.25s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** BURST
+- **Power:** Launches two dragons of fire along your aim — pitch included. Each dragon flies at constant speed, curves toward the nearest enemy near it, and pierces through everything it passes until its flight time (about 30 blocks of travel) runs out. Each dragon deals 12 HP in base damage to an enemy it passes through, before elemental scaling, so one enemy can be struck by both dragons for 24 HP total; players take up to 4 HP total. The flame does not spread or permanently ignite blocks.
+
+Two spectral dragons launch either side of your aim and hunt nearby enemies, breathing ahead of their snouts as they curve through a mob formation. Aim up or down to catch flyers or targets below you. It is a strong attack, but enemies that stay out of the dragons' senses, or keep moving, can avoid them.
+
+### Dawn Chorus
+
+- **Internal ID:** `dawn_chorus`
+- **Element:** Light
+- **Circle:** 7
+- **Code:** `RSSRL`
+- **Mana Cost:** 240
+- **Cooldown:** 55s
+- **Cast Time:** 2.5s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** SUSTAIN
+- **Power:** Affects up to 8 players total (the caster plus 7 allies) within an 18-block radius. It restores 8 HP immediately, removes up to 2 negative effects, and grants Regeneration equivalent to 1 HP per second for 6 seconds.
+
+A chorus of light gathers around the party, steadily restoring a group rather than focusing all its power into one target. Particularly effective during boss encounters and long dungeon runs.
+
+### Veil of the Unseen Court
+
+- **Internal ID:** `veil_of_the_unseen_court`
+- **Element:** Dark
+- **Circle:** 7
+- **Code:** `LRSLR`
+- **Mana Cost:** 240
+- **Cooldown:** 60s
+- **Cast Time:** 2.25s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Conceals the caster and up to 4 nearby allies from hostile mobs for 25 seconds. Hostile mobs will not acquire concealed players unless attacked. Dealing melee or projectile damage, or casting a BURST, SUSTAIN, DENIAL, or TERRAIN spell, breaks concealment for that player. Other players can still see them.
+
+A court of shadows folds around the group, allowing them to pass through dangerous areas without fighting every creature in the way. This is a PvE infiltration and escape tool, not player invisibility.
+
+### Tempest Road
+
+- **Internal ID:** `tempest_road`
+- **Element:** Air
+- **Circle:** 7
+- **Code:** `LRSRL`
+- **Mana Cost:** 240
+- **Cooldown:** 55s
+- **Cast Time:** 2.5s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Creates a 36-block-long, 6-block-wide wind lane for 30 seconds. Players who enter are carried along it at high speed and receive Slow Falling on exit. The lane can cross gaps but cannot carry players through solid terrain.
+
+A visible road of spiralling air links two points across the landscape. Allies can use it repeatedly while it remains active, making it useful for moving a group through difficult terrain.
+
+### Leviathans Passage
+
+- **Internal ID:** `leviathans_passage`
+- **Element:** Water
+- **Circle:** 7
+- **Code:** `LSRSL`
+- **Mana Cost:** 240
+- **Cooldown:** 60s
+- **Cast Time:** 2.25s
+- **Required Focus:** 144
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Summons a spectral leviathan mount for 45 seconds. It carries the caster and up to 2 passengers across water and ordinary terrain at approximately 1.5 times normal sprint speed. Passengers receive Water Breathing while mounted.
+
+A great water spirit rises beneath the party and carries them like a living vessel. It is a distinctive travel summon, not simply another wave that damages everything in front of it.
+
+---
+
+## Circle 8
+
+Circle 8 is near-legendary magic. These spells should change how players approach an expedition or major encounter: reliable return routes, prolonged group support, and devastating elemental bursts that are difficult to replicate with ordinary spells.
+
+| Spell | Code |
+|-------|------|
+| Chronicle Anchor | `LLSLS` |
+| Tectonic Verdict | `SSLSL` |
+| Starfall Crucible | `RSLSL` |
+| Worldtree Beacon | `RSSSS` |
+| Eventide Collapse | `SLSSS` |
+| Eye of the Firmament | `RSSLS` |
+| Leviathans Wake | `LRLSL` |
+
+### Chronicle Anchor
+
+- **Internal ID:** `chronicle_anchor`
+- **Element:** None
+- **Circle:** 8
+- **Code:** `LLSLS`
+- **Mana Cost:** 450
+- **Cooldown:** 90s
+- **Cast Time:** 2.5s
+- **Required Focus:** 153
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Records the caster's current safe location for a chosen duration (50, 70, or 90 seconds, default 70). Recasting would return the caster and up to 2, 3, or 4 nearby consenting allies (default 3) to that point — but by default the 90-second cooldown is longer than every anchor duration, so the recast cannot be made before the anchor expires without cooldown modifiers. It does not rewind health, inventory, cooldowns, or other world state.
+
+The caster writes a moment into an arcane chronicle and can later return to the recorded place. An upright portal opens in front of the caster while a chain and anchor fly toward the destination. It is a powerful expedition safety tool, but not a way to undo deaths or duplicate resources.
+
+### Tectonic Verdict
+
+- **Internal ID:** `titans_causeway`
+- **Element:** Earth
+- **Circle:** 8
+- **Code:** `SSLSL`
+- **Mana Cost:** 450
+- **Cooldown:** 90s
+- **Cast Time:** 3s
+- **Required Focus:** 153
+- **Max Mastery:** 100
+- **Role:** BURST
+- **Power:** Draws a faultline for 1.5 seconds, erupts jagged stone pillars in rapid succession (9.5 power damage, launching enemies), then collapses them into a seismic shockwave (12.5 collapse power with knockback). Range 28 blocks. Radius options are 5, 6.5, or 8 blocks; pillar options are 8, 12, or 16. PvP damage is capped at 9 HP per hit. The temporary terrain is fully restored on collapse, cancel, reload, quit, death, world change, and plugin disable.
+
+The ground splits along an amber crack network before the verdict lands. Stone rises, converges, and delivers, then fades into dust. It is one devastating geological event, not a persistent domain or area effect.
+
+### Starfall Crucible
+
+- **Internal ID:** `starfall_crucible`
+- **Element:** Fire
+- **Circle:** 8
+- **Code:** `RSLSL`
+- **Mana Cost:** 450
+- **Cooldown:** 90s
+- **Cast Time:** 2.5s
+- **Required Focus:** 153
+- **Max Mastery:** 100
+- **Role:** BURST
+- **Power:** Marks an 18, 22, or 26-block radius (default 22) and calls down 10, 15, or 20 comet impacts over 6 seconds (default 15), following the selected option. Each impact deals 8 HP before elemental scaling; PvP damage is capped at 9 HP per cast. Comets launch from two blocks above the caster's head and arc onto their impact points. Impacts break no blocks, start no fires, and leave no updraft.
+
+The comets descend in sequence, giving enemies time to react while punishing groups that remain in the marked area. The area returns to normal after the last impact; the safe updraft belongs to Infernal Sovereignty at Circle 9. The 20-comet and 26-block options require 50 Starfall Crucible mastery.
+
+### Worldtree Beacon
+
+- **Internal ID:** `worldtree_beacon`
+- **Element:** Light
+- **Circle:** 8
+- **Code:** `RSSSS`
+- **Mana Cost:** 450
+- **Cooldown:** 90s
+- **Cast Time:** 2.75s
+- **Required Focus:** 153
+- **Max Mastery:** 100
+- **Role:** SUSTAIN
+- **Power:** Creates a beacon with a 16, 20, or 24-block radius (default 20) for 14, 18, or 22 seconds (default 18). Up to 8 players total (the caster plus 7 allies) inside recover 1 HP per second and hold 4 temporary absorption HP while they remain within its area. It does not damage enemies.
+
+A luminous worldtree grows in stages from a sapling to a canopy of radiating branches, while a green healing rain falls beneath it. Each healed ally gains green rings, a heart particle, and a beam from the canopy. Allies who hold the ground receive sustained healing and a small protective buffer, making it a powerful anchor for a team.
+
+### Eventide Collapse
+
+- **Internal ID:** `soul_reclamation`
+- **Element:** Dark
+- **Circle:** 8
+- **Code:** `SLSSS`
+- **Mana Cost:** 450
+- **Cooldown:** 90s
+- **Cast Time:** 3s
+- **Required Focus:** 153
+- **Max Mastery:** 100
+- **Role:** BURST
+- **Power:** Forms a dark anomaly at the aimed point (range 26 blocks). Shadows converge, dragging enemies inward and applying Slowness, then the anomaly implodes for heavy damage (22.7 power before scaling) with outward knockback. Radius options are 6, 8, or 10 blocks; pull options are 0.3, 0.45, or 0.6; convergence options are 24, 30, or 40 ticks. The strongest variants cost extra mana. PvP damage is capped at 9 HP per cast. No lasting darkness or environmental change remains.
+
+A violet-black sphere gathers in the air, pulls everything nearby toward its center, and then goes silent for a beat before it implodes. It is a brief anomaly that claims no terrain, not a domain.
+
+### Eye of the Firmament
+
+- **Internal ID:** `eye_of_the_firmament`
+- **Element:** Air
+- **Circle:** 8
+- **Code:** `RSSLS`
+- **Mana Cost:** 450
+- **Cooldown:** 90s
+- **Cast Time:** 2.5s
+- **Required Focus:** 153
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Grants the caster and up to 3 nearby allies controlled flight for 22 seconds. Flight speed is approximately 1.2 times normal movement speed. Affected players cannot use melee attacks or offensive spells until they land.
+
+The caster opens an eye in the upper air and borrows the freedom of the sky for the whole group. Its restrictions make it a traversal and scouting power rather than an overwhelming PvP advantage.
+
+### Leviathans Wake
+
+- **Internal ID:** `tidal_reservoir`
+- **Element:** Water
+- **Circle:** 8
+- **Code:** `LRLSL`
+- **Mana Cost:** 450
+- **Cooldown:** 90s
+- **Cast Time:** 3s
+- **Required Focus:** 153
+- **Max Mastery:** 100
+- **Role:** BURST
+- **Power:** Calls a leviathan of living water that surges forward at 1 block per tick, engulfing each enemy once for 16 base damage and carrying them, then crashes for 32 base damage with radial knockback. Reach options are 24, 30, or 36 blocks; breadth options are 4, 5, or 6 blocks. PvP damage per hit is capped at 10 HP. Only client-side water is shown; no block is placed, changed, or flooded.
+
+Undertow gathers the water around the caster, Leviathan carries it forward in a surge of jaws, fins, and crest, and Breaker lets the wave fall. Advance and breaker together form the Circle 8 burst budget.
+
+---
+
+## Circle 9
+
+Circle 9 is the peak of the spell system. Each spell should feel like a legendary event with a distinct identity and a meaningful reason to use it. Elemental Circle 9 spells (all except World Gate) manifest as **Domains**: radial areas that expand from the caster, claim and transform terrain, and apply ongoing elemental effects while held. Domains do not recede gradually: when a domain ends (its mana upkeep fails, or the caster disconnects, dies, changes world, or its chunk unloads), all claimed tiles are restored at once.
+
+Domain rules:
+- Domains expand outward and hold their tiles while upkeep (120 mana/s by default) is paid; when the domain ends, all claimed blocks are restored at once.
+- Transformed domain blocks cannot be broken while owned by an active domain.
+- Domains can overlap. Tiles claimed by two domains form a contested border neither side controls, and opposing elements (Fire/Water, Earth/Air, Dark/Light) dampen effects near the border.
+- Domain damage/effects apply to hostile mobs and enemy players; allies and the caster are not targeted by hostile effects.
+- Fire domain fire is real, tracked, clamped to fire-owned domain space, and cleaned up when the domain ends.
+
+| Spell | Code |
+|-------|------|
+| World Gate | `SLSLL` |
+| Primordial Bastion | `LRLLR` |
+| Infernal Sovereignty | `SLSRL` |
+| Empyrean Ascendance | `SSSSL` |
+| Umbral Oblivion | `RSLRL` |
+| Celestial Expanse | `SLRSL` |
+| Abyssal Dominion | `LSSSR` |
+
+### World Gate
+
+- **Internal ID:** `world_gate`
+- **Element:** None
+- **Circle:** 9
+- **Code:** `SLSLL`
+- **Mana Cost:** 600
+- **Cooldown:** 180s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** UTILITY
+- **Power:** Establishes a paired portal between two locations in the same world. By default the endpoints can be up to 512 blocks apart (options: 384, 512, or 640), and travellers must either have visited the destination before or be able to see it within 96 blocks. The first cast records the origin; the second cast makes the destination within 3 minutes, at least 3 blocks from the origin. Both gates remain open for 60 seconds and allow up to 8 players to pass through (options: 6, 8, or 10). Region protections and teleport restrictions are respected. Note: by default the 180-second cooldown equals the 3-minute origin window, and the second cast's delay means its payload lands after the origin has expired — without cooldown modifiers, the gate never opens.
+
+The caster tears open a stable road through space itself. For one minute, an expedition can move freely between two distant points instead of making the journey on foot. This is a genuine endgame travel spell, not a short-range blink with a larger number.
+
+### Primordial Bastion
+
+- **Internal ID:** `primordial_bastion`
+- **Element:** Earth
+- **Circle:** 9
+- **Code:** `LRLLR`
+- **Mana Cost:** 600
+- **Cooldown:** 180s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** DOMAIN
+- **Power:** Opens an Earth domain that expands radially (default max radius 32, configurable). Claimed terrain becomes rough earthen/stone/moss ground with pillars, roots, and growth details. Hostiles inside take periodic earth damage, are slowed, and are periodically knocked up by seismic slams. The domain holds while its upkeep is paid, then all claimed tiles are restored at once when it ends.
+
+The ground answers as a seismic domain rather than a single raised structure. Primordial Bastion creates defensible, hazardous terrain that belongs to the caster's earth domain until the domain ends.
+
+### Infernal Sovereignty
+
+- **Internal ID:** `infernal_sovereignty`
+- **Element:** Fire
+- **Circle:** 9
+- **Code:** `SLSRL`
+- **Mana Cost:** 600
+- **Cooldown:** 150s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** DOMAIN
+- **Power:** Opens a Fire domain that expands radially (default max radius 32, configurable). Claimed terrain becomes nether/fire-scarred ground with charred trees and nether details. Fireballs rain across the domain, real fire can ignite on claimed space, and hostiles take periodic fire damage even when no mob is directly targeted. Fire spread is tracked/clamped to fire-owned domain space and cleaned up when the domain ends.
+
+A cataclysmic fire domain settles over the battlefield: meteoric fire from above, real flames on the ground, and a Nether-like transformation that melts away when the domain ends.
+
+### Empyrean Ascendance
+
+- **Internal ID:** `empyrean_ascendance`
+- **Element:** Light
+- **Circle:** 9
+- **Code:** `SSSSL`
+- **Mana Cost:** 600
+- **Cooldown:** 180s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** DOMAIN
+- **Power:** Opens a Light domain that expands radially (default max radius 24, configurable). Claimed terrain becomes radiant quartz/froglight ground with luminous details. Allies inside receive light support/buffs, while hostiles take periodic radiant damage and are smited/weakened. At Dark borders, effects are dampened.
+
+The first dawn claims the ground as sanctuary. It is a radiant domain of protection and punishment, strongest in its interior and contested at the border with darkness.
+
+### Umbral Oblivion
+
+- **Internal ID:** `umbral_oblivion`
+- **Element:** Dark
+- **Circle:** 9
+- **Code:** `RSLRL`
+- **Mana Cost:** 600
+- **Cooldown:** 150s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** DOMAIN
+- **Power:** Opens a Dark domain that expands radially (default max radius 18, configurable). Claimed terrain becomes sculk/deepslate/soul ground with shadow growth. Hostiles inside take periodic dark damage and suffer wither/blindness/drag effects. At Light borders, effects are dampened.
+
+The Hollow King claims the field as shadowed court. Its domain is oppressive terrain and persistent hostile pressure, fading only when the domain ends.
+
+### Celestial Expanse
+
+- **Internal ID:** `celestial_expanse`
+- **Element:** Air
+- **Circle:** 9
+- **Code:** `SLRSL`
+- **Mana Cost:** 600
+- **Cooldown:** 120s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** DOMAIN
+- **Power:** Opens an Air domain that expands radially (default max radius 26, configurable). Claimed terrain gains airy quartz/cloud details. Hostiles are lifted, shoved, and damaged by gusts, while allies gain light aerial mobility inside the domain. At Earth borders, effects are dampened.
+
+The sky descends into a controlled domain of wind. Celestial Expanse is no longer a single travel lane; it is an aerial territory that reshapes movement and combat inside its bounds.
+
+### Abyssal Dominion
+
+- **Internal ID:** `abyssal_dominion`
+- **Element:** Water
+- **Circle:** 9
+- **Code:** `LSSSR`
+- **Mana Cost:** 600
+- **Cooldown:** 150s
+- **Cast Time:** 3.5s
+- **Required Focus:** 161
+- **Max Mastery:** 100
+- **Role:** DOMAIN
+- **Power:** Opens a Water domain that expands radially (default max radius 30, configurable). Claimed terrain becomes prismarine/coral/wet ground with temporary water features where safe. Hostiles are pulled, slowed, extinguished, and damaged over time. At Fire borders, effects are dampened and conflict visually.
+
+The leviathan's flood claims the field as a living tide. It controls space through water, drag, and persistent pressure, then drains away when the domain ends.
+
+---
 ## Notes
 
-- **Fissure** is internally named `earthsplitter` but displays as "Fissure" in-game.
-- **Circle 5 spells** have wind-up durations: 2 seconds for Meteor Shower, Tsunami, Fissure, Tornado, and Shadow Realm; 3 seconds for Radiance.
-- **Stealth** has no cooldown but drains mana continuously while active. The mana drain rate increases with circle level.
-- **Buff** and **Debuff** use a pooled-slot system where you configure up to 3 effects from a pool of available options.
-- **Barrier** and **Wind Barrier** can be set to follow the player (Mobile) with enough mastery.
-- **Earth Spike** and **Earthen Wall** have optional self-destruct that restores blocks after a set time.
-- **Detect** range scales automatically with circle level (10 blocks at Circle 2, up to 65 blocks at Circle 9).
-
----
-
-## Spell Options
-
-Spell options are configured via the `/spells` menu. Each spell may have one or more options that change its behavior. Options are per-player and saved to your profile.
-
-Some options have **requirements** (e.g., minimum circle level or mastery) and are marked with a lock icon until the requirement is met.
+- Spell codes are entered by performing the listed actions in order: **R** = Right Click, **L** = Left Click, **S** = Hand Swap.
+- Each spell may have configurable options in `/spells`.
